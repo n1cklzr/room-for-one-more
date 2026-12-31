@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../media/icon.png">
+<link rel="icon" href="../media/icon.png">
+<title>Room for One More: the front office</title>
+<style>
+html, body { margin: 0; height: 100%; background: #0b0a08; color: #cfc8b8; overflow: hidden; overscroll-behavior: none;
+	font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; }
+#cover { position: fixed; inset: 0; background: #0b0a08 url(cover.jpg) center / cover; display: flex; flex-direction: column; justify-content: flex-end; }
+#panel { padding: 20px max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(8, 7, 5, .92) 45%); padding-top: 90px; }
+button { font: inherit; font-weight: 600; color: #14110b; background: #e6d9b4; border: 0; border-radius: 6px; padding: 12px 26px; min-height: 48px; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#bar { height: 4px; max-width: 420px; background: #3a352a; border-radius: 2px; margin-top: 14px; overflow: hidden; }
+#fill { height: 100%; width: 0; background: #e6d9b4; }
+#status { margin: 8px 0 0; min-height: 1.5em; }
+#turn { display: none; }
+@media (orientation: portrait) and (pointer: coarse) { #turn { display: block; margin: 0 0 12px; } }
+[hidden] { display: none !important; }
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser can't show the office.</canvas>
+<div id="cover">
+	<div id="panel">
+		<p id="turn">Turn your phone sideways for the best view.</p>
+		<button id="start" type="button">Enter the office</button>
+		<div id="bar" hidden><div id="fill"></div></div>
+		<p id="status" role="status"></p>
+	</div>
+</div>
+<script src="index.js"></script>
+<script>
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59014832,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const engine = new Engine(config);
+const byId = (id) => document.getElementById(id);
+const touch = matchMedia("(pointer: coarse)").matches;
+const total = Object.values(config.fileSizes || {}).reduce((a, b) => a + b, 0);
+byId("status").textContent = (total ? "Downloads about " + Math.round(total / 1048576) + " MB. " : "")
+	+ (touch ? "Drag on the left side to walk, on the right side to look." : "Walk with W A S D, look with the mouse, Esc frees the mouse.");
+function fail(error) {
+	console.error(error);
+	byId("cover").hidden = false;
+	byId("bar").hidden = true;
+	byId("status").textContent = "The office could not start: " + (error && error.message ? error.message : error);
+}
+window.officeReady = () => { byId("cover").hidden = true; byId("canvas").focus(); };
+byId("start").addEventListener("click", () => {
+	const missing = Engine.getMissingFeatures({ threads: false });
+	if (missing.length) { fail("this browser is missing " + missing.join(", ")); return; }
+	byId("start").hidden = true;
+	byId("bar").hidden = false;
+	byId("status").textContent = "Loading…";
+	engine.startGame({ onProgress(now, all) {
+		if (all > 0) {
+			byId("fill").style.width = (100 * now / all) + "%";
+			byId("status").textContent = now < all ? "Loading… " + Math.round(100 * now / all) + "%" : "Turning on the lights…";
+		}
+	} }).catch(fail);
+});
+</script>
+</body>
+</html>
+
