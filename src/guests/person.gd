@@ -9,6 +9,8 @@ signal arrived
 const FOLDER: String = "res://assets/rocketbox/"
 ## Where guests stand: next to the speaker in the glass, not behind it.
 const AT_GLASS := Vector3(0.17, 0.0, -0.44)
+## Render layer for lamps that only shine on people (browser version).
+const LAYER: int = 1 << 3
 const NOISE: Texture2D = preload("res://assets/generated/macro_noise.png")
 const SKIN: Shader = preload("res://shaders/person_skin.gdshader")
 const HAIR: Shader = preload("res://shaders/person_hair.gdshader")
@@ -68,6 +70,7 @@ func _ready() -> void:
 		_head.set_surface_override_material(s, _skin("head") if is_skin else _hair())
 	for mesh: MeshInstance3D in [body, _head]:
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		mesh.layers |= LAYER
 	wetness = wetness
 	_head_turn = HeadTurn.new()
 	_head_turn.target = gaze
@@ -76,6 +79,19 @@ func _ready() -> void:
 	_skeleton.get_parent().add_child(_player)
 	_player.add_animation_library("", AnimationLibrary.new())
 	play(motion, 0.0)
+
+
+## Everything one person needs, loaded. Hold on to it and they walk in without a hitch.
+static func load_all(who: StringName, voice: String) -> Array[Resource]:
+	var found: Array[Resource] = [load("%s%s/%s.gltf" % [FOLDER, who, who])]
+	for file: String in ["head_color.jpg", "head_normal.jpg", "head_mask.jpg", "body_color.jpg", "body_normal.jpg", "body_mask.jpg", "hair.png"]:
+		var path: String = "%s%s/%s" % [FOLDER, who, file]
+		if ResourceLoader.exists(path):
+			found.append(load(path))
+	for file: String in ResourceLoader.list_directory(FOLDER + "motion"):
+		if file.begins_with(voice) and file.ends_with(".gltf"):
+			found.append(load(FOLDER + "motion/" + file))
+	return found
 
 
 func _process(delta: float) -> void:

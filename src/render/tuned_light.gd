@@ -33,11 +33,10 @@ func _apply() -> void:
 	(get_parent() as Light3D).light_energy = Tuning.num(key) * share * _level
 	for path: NodePath in glowing:
 		var node: Node = get_node(path)
-		if node is ModelPick:
-			for piece: MeshInstance3D in (node as ModelPick).pieces:
-				piece.set_instance_shader_parameter("level", _level)
-		elif node is GeometryInstance3D:
+		if node is GeometryInstance3D:
 			(node as GeometryInstance3D).set_instance_shader_parameter("level", _level)
+		for piece: Node in node.find_children("*", "MeshInstance3D", true, false):
+			(piece as MeshInstance3D).set_instance_shader_parameter("level", _level)
 
 
 func _process(delta: float) -> void:

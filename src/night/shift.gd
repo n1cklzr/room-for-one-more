@@ -37,6 +37,7 @@ var _monitor: Touchable
 var _rooms_offered: bool = false
 var _spare_key: Node3D
 var _cctv: Cctv
+var _kept: Array[Resource] = []
 
 
 func _ready() -> void:
@@ -72,6 +73,26 @@ func _ready() -> void:
 func bake_light() -> void:
 	zones.show_zones(true, true)
 	hall.bake_light()
+
+
+## Behind the black card: loads tonight's guests and shows one of them for a
+## moment, so nothing has to be loaded or prepared while the night runs.
+func warm_up() -> void:
+	var guests: Array[GuestProfile] = []
+	for event: NightEvent in plan.events:
+		if event.guest != null:
+			guests.append(event.guest)
+	guests.append_array(plan.taken.values())
+	for guest: GuestProfile in guests:
+		_kept.append_array(Person.load_all(guest.look, String(guest.idle).left(2)))
+		await get_tree().process_frame
+	var stand_in := Person.new()
+	stand_in.who = guests[0].look
+	office.add_child(stand_in)
+	stand_in.global_transform = Transform3D(Basis.IDENTITY, Person.AT_GLASS)
+	for i: int in 4:
+		await get_tree().process_frame
+	stand_in.queue_free()
 
 
 func _set_up_desk() -> void:

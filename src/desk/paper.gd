@@ -38,7 +38,7 @@ func _ready() -> void:
 	_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_material.roughness = 0.38 if kind == Kind.ID_CARD else 0.85
 	_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	_material.albedo_color = Color(0.82, 0.80, 0.72)
+	_material.albedo_color = Color(0.90, 0.89, 0.86)
 	sheet.material_override = _material
 	add_child(sheet)
 	if DisplayServer.get_name() != "headless":
@@ -84,7 +84,7 @@ class Page extends Node2D:
 
 
 	func _timecard(who: String) -> void:
-		draw_rect(Rect2(0, 0, 660, 1366), Color(0.87, 0.82, 0.66))
+		draw_rect(Rect2(0, 0, 660, 1366), Color(0.95, 0.91, 0.78))
 		var ink := Color(0.20, 0.32, 0.27)
 		draw_string(BOLD, Vector2(0, 92), "TIME CARD", HORIZONTAL_ALIGNMENT_CENTER, 660, 58, ink)
 		draw_string(SANS, Vector2(44, 172), "NAME", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, ink)

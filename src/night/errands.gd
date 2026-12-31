@@ -159,6 +159,8 @@ func _label_door(number: int) -> void:
 	var door: GuestDoor = hall.doors[number]
 	if shift.night == null:
 		return
+	# nobody knocks while someone stands in the door
+	door.touch.enabled = _helper == null or _helper.get_parent() != hall.rooms[number]
 	if shift.night.board.guest_in(number) == &"":
 		door.touch.prompt = "Close the door" if door.swing.held_open else "Look inside room %d" % number
 	elif open.has(&"towels") and open[&"towels"] == number and shift.reach.carrying != null and shift.reach.carrying.name.begins_with("Towels"):
@@ -261,6 +263,9 @@ func _hang_key_7() -> void:
 		key.remove_child(touch)
 		touch.free()
 	key.name = &"Key7"
+	# not part of the baked light, so it has to take what is in the air
+	for piece: Node in key.find_children("*", "MeshInstance3D", true, false):
+		(piece as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	board.add_child(key)
 	key.visible = true
 	key.transform = Transform3D(Basis(Vector3.BACK, 0.05), HOOK_7)

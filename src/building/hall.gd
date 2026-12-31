@@ -6,12 +6,18 @@ extends Node3D
 ## Walls, floor and ceiling: what the light bounces off.
 @export var shell: Node3D
 
+## Browser version only: the light baked into textures, and the lamps that
+## shine on people, who aren't part of it.
+@export var baked: LightmapGI
+@export var people_lamps: Array[Light3D] = []
+
 ## False while the breaker is out. The exit sign has its own battery.
 var powered: bool = true
 var doors: Dictionary[int, GuestDoor] = {}
 var rooms: Dictionary[int, Node3D] = {}
 var closet: SwingDoor
 var _lamps: Array[TunedLight] = []
+var _baked_light: LightmapGIData
 
 
 func _ready() -> void:
@@ -51,13 +57,18 @@ func _process(_delta: float) -> void:
 
 ## The lid of the breaker panel. Closed until the clerk needs it.
 func open_panel(open: bool = true) -> void:
-	for piece: MeshInstance3D in (get_node("Utilities/BreakerPanel") as ModelPick).pieces:
-		if piece.name.contains("door"):
-			piece.create_tween().tween_property(piece, "rotation", Vector3(0.0, -1.9 if open else 0.0, 0.0), 0.5)
+	for piece: Node in get_node("Utilities/BreakerPanel").find_children("*door*", "MeshInstance3D", true, false):
+		piece.create_tween().tween_property(piece, "rotation", Vector3(0.0, -1.9 if open else 0.0, 0.0), 0.5)
 
 
 func set_power(on: bool) -> void:
 	powered = on
+	if baked != null:
+		if _baked_light == null:
+			_baked_light = baked.light_data
+		baked.light_data = _baked_light if on else null
+	for lamp: Light3D in people_lamps:
+		lamp.visible = on
 	for lamp: TunedLight in _lamps:
 		lamp.set_level(1.0 if on else 0.0)
 

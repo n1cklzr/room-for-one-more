@@ -34,9 +34,11 @@ func _ready() -> void:
 	_material = _strip.get_active_material(0).duplicate() as StandardMaterial3D
 	_strip.material_override = _material
 	var number := get_node("Number") as MeshInstance3D
-	var text := number.mesh.duplicate() as TextMesh
-	text.text = str(room)
-	number.mesh = text
+	# the browser version already has each number as a plain mesh
+	if number.mesh is TextMesh:
+		var text := number.mesh.duplicate() as TextMesh
+		text.text = str(room)
+		number.mesh = text
 	_noise.frequency = 1.0
 	_noise.seed = room
 	touch = Touchable.box(self, "Knock", Vector3(0.90, 2.0, 0.10), Vector3(0.0, 1.02, 0.03))

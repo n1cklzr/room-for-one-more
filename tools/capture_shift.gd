@@ -160,5 +160,5 @@ func _shoot(shot: String) -> void:
 	for i: int in frames:
 		await RenderingServer.frame_post_draw
 	get_window().get_texture().get_image().save_png("%s/%s.png" % [out, shot])
-	print("saved ", shot)
+	print("saved %s, %d MB graphics memory" % [shot, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576])
 	get_window().size = Vector2i(320, 180)

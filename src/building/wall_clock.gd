@@ -13,10 +13,10 @@ var _rest: Dictionary[MeshInstance3D, float] = {}
 
 func _ready() -> void:
 	# children are ready before their parent, and the parent loads the model
-	await get_parent().ready
-	for piece: MeshInstance3D in (get_parent() as ModelPick).pieces:
-		if piece.name.contains("hand"):
-			_rest[piece] = _tip_angle(piece.mesh)
+	if not get_parent().is_node_ready():
+		await get_parent().ready
+	for piece: Node in get_parent().find_children("*hand*", "MeshInstance3D", true, false):
+		_rest[piece as MeshInstance3D] = _tip_angle((piece as MeshInstance3D).mesh)
 	_show()
 
 

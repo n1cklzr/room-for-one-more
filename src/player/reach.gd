@@ -8,9 +8,11 @@ signal put_back
 
 const LONGEST: float = 2.6
 ## Papers held up to read, in camera space. Tilted back so the lamps reach them.
-const READ_LEFT := Transform3D(Basis(Vector3.RIGHT, -0.22), Vector3(-0.082, -0.012, -0.185))
-const READ_RIGHT := Transform3D(Basis(Vector3.RIGHT, -0.22), Vector3(0.058, -0.016, -0.195))
+const READ_LEFT := Transform3D(Basis(Vector3.RIGHT, -0.42), Vector3(-0.082, -0.012, -0.185))
+const READ_RIGHT := Transform3D(Basis(Vector3.RIGHT, -0.42), Vector3(0.058, -0.016, -0.195))
 const CARRY := Transform3D(Basis.IDENTITY, Vector3(0.16, -0.13, -0.32))
+## A stack in both arms, just at the lower edge of view.
+const CARRY_BIG := Transform3D(Basis.IDENTITY, Vector3(0.03, -0.47, -0.50))
 
 var target: Touchable
 var carrying: Node3D
@@ -38,7 +40,7 @@ func _process(delta: float) -> void:
 		pose.basis = pose.basis * Basis.from_euler(Vector3(tilt.y, tilt.x, 0.0))
 		reading[i].transform = reading[i].transform.interpolate_with(pose, 1.0 - exp(-delta * 9.0))
 	if carrying != null:
-		carrying.transform = carrying.transform.interpolate_with(CARRY, 1.0 - exp(-delta * 9.0))
+		carrying.transform = carrying.transform.interpolate_with(CARRY_BIG if carrying is MeshInstance3D else CARRY, 1.0 - exp(-delta * 9.0))
 	tilt = tilt.lerp(Vector2.ZERO, 1.0 - exp(-delta * 0.8))
 
 

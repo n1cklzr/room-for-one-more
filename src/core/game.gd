@@ -35,7 +35,9 @@ func _start_night() -> void:
 	office.player().controllable = false
 	await office.light_ready
 	shift.bake_light()
-	await get_tree().create_timer(2.6).timeout
+	var shown: float = Time.get_ticks_msec()
+	await shift.warm_up()
+	await get_tree().create_timer(maxf(2.6 - (Time.get_ticks_msec() - shown) / 1000.0, 0.1)).timeout
 	shift.hud.dark(0.0, "", 2.0)
 	if save.clerk_name == "":
 		await _sign_timecard()
