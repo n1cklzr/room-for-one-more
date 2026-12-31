@@ -86,4 +86,5 @@ Still open, on purpose:
 
 - The **phone** and the **heater** are gray placeholders. Nothing in the approved libraries fits.
 - There is no **brochure rack** yet, for the same reason.
+- In the [walkthrough video](../media/walkthrough.mp4) the **grooves of the wood panels** by the window break up into thin white dashes while the camera moves. The still pictures don't show it. To fix before Night 1.
 - The **frame rate** on a real graphics card is unconfirmed until the benchmark runs on the RX 6600.
