@@ -5,8 +5,10 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D arm_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+// browsers have room for four textures per surface, so the height map goes there
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 uniform sampler2D height_tex : filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;
+#endif
 uniform sampler2D puddle_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D macro_tex : filter_linear_mipmap, repeat_enable;
 uniform float tile_metres = 3.0;
@@ -58,7 +60,11 @@ void fragment() {
 	vec2 uv = world_pos.xz / tile_metres;
 	vec3 macro = texture(macro_tex, world_pos.xz / 9.0).rgb;
 	vec3 col = texture(albedo_tex, uv).rgb * tint * (0.75 + macro.r * 0.5);
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	float height = texture(height_tex, uv).r;
+#else
+	float height = 0.35 + col.g * 0.9;
+#endif
 	float pool = texture(puddle_tex, world_pos.xz / puddle_metres).r;
 	// water fills the texture's own low points first
 	float water = smoothstep(puddle_level - 0.015, puddle_level + 0.05, pool + (0.5 - height) * 0.10);
@@ -67,7 +73,9 @@ void fragment() {
 	float t = fixed_time >= 0.0 ? fixed_time : TIME;
 	float dist = length(VERTEX);
 	vec2 s = ripples(world_pos.xz, t) * (1.0 - smoothstep(6.0, 22.0, dist));
-	vec3 base_n = texture(normal_tex, uv).rgb * 2.0 - 1.0;
+	// compressed normal maps only store x and y
+	vec3 base_n = vec3(texture(normal_tex, uv).rg * 2.0 - 1.0, 0.0);
+	base_n.z = sqrt(max(1.0 - dot(base_n.xy, base_n.xy), 0.0));
 	vec2 slope = mix(base_n.xy, base_n.xy * 0.45, film);
 	slope = mix(slope, s * 0.22, water);
 

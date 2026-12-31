@@ -513,108 +513,106 @@ max_quad = 2.5
 
 [sub_resource type="PrimitiveMesh" id="Box_58"]
 script = ExtResource("4_bevelboxmesh")
+size = Vector3(2.214, 0.108, 0.0225)
+bevel = 0.0004
+max_quad = 2.5
+
+[sub_resource type="PrimitiveMesh" id="Box_59"]
+script = ExtResource("4_bevelboxmesh")
 size = Vector3(2.22, 0.012, 0.026)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Tube_59"]
+[sub_resource type="PrimitiveMesh" id="Tube_60"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(0, 0, 0, 0.004, -0.5, 0.002, -0.003, -1.02, 0), PackedVector3Array(0.012, 0, 0, 0.01, -0.52, 0.002, 0.004, -0.98, 0)])
 radius = 0.0011
 sides = 5
 bend = 0.1
 
-[sub_resource type="PrimitiveMesh" id="Lathe_60"]
+[sub_resource type="PrimitiveMesh" id="Lathe_61"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0, 0, 0.007, 0.002, 0.0085, 0.012, 0.005, 0.03, 0.002, 0.034)
 segments = 16
 
-[sub_resource type="PrimitiveMesh" id="Box_61"]
+[sub_resource type="PrimitiveMesh" id="Box_62"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.04, 2.1, 0.11)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_62"]
+[sub_resource type="PrimitiveMesh" id="Box_63"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.87, 0.04, 0.11)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_63"]
+[sub_resource type="PrimitiveMesh" id="Box_64"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.055, 2.05, 0.045)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_64"]
+[sub_resource type="PrimitiveMesh" id="Box_65"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.76, 0.065, 0.045)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_65"]
+[sub_resource type="PrimitiveMesh" id="Box_66"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.76, 0.19, 0.045)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_66"]
+[sub_resource type="PrimitiveMesh" id="Box_67"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.95, 0.02, 0.16)
 bevel = 0.006
 max_quad = 0.6
 
-[sub_resource type="QuadMesh" id="Quad_67"]
+[sub_resource type="QuadMesh" id="Quad_68"]
 size = Vector2(0.8, 1.79)
 
-[sub_resource type="QuadMesh" id="Quad_68"]
+[sub_resource type="QuadMesh" id="Quad_69"]
 size = Vector2(0.56, 0.14)
 
-[sub_resource type="PrimitiveMesh" id="Tube_69"]
+[sub_resource type="PrimitiveMesh" id="Tube_70"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(-0.36, 0, 0, -0.36, 0, 0.055, 0.36, 0, 0.055, 0.36, 0, 0)])
 radius = 0.011
 sides = 14
 bend = 0.03
 
-[sub_resource type="PrimitiveMesh" id="Box_70"]
+[sub_resource type="PrimitiveMesh" id="Box_71"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.24, 0.055, 0.045)
 bevel = 0.006
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_71"]
+[sub_resource type="PrimitiveMesh" id="Box_72"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.27, 0.008, 0.022)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_72"]
+[sub_resource type="PrimitiveMesh" id="Box_73"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.86, 0.016, 0.58)
 bevel = 0.005
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_73"]
+[sub_resource type="PrimitiveMesh" id="Box_74"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(4.2, 0.93, 0.5)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_74"]
+[sub_resource type="PrimitiveMesh" id="Box_75"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(4.2, 0.1, 0.44)
 bevel = 0
 max_quad = 0.6
-
-[sub_resource type="PrimitiveMesh" id="Box_75"]
-script = ExtResource("4_bevelboxmesh")
-size = Vector3(0.197, 0.92, 0.012)
-bevel = 0.0025
-max_quad = 0.6
-rotate_uv = true
-uv_offset = Vector2(0.9659, 1.00126)
 
 [sub_resource type="PrimitiveMesh" id="Box_76"]
 script = ExtResource("4_bevelboxmesh")
@@ -622,7 +620,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.50062, 1.31529)
+uv_offset = Vector2(0.9659, 1.00126)
 
 [sub_resource type="PrimitiveMesh" id="Box_77"]
 script = ExtResource("4_bevelboxmesh")
@@ -630,7 +628,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.56661, 0.50785)
+uv_offset = Vector2(2.50062, 1.31529)
 
 [sub_resource type="PrimitiveMesh" id="Box_78"]
 script = ExtResource("4_bevelboxmesh")
@@ -638,7 +636,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(1.01013, 1.9507)
+uv_offset = Vector2(2.56661, 0.50785)
 
 [sub_resource type="PrimitiveMesh" id="Box_79"]
 script = ExtResource("4_bevelboxmesh")
@@ -646,7 +644,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.65469, 1.35331)
+uv_offset = Vector2(1.01013, 1.9507)
 
 [sub_resource type="PrimitiveMesh" id="Box_80"]
 script = ExtResource("4_bevelboxmesh")
@@ -654,7 +652,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(0.67508, 0.36276)
+uv_offset = Vector2(2.65469, 1.35331)
 
 [sub_resource type="PrimitiveMesh" id="Box_81"]
 script = ExtResource("4_bevelboxmesh")
@@ -662,7 +660,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(1.58888, 0.57241)
+uv_offset = Vector2(0.67508, 0.36276)
 
 [sub_resource type="PrimitiveMesh" id="Box_82"]
 script = ExtResource("4_bevelboxmesh")
@@ -670,7 +668,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.42033, 2.51543)
+uv_offset = Vector2(1.58888, 0.57241)
 
 [sub_resource type="PrimitiveMesh" id="Box_83"]
 script = ExtResource("4_bevelboxmesh")
@@ -678,7 +676,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(0.55076, 0.83578)
+uv_offset = Vector2(2.42033, 2.51543)
 
 [sub_resource type="PrimitiveMesh" id="Box_84"]
 script = ExtResource("4_bevelboxmesh")
@@ -686,7 +684,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.42168, 1.92581)
+uv_offset = Vector2(0.55076, 0.83578)
 
 [sub_resource type="PrimitiveMesh" id="Box_85"]
 script = ExtResource("4_bevelboxmesh")
@@ -694,7 +692,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.41877, 1.03585)
+uv_offset = Vector2(2.42168, 1.92581)
 
 [sub_resource type="PrimitiveMesh" id="Box_86"]
 script = ExtResource("4_bevelboxmesh")
@@ -702,7 +700,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(0.38907, 0.87583)
+uv_offset = Vector2(2.41877, 1.03585)
 
 [sub_resource type="PrimitiveMesh" id="Box_87"]
 script = ExtResource("4_bevelboxmesh")
@@ -710,7 +708,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.38159, 0.81352)
+uv_offset = Vector2(0.38907, 0.87583)
 
 [sub_resource type="PrimitiveMesh" id="Box_88"]
 script = ExtResource("4_bevelboxmesh")
@@ -718,7 +716,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(1.03906, 1.25072)
+uv_offset = Vector2(2.38159, 0.81352)
 
 [sub_resource type="PrimitiveMesh" id="Box_89"]
 script = ExtResource("4_bevelboxmesh")
@@ -726,7 +724,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(1.25931, 1.22857)
+uv_offset = Vector2(1.03906, 1.25072)
 
 [sub_resource type="PrimitiveMesh" id="Box_90"]
 script = ExtResource("4_bevelboxmesh")
@@ -734,7 +732,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.76184, 0.46799)
+uv_offset = Vector2(1.25931, 1.22857)
 
 [sub_resource type="PrimitiveMesh" id="Box_91"]
 script = ExtResource("4_bevelboxmesh")
@@ -742,7 +740,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(0.01399, 2.8298)
+uv_offset = Vector2(2.76184, 0.46799)
 
 [sub_resource type="PrimitiveMesh" id="Box_92"]
 script = ExtResource("4_bevelboxmesh")
@@ -750,7 +748,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.63993, 2.96074)
+uv_offset = Vector2(0.01399, 2.8298)
 
 [sub_resource type="PrimitiveMesh" id="Box_93"]
 script = ExtResource("4_bevelboxmesh")
@@ -758,7 +756,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(1.30306, 2.85048)
+uv_offset = Vector2(2.63993, 2.96074)
 
 [sub_resource type="PrimitiveMesh" id="Box_94"]
 script = ExtResource("4_bevelboxmesh")
@@ -766,7 +764,7 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.78213, 0.66627)
+uv_offset = Vector2(1.30306, 2.85048)
 
 [sub_resource type="PrimitiveMesh" id="Box_95"]
 script = ExtResource("4_bevelboxmesh")
@@ -774,45 +772,53 @@ size = Vector3(0.197, 0.92, 0.012)
 bevel = 0.0025
 max_quad = 0.6
 rotate_uv = true
-uv_offset = Vector2(2.23657, 2.5101)
+uv_offset = Vector2(2.78213, 0.66627)
 
 [sub_resource type="PrimitiveMesh" id="Box_96"]
+script = ExtResource("4_bevelboxmesh")
+size = Vector3(0.197, 0.92, 0.012)
+bevel = 0.0025
+max_quad = 0.6
+rotate_uv = true
+uv_offset = Vector2(2.23657, 2.5101)
+
+[sub_resource type="PrimitiveMesh" id="Box_97"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(4.2, 0.038, 0.7)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_97"]
+[sub_resource type="PrimitiveMesh" id="Box_98"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(4.2, 0.04, 0.006)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_98"]
+[sub_resource type="PrimitiveMesh" id="Box_99"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.038, 1.13, 0.045)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_99"]
+[sub_resource type="PrimitiveMesh" id="Box_100"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(4.2, 0.04, 0.05)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_100"]
+[sub_resource type="PrimitiveMesh" id="Box_101"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(4.2, 0.4, 0.09)
 bevel = 0
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_101"]
+[sub_resource type="PrimitiveMesh" id="Box_102"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(1.322, 0.034, 0.034)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="ShaderMaterial" id="DeskGlass_102"]
+[sub_resource type="ShaderMaterial" id="DeskGlass_103"]
 shader = ExtResource("25_deskglass")
 shader_parameter/smear_tex = ExtResource("26_glasssmears")
 shader_parameter/scratch_tex = ExtResource("27_scratches")
@@ -820,16 +826,16 @@ shader_parameter/pane_size = Vector2(1.322, 1.06)
 shader_parameter/offset_metres = Vector2(0.3, 0)
 shader_parameter/dirt = 0.65
 
-[sub_resource type="QuadMesh" id="Quad_103"]
+[sub_resource type="QuadMesh" id="Quad_104"]
 size = Vector2(1.322, 1.06)
 
-[sub_resource type="PrimitiveMesh" id="Box_104"]
+[sub_resource type="PrimitiveMesh" id="Box_105"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(1.362, 0.024, 0.034)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="ShaderMaterial" id="DeskGlass_105"]
+[sub_resource type="ShaderMaterial" id="DeskGlass_106"]
 shader = ExtResource("25_deskglass")
 shader_parameter/smear_tex = ExtResource("26_glasssmears")
 shader_parameter/scratch_tex = ExtResource("27_scratches")
@@ -837,16 +843,16 @@ shader_parameter/pane_size = Vector2(1.362, 0.965)
 shader_parameter/offset_metres = Vector2(2, 0.9)
 shader_parameter/dirt = 0.8
 
-[sub_resource type="QuadMesh" id="Quad_106"]
+[sub_resource type="QuadMesh" id="Quad_107"]
 size = Vector2(1.362, 0.965)
 
-[sub_resource type="PrimitiveMesh" id="Box_107"]
+[sub_resource type="PrimitiveMesh" id="Box_108"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(1.362, 0.034, 0.034)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="ShaderMaterial" id="DeskGlass_108"]
+[sub_resource type="ShaderMaterial" id="DeskGlass_109"]
 shader = ExtResource("25_deskglass")
 shader_parameter/smear_tex = ExtResource("26_glasssmears")
 shader_parameter/scratch_tex = ExtResource("27_scratches")
@@ -854,409 +860,409 @@ shader_parameter/pane_size = Vector2(1.362, 1.06)
 shader_parameter/offset_metres = Vector2(3.7, 1.8)
 shader_parameter/dirt = 0.6
 
-[sub_resource type="QuadMesh" id="Quad_109"]
+[sub_resource type="QuadMesh" id="Quad_110"]
 size = Vector2(1.362, 1.06)
 
-[sub_resource type="PrimitiveMesh" id="Box_110"]
+[sub_resource type="PrimitiveMesh" id="Box_111"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(1.36, 0.004, 0.01)
 bevel = 0.001
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Lathe_111"]
+[sub_resource type="PrimitiveMesh" id="Lathe_112"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0.056, 0, 0.056, 0.008, 0.066, 0.008, 0.07, 0.004, 0.07, 0)
 segments = 40
 
-[sub_resource type="QuadMesh" id="Quad_112"]
+[sub_resource type="QuadMesh" id="Quad_113"]
 size = Vector2(0.114, 0.114)
 
-[sub_resource type="PrimitiveMesh" id="Box_113"]
+[sub_resource type="PrimitiveMesh" id="Box_114"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.4, 0.003, 0.34)
 bevel = 0.001
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_114"]
+[sub_resource type="PrimitiveMesh" id="Box_115"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.005, 0.02, 0.34)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_115"]
+[sub_resource type="PrimitiveMesh" id="Box_116"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.405, 0.02, 0.005)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="QuadMesh" id="Quad_116"]
+[sub_resource type="QuadMesh" id="Quad_117"]
 size = Vector2(0.21, 0.126)
 
-[sub_resource type="QuadMesh" id="Quad_117"]
+[sub_resource type="QuadMesh" id="Quad_118"]
 size = Vector2(0.055, 0.018)
 
-[sub_resource type="PrimitiveMesh" id="Box_118"]
+[sub_resource type="PrimitiveMesh" id="Box_119"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.17, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(0, 0)
 
-[sub_resource type="PrimitiveMesh" id="Tube_119"]
+[sub_resource type="PrimitiveMesh" id="Tube_120"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(-0.055, 0, 0, -0.055, 0, 0.024, 0.055, 0, 0.024, 0.055, 0, 0)])
 radius = 0.0042
 sides = 10
 bend = 0.01
 
-[sub_resource type="PrimitiveMesh" id="Box_120"]
+[sub_resource type="PrimitiveMesh" id="Box_121"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.7, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(0.2, 0)
 
-[sub_resource type="PrimitiveMesh" id="Tube_121"]
+[sub_resource type="PrimitiveMesh" id="Tube_122"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(0, -0.05, 0, 0, -0.05, 0.024, 0, 0.05, 0.024, 0, 0.05, 0)])
 radius = 0.0042
 sides = 10
 bend = 0.01
 
-[sub_resource type="PrimitiveMesh" id="Box_122"]
+[sub_resource type="PrimitiveMesh" id="Box_123"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.17, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(0.7, 0.3)
 
-[sub_resource type="PrimitiveMesh" id="Box_123"]
+[sub_resource type="PrimitiveMesh" id="Box_124"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.7, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(0.7, 0.9)
 
-[sub_resource type="PrimitiveMesh" id="Box_124"]
+[sub_resource type="PrimitiveMesh" id="Box_125"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.17, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(1.4, 0.6)
 
-[sub_resource type="PrimitiveMesh" id="Box_125"]
+[sub_resource type="PrimitiveMesh" id="Box_126"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.7, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(1.2, 1.8)
 
-[sub_resource type="PrimitiveMesh" id="Box_126"]
+[sub_resource type="PrimitiveMesh" id="Box_127"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.17, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(2.1, 0.9)
 
-[sub_resource type="PrimitiveMesh" id="Box_127"]
+[sub_resource type="PrimitiveMesh" id="Box_128"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.96, 0.7, 0.018)
 bevel = 0.003
 max_quad = 0.6
 uv_offset = Vector2(1.7, 2.7)
 
-[sub_resource type="QuadMesh" id="Quad_128"]
+[sub_resource type="QuadMesh" id="Quad_129"]
 size = Vector2(0.156, 0.218)
 
-[sub_resource type="QuadMesh" id="Quad_129"]
+[sub_resource type="QuadMesh" id="Quad_130"]
 size = Vector2(0.2, 0.2625)
 
-[sub_resource type="QuadMesh" id="Quad_130"]
+[sub_resource type="QuadMesh" id="Quad_131"]
 size = Vector2(0.152, 0.095)
 
-[sub_resource type="PrimitiveMesh" id="Tube_131"]
+[sub_resource type="PrimitiveMesh" id="Tube_132"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(-1.55, 1.1295, 0.06, -1.58, 1.0755, 0.02, -1.72, 1.0735, 0.1, -1.86, 1.0735, 0.08, -1.98, 1.0735, 0.2, -2.07, 1.0735, 0.4, -2.085, 1.0395, 0.515, -2.088, 0.62, 0.54, -2.088, 0.36, 0.56)])
 radius = 0.0032
 sides = 8
 bend = 0.03
 
-[sub_resource type="PrimitiveMesh" id="Tube_132"]
+[sub_resource type="PrimitiveMesh" id="Tube_133"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(-1.5, 1.2295, 0.05, -1.62, 1.1695, -0.035, -2.02, 1.0815, 0.05, -2.088, 1.1195, 0.1, -2.09, 1.7, 0.11, -2.09, 2.3, 0.105, -2.088, 2.585, 0.1)])
 radius = 0.003
 sides = 8
 bend = 0.03
 
-[sub_resource type="PrimitiveMesh" id="Tube_133"]
+[sub_resource type="PrimitiveMesh" id="Tube_134"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(1.36, 1.0895, 0.47, 1.4, 1.0735, 0.4, 1.52, 1.0735, 0.43, 1.66, 1.0735, 0.42, 1.86, 1.0735, 0.47, 2.05, 1.0735, 0.485, 2.085, 1.0295, 0.52, 2.088, 0.6, 0.54, 2.088, 0.37, 0.56)])
 radius = 0.003
 sides = 8
 bend = 0.03
 
-[sub_resource type="PrimitiveMesh" id="Box_134"]
+[sub_resource type="PrimitiveMesh" id="Box_135"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.006, 0.115, 0.072)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="QuadMesh" id="Quad_135"]
+[sub_resource type="QuadMesh" id="Quad_136"]
 size = Vector2(0.235, 0.105)
 
-[sub_resource type="PrimitiveMesh" id="Lathe_136"]
+[sub_resource type="PrimitiveMesh" id="Lathe_137"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0, 0, 0.05, 0, 0.058, 0.004, 0.062, 0.024, 0.06, 0.028, 0.054, 0.027, 0.047, 0.01, 0.042, 0.006, 0, 0.005)
 segments = 48
 
-[sub_resource type="CylinderMesh" id="Butt_137"]
+[sub_resource type="CylinderMesh" id="Butt_138"]
 top_radius = 0.0038
 bottom_radius = 0.0038
 height = 0.024
 radial_segments = 12
 rings = 1
 
-[sub_resource type="CylinderMesh" id="Butt_138"]
+[sub_resource type="CylinderMesh" id="Butt_139"]
 top_radius = 0.0038
 bottom_radius = 0.0038
 height = 0.028
 radial_segments = 12
 rings = 1
 
-[sub_resource type="CylinderMesh" id="Butt_139"]
+[sub_resource type="CylinderMesh" id="Butt_140"]
 top_radius = 0.0038
 bottom_radius = 0.0038
 height = 0.02
 radial_segments = 12
 rings = 1
 
-[sub_resource type="CylinderMesh" id="Butt_140"]
+[sub_resource type="CylinderMesh" id="Butt_141"]
 top_radius = 0.0038
 bottom_radius = 0.0038
 height = 0.03
 radial_segments = 12
 rings = 1
 
-[sub_resource type="PrimitiveMesh" id="Box_141"]
+[sub_resource type="PrimitiveMesh" id="Box_142"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.2, 0.11, 0.22)
 bevel = 0.006
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Lathe_142"]
+[sub_resource type="PrimitiveMesh" id="Lathe_143"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0, 0, 0.043, 0, 0.044, 0.003, 0.042, 0.012, 0.036, 0.014, 0, 0.014)
 segments = 40
 
-[sub_resource type="PrimitiveMesh" id="Lathe_143"]
+[sub_resource type="PrimitiveMesh" id="Lathe_144"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0.041, 0, 0.0415, 0.002, 0.04, 0.01, 0.035, 0.02, 0.026, 0.029, 0.014, 0.034, 0.0045, 0.0355, 0.0045, 0.042, 0.007, 0.043, 0.0075, 0.046, 0.0055, 0.049, 0, 0.0495)
 segments = 48
 
-[sub_resource type="PrimitiveMesh" id="Box_144"]
+[sub_resource type="PrimitiveMesh" id="Box_145"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.042, 2.03, 0.9)
 bevel = 0.002
 max_quad = 0.6
 rotate_uv = true
 
-[sub_resource type="PrimitiveMesh" id="Box_145"]
+[sub_resource type="PrimitiveMesh" id="Box_146"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.022, 2.1, 0.065)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_146"]
+[sub_resource type="PrimitiveMesh" id="Box_147"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.022, 0.065, 1.045)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Lathe_147"]
+[sub_resource type="PrimitiveMesh" id="Lathe_148"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0.033, 0, 0.03, 0.006, 0.018, 0.01, 0, 0.01)
 segments = 40
 
-[sub_resource type="PrimitiveMesh" id="Lathe_148"]
+[sub_resource type="PrimitiveMesh" id="Lathe_149"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0.011, 0, 0.01, 0.022, 0.014, 0.028, 0.025, 0.034, 0.0285, 0.045, 0.026, 0.056, 0.016, 0.063, 0, 0.065)
 segments = 48
 
-[sub_resource type="PrimitiveMesh" id="Lathe_149"]
+[sub_resource type="PrimitiveMesh" id="Lathe_150"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0.027, 0, 0.026, 0.008, 0.012, 0.01, 0, 0.01)
 segments = 40
 
-[sub_resource type="PrimitiveMesh" id="Box_150"]
+[sub_resource type="PrimitiveMesh" id="Box_151"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.02, 0.034, 0.009)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Lathe_151"]
+[sub_resource type="PrimitiveMesh" id="Lathe_152"]
 script = ExtResource("18_lathemesh")
 profile = PackedVector2Array(0.0125, 0, 0.0125, 0.005, 0.01, 0.006, 0.0075, 0.0035, 0, 0.0022)
 segments = 32
 
-[sub_resource type="PrimitiveMesh" id="Box_152"]
+[sub_resource type="PrimitiveMesh" id="Box_153"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.012, 0.09, 0.014)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_153"]
+[sub_resource type="PrimitiveMesh" id="Box_154"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.014, 0.018, 0.009)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_154"]
+[sub_resource type="PrimitiveMesh" id="Box_155"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.6, 0.5, 0.018)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_155"]
+[sub_resource type="PrimitiveMesh" id="Box_156"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.62, 0.03, 0.024)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Tube_156"]
+[sub_resource type="PrimitiveMesh" id="Tube_157"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(0, 0, 0, 0, 0, 0.016, 0, -0.012, 0.024, 0, -0.006, 0.034, 0, 0.004, 0.036)])
 radius = 0.0014
 sides = 8
 bend = 0.006
 
-[sub_resource type="PrimitiveMesh" id="Tube_157"]
+[sub_resource type="PrimitiveMesh" id="Tube_158"]
 script = ExtResource("16_tubemeshpath")
 paths = Array[PackedVector3Array]([PackedVector3Array(0, 0.012, 0, 0.00459, 0.01109, 0, 0.00849, 0.00849, 0, 0.01109, 0.00459, 0, 0.012, 0, 0, 0.01109, -0.00459, 0, 0.00849, -0.00849, 0, 0.00459, -0.01109, 0, 0, -0.012, 0, -0.00459, -0.01109, 0, -0.00849, -0.00849, 0, -0.01109, -0.00459, 0, -0.012, 0, 0, -0.01109, 0.00459, 0, -0.00849, 0.00849, 0, -0.00459, 0.01109, 0, 0, 0.012, 0)])
 radius = 0.0009
 sides = 6
 bend = 0
 
-[sub_resource type="StandardMaterial3D" id="KeyTag_158"]
+[sub_resource type="StandardMaterial3D" id="KeyTag_159"]
 albedo_texture = ExtResource("61_keytags")
 roughness = 0.32
 uv1_scale = Vector3(6.25, 6.41026, 1)
 uv1_offset = Vector3(0.125, 0.16667, 0)
 
-[sub_resource type="PrimitiveMesh" id="Tag_159"]
+[sub_resource type="PrimitiveMesh" id="Tag_160"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.04, 0.052, 0.0032)
 bevel = 0.001
 
-[sub_resource type="PrimitiveMesh" id="Box_160"]
+[sub_resource type="PrimitiveMesh" id="Box_161"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.024, 0.02, 0.0022)
 bevel = 0.0009
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_161"]
+[sub_resource type="PrimitiveMesh" id="Box_162"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.0078, 0.036, 0.002)
 bevel = 0.0006
 max_quad = 0.6
 
-[sub_resource type="StandardMaterial3D" id="KeyTag_162"]
+[sub_resource type="StandardMaterial3D" id="KeyTag_163"]
 albedo_texture = ExtResource("61_keytags")
 roughness = 0.32
 uv1_scale = Vector3(6.25, 6.41026, 1)
 uv1_offset = Vector3(0.625, 0.16667, 0)
 
-[sub_resource type="StandardMaterial3D" id="KeyTag_163"]
+[sub_resource type="StandardMaterial3D" id="KeyTag_164"]
 albedo_texture = ExtResource("61_keytags")
 roughness = 0.32
 uv1_scale = Vector3(6.25, 6.41026, 1)
 uv1_offset = Vector3(0.875, 0.16667, 0)
 
-[sub_resource type="StandardMaterial3D" id="KeyTag_164"]
+[sub_resource type="StandardMaterial3D" id="KeyTag_165"]
 albedo_texture = ExtResource("61_keytags")
 roughness = 0.32
 uv1_scale = Vector3(6.25, 6.41026, 1)
 uv1_offset = Vector3(0.375, 0.5, 0)
 
-[sub_resource type="QuadMesh" id="Quad_165"]
+[sub_resource type="QuadMesh" id="Quad_166"]
 size = Vector2(0.3, 0.4)
 
-[sub_resource type="QuadMesh" id="Quad_166"]
+[sub_resource type="QuadMesh" id="Quad_167"]
 size = Vector2(0.28, 0.4)
 
-[sub_resource type="QuadMesh" id="Quad_167"]
+[sub_resource type="QuadMesh" id="Quad_168"]
 size = Vector2(0.297, 0.21)
 
-[sub_resource type="QuadMesh" id="Quad_168"]
+[sub_resource type="QuadMesh" id="Quad_169"]
 size = Vector2(0.216, 0.279)
 
-[sub_resource type="PrimitiveMesh" id="Box_169"]
+[sub_resource type="PrimitiveMesh" id="Box_170"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.072, 0.115, 0.006)
 bevel = 0.002
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_170"]
+[sub_resource type="PrimitiveMesh" id="Box_171"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.95, 0.52, 0.18)
 bevel = 0.008
 max_quad = 0.6
 
-[sub_resource type="QuadMesh" id="Quad_171"]
+[sub_resource type="QuadMesh" id="Quad_172"]
 size = Vector2(0.17, 0.107)
 
-[sub_resource type="PrimitiveMesh" id="Box_172"]
+[sub_resource type="PrimitiveMesh" id="Box_173"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.8, 0.48, 0.014)
 bevel = 0.003
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_173"]
+[sub_resource type="PrimitiveMesh" id="Box_174"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(1, 0.024, 0.23)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_174"]
+[sub_resource type="PrimitiveMesh" id="Box_175"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.018, 0.062, 0.242)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_175"]
+[sub_resource type="PrimitiveMesh" id="Box_176"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(1, 0.024, 0.13)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="PrimitiveMesh" id="Box_176"]
+[sub_resource type="PrimitiveMesh" id="Box_177"]
 script = ExtResource("4_bevelboxmesh")
 size = Vector3(0.018, 0.062, 0.142)
 bevel = 0.004
 max_quad = 0.6
 
-[sub_resource type="BoxShape3D" id="Shape_177"]
+[sub_resource type="BoxShape3D" id="Shape_178"]
 size = Vector3(4.5, 0.2, 5.9)
 
-[sub_resource type="BoxShape3D" id="Shape_178"]
+[sub_resource type="BoxShape3D" id="Shape_179"]
 size = Vector3(0.2, 2.6, 5.9)
 
-[sub_resource type="BoxShape3D" id="Shape_179"]
+[sub_resource type="BoxShape3D" id="Shape_180"]
 size = Vector3(4.5, 2.6, 0.2)
 
-[sub_resource type="BoxShape3D" id="Shape_180"]
+[sub_resource type="BoxShape3D" id="Shape_181"]
 size = Vector3(4.2, 2.6, 0.74)
 
-[sub_resource type="BoxShape3D" id="Shape_181"]
+[sub_resource type="BoxShape3D" id="Shape_182"]
 size = Vector3(0.95, 0.8, 2)
 
-[sub_resource type="BoxShape3D" id="Shape_182"]
+[sub_resource type="BoxShape3D" id="Shape_183"]
 size = Vector3(0.85, 0.9, 0.9)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_183"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_184"]
 radius = 0.24
 height = 1.76
 
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_184"]
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_185"]
 auto_exposure_enabled = true
 
 [node name="Office" type="Node3D" node_paths=PackedStringArray("voxel_gi", "bake_root", "environment", "rain", "rain_lamps")]
@@ -1678,21 +1684,27 @@ mesh = SubResource("Box_57")
 surface_material_override/0 = ExtResource("15_blindslat")
 layers = 4
 
+[node name="BlindCore" type="MeshInstance3D" parent="Interior/Window"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.1545, -3.02)
+mesh = SubResource("Box_58")
+surface_material_override/0 = ExtResource("15_blindslat")
+layers = 4
+
 [node name="BlindFoot" type="MeshInstance3D" parent="Interior/Window"]
 transform = Transform3D(0.99999, 0.00436, 0, -0.00436, 0.99999, 0, 0, 0, 1, -0.6, 2.092, -3.02)
-mesh = SubResource("Box_58")
+mesh = SubResource("Box_59")
 surface_material_override/0 = ExtResource("15_blindslat")
 layers = 4
 
 [node name="BlindCord" type="MeshInstance3D" parent="Interior/Window"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 2.22, -2.995)
-mesh = SubResource("Tube_59")
+mesh = SubResource("Tube_60")
 surface_material_override/0 = ExtResource("17_paperplain")
 layers = 4
 
 [node name="BlindPull" type="MeshInstance3D" parent="Interior/Window"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.623, 1.175, -2.995)
-mesh = SubResource("Lathe_60")
+mesh = SubResource("Lathe_61")
 surface_material_override/0 = ExtResource("19_plasticcream")
 layers = 4
 
@@ -1700,55 +1712,55 @@ layers = 4
 
 [node name="JambLeft" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.05, -3.075)
-mesh = SubResource("Box_61")
+mesh = SubResource("Box_62")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="JambRight" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.83, 1.05, -3.075)
-mesh = SubResource("Box_61")
+mesh = SubResource("Box_62")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="Head" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 2.08, -3.075)
-mesh = SubResource("Box_62")
+mesh = SubResource("Box_63")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="StileLeft" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 1.03, -3.075)
-mesh = SubResource("Box_63")
+mesh = SubResource("Box_64")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="StileRight" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.78, 1.03, -3.075)
-mesh = SubResource("Box_63")
+mesh = SubResource("Box_64")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="RailTop" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 2.025, -3.075)
-mesh = SubResource("Box_64")
+mesh = SubResource("Box_65")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="RailBottom" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 0.115, -3.075)
-mesh = SubResource("Box_65")
+mesh = SubResource("Box_66")
 surface_material_override/0 = ExtResource("12_aluminiumdark")
 layers = 4
 
 [node name="Threshold" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 0.01, -3.07)
-mesh = SubResource("Box_66")
+mesh = SubResource("Box_67")
 surface_material_override/0 = ExtResource("20_steelworn")
 layers = 4
 
 [node name="Pane" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 1.1, -3.075)
-mesh = SubResource("Quad_67")
+mesh = SubResource("Quad_68")
 surface_material_override/0 = ExtResource("21_doorpane")
 cast_shadow = 0
 gi_mode = 0
@@ -1756,7 +1768,7 @@ layers = 16
 
 [node name="Lettering" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.375, 1.62, -3.068)
-mesh = SubResource("Quad_68")
+mesh = SubResource("Quad_69")
 surface_material_override/0 = ExtResource("22_doorlettering")
 cast_shadow = 0
 gi_mode = 0
@@ -1764,240 +1776,240 @@ layers = 4
 
 [node name="PushBar" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 1.02, -3.052)
-mesh = SubResource("Tube_69")
+mesh = SubResource("Tube_70")
 surface_material_override/0 = ExtResource("20_steelworn")
 layers = 4
 
 [node name="CloserBody" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.015, -3.03)
-mesh = SubResource("Box_70")
+mesh = SubResource("Box_71")
 surface_material_override/0 = ExtResource("23_aluminium")
 layers = 4
 
 [node name="CloserArm" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(0.91355, 0, 0.40674, 0, 1, 0, -0.40674, 0, 0.91355, 1.43, 2.055, -3.01)
-mesh = SubResource("Box_71")
+mesh = SubResource("Box_72")
 surface_material_override/0 = ExtResource("20_steelworn")
 layers = 4
 
 [node name="Mat" type="MeshInstance3D" parent="Interior/StreetDoor"]
 transform = Transform3D(0.99844, 0, 0.05582, 0, 1, 0, -0.05582, 0, 0.99844, 1.355, 0.009, -2.48)
-mesh = SubResource("Box_72")
+mesh = SubResource("Box_73")
 surface_material_override/0 = ExtResource("9_rubberbase")
 
 [node name="Counter" type="Node3D" parent="Interior"]
 
 [node name="Body" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0.16)
-mesh = SubResource("Box_73")
+mesh = SubResource("Box_74")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="Toe" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.17)
-mesh = SubResource("Box_74")
+mesh = SubResource("Box_75")
 surface_material_override/0 = ExtResource("9_rubberbase")
 
 [node name="Front1" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.565, -0.095)
-mesh = SubResource("Box_75")
+mesh = SubResource("Box_76")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front2" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.565, -0.095)
-mesh = SubResource("Box_76")
+mesh = SubResource("Box_77")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front3" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.565, -0.095)
-mesh = SubResource("Box_77")
+mesh = SubResource("Box_78")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front4" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.565, -0.095)
-mesh = SubResource("Box_78")
+mesh = SubResource("Box_79")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front5" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.565, -0.095)
-mesh = SubResource("Box_79")
+mesh = SubResource("Box_80")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front6" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.565, -0.095)
-mesh = SubResource("Box_80")
+mesh = SubResource("Box_81")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front7" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.565, -0.095)
-mesh = SubResource("Box_81")
+mesh = SubResource("Box_82")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front8" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.565, -0.095)
-mesh = SubResource("Box_82")
+mesh = SubResource("Box_83")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front9" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.565, -0.095)
-mesh = SubResource("Box_83")
+mesh = SubResource("Box_84")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front10" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.565, -0.095)
-mesh = SubResource("Box_84")
+mesh = SubResource("Box_85")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front11" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, -0.095)
-mesh = SubResource("Box_85")
+mesh = SubResource("Box_86")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front12" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.565, -0.095)
-mesh = SubResource("Box_86")
+mesh = SubResource("Box_87")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front13" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.565, -0.095)
-mesh = SubResource("Box_87")
+mesh = SubResource("Box_88")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front14" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.565, -0.095)
-mesh = SubResource("Box_88")
+mesh = SubResource("Box_89")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front15" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.565, -0.095)
-mesh = SubResource("Box_89")
+mesh = SubResource("Box_90")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front16" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.565, -0.095)
-mesh = SubResource("Box_90")
+mesh = SubResource("Box_91")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front17" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.565, -0.095)
-mesh = SubResource("Box_91")
+mesh = SubResource("Box_92")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front18" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.565, -0.095)
-mesh = SubResource("Box_92")
+mesh = SubResource("Box_93")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front19" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.565, -0.095)
-mesh = SubResource("Box_93")
+mesh = SubResource("Box_94")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front20" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.565, -0.095)
-mesh = SubResource("Box_94")
+mesh = SubResource("Box_95")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Front21" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.565, -0.095)
-mesh = SubResource("Box_95")
+mesh = SubResource("Box_96")
 surface_material_override/0 = ExtResource("10_walnutpanel")
 
 [node name="Top" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.15)
-mesh = SubResource("Box_96")
+mesh = SubResource("Box_97")
 surface_material_override/0 = ExtResource("24_countertop")
 
 [node name="EdgeLobby" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.203)
-mesh = SubResource("Box_97")
+mesh = SubResource("Box_98")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="EdgeDesk" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.503)
-mesh = SubResource("Box_97")
+mesh = SubResource("Box_98")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Screen" type="Node3D" parent="Interior/Counter"]
 
 [node name="Post1" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08, 1.635, 0)
-mesh = SubResource("Box_98")
+mesh = SubResource("Box_99")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Post2" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.635, 0)
-mesh = SubResource("Box_98")
+mesh = SubResource("Box_99")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Post3" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.635, 0)
-mesh = SubResource("Box_98")
+mesh = SubResource("Box_99")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Post4" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08, 1.635, 0)
-mesh = SubResource("Box_98")
+mesh = SubResource("Box_99")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="HeadRail" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.185, 0)
-mesh = SubResource("Box_99")
+mesh = SubResource("Box_100")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Header" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
-mesh = SubResource("Box_100")
+mesh = SubResource("Box_101")
 surface_material_override/0 = ExtResource("8_plaster")
 
 [node name="Rail1" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.086, 0)
-mesh = SubResource("Box_101")
+mesh = SubResource("Box_102")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Glass1" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.635, 0)
-mesh = SubResource("Quad_103")
-surface_material_override/0 = SubResource("DeskGlass_102")
+mesh = SubResource("Quad_104")
+surface_material_override/0 = SubResource("DeskGlass_103")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Rail2" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.188, 0)
-mesh = SubResource("Box_104")
+mesh = SubResource("Box_105")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Glass2" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.6825, 0)
-mesh = SubResource("Quad_106")
-surface_material_override/0 = SubResource("DeskGlass_105")
+mesh = SubResource("Quad_107")
+surface_material_override/0 = SubResource("DeskGlass_106")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Rail3" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 1.086, 0)
-mesh = SubResource("Box_107")
+mesh = SubResource("Box_108")
 surface_material_override/0 = ExtResource("23_aluminium")
 
 [node name="Glass3" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 1.635, 0)
-mesh = SubResource("Quad_109")
-surface_material_override/0 = SubResource("DeskGlass_108")
+mesh = SubResource("Quad_110")
+surface_material_override/0 = SubResource("DeskGlass_109")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="GlassEdge" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.214, 0)
-mesh = SubResource("Box_110")
+mesh = SubResource("Box_111")
 surface_material_override/0 = ExtResource("28_glassedge")
 
 [node name="SpeakRing" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.02, 1.53, 0.004)
-mesh = SubResource("Lathe_111")
+mesh = SubResource("Lathe_112")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="SpeakGrille" type="MeshInstance3D" parent="Interior/Counter/Screen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.53, 0.007)
-mesh = SubResource("Quad_112")
+mesh = SubResource("Quad_113")
 surface_material_override/0 = ExtResource("29_grille")
 cast_shadow = 1
 gi_mode = 0
@@ -2007,137 +2019,137 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.071, 0.01)
 
 [node name="Plate" type="MeshInstance3D" parent="Interior/Counter/Tray"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
-mesh = SubResource("Box_113")
+mesh = SubResource("Box_114")
 surface_material_override/0 = ExtResource("30_traysteel")
 
 [node name="LipL" type="MeshInstance3D" parent="Interior/Counter/Tray"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.01, 0)
-mesh = SubResource("Box_114")
+mesh = SubResource("Box_115")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="LipR" type="MeshInstance3D" parent="Interior/Counter/Tray"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.01, 0)
-mesh = SubResource("Box_114")
+mesh = SubResource("Box_115")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="LipF" type="MeshInstance3D" parent="Interior/Counter/Tray"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.17)
-mesh = SubResource("Box_115")
+mesh = SubResource("Box_116")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="NoticeFront" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(-0.99978, 0.02094, 0, 0.02094, 0.99978, 0, 0, 0, -1, 0.98, 1.72, -0.0045)
-mesh = SubResource("Quad_116")
+mesh = SubResource("Quad_117")
 surface_material_override/0 = ExtResource("31_signbell")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="NoticeBack" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(0.99978, 0.02094, 0, -0.02094, 0.99978, 0, 0, 0, 1, 0.98, 1.72, -0.0035)
-mesh = SubResource("Quad_116")
+mesh = SubResource("Quad_117")
 surface_material_override/0 = ExtResource("17_paperplain")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Tape1" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(0.78801, -0.61566, 0, 0.61566, 0.78801, 0, 0, 0, 1, 0.88, 1.782, -0.0025)
-mesh = SubResource("Quad_117")
+mesh = SubResource("Quad_118")
 surface_material_override/0 = ExtResource("32_tape")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Tape2" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(0.75471, 0.65606, 0, -0.65606, 0.75471, 0, 0, 0, 1, 1.08, 1.78, -0.0025)
-mesh = SubResource("Quad_117")
+mesh = SubResource("Quad_118")
 surface_material_override/0 = ExtResource("32_tape")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Tape3" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(0.81915, -0.57358, 0, 0.57358, 0.81915, 0, 0, 0, 1, 1.078, 1.658, -0.0025)
-mesh = SubResource("Quad_117")
+mesh = SubResource("Quad_118")
 surface_material_override/0 = ExtResource("32_tape")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="DrawerFront1" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.905, 0.418)
-mesh = SubResource("Box_118")
+mesh = SubResource("Box_119")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DrawerPull1" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.905, 0.427)
-mesh = SubResource("Tube_119")
+mesh = SubResource("Tube_120")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DoorFront1" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.455, 0.418)
-mesh = SubResource("Box_120")
+mesh = SubResource("Box_121")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DoorPull1" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.7, 0.427)
-mesh = SubResource("Tube_121")
+mesh = SubResource("Tube_122")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DrawerFront2" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.905, 0.418)
-mesh = SubResource("Box_122")
+mesh = SubResource("Box_123")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DrawerPull2" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.905, 0.427)
-mesh = SubResource("Tube_119")
+mesh = SubResource("Tube_120")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DoorFront2" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.455, 0.418)
-mesh = SubResource("Box_123")
+mesh = SubResource("Box_124")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DoorPull2" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.7, 0.427)
-mesh = SubResource("Tube_121")
+mesh = SubResource("Tube_122")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DrawerFront3" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.905, 0.418)
-mesh = SubResource("Box_124")
+mesh = SubResource("Box_125")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DrawerPull3" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.905, 0.427)
-mesh = SubResource("Tube_119")
+mesh = SubResource("Tube_120")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DoorFront3" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.455, 0.418)
-mesh = SubResource("Box_125")
+mesh = SubResource("Box_126")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DoorPull3" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.7, 0.427)
-mesh = SubResource("Tube_121")
+mesh = SubResource("Tube_122")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DrawerFront4" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.905, 0.418)
-mesh = SubResource("Box_126")
+mesh = SubResource("Box_127")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DrawerPull4" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.905, 0.427)
-mesh = SubResource("Tube_119")
+mesh = SubResource("Tube_120")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="DoorFront4" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.455, 0.418)
-mesh = SubResource("Box_127")
+mesh = SubResource("Box_128")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="DoorPull4" type="MeshInstance3D" parent="Interior/Counter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.7, 0.427)
-mesh = SubResource("Tube_121")
+mesh = SubResource("Tube_122")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="OnCounter" type="Node3D" parent="Interior"]
@@ -2194,7 +2206,7 @@ share = 1
 
 [node name="GuestPage" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(0.99756, 0.06976, 0, 0, 0, 1, 0.06976, -0.99756, 0, 0.0775, 1.104, 0.3415)
-mesh = SubResource("Quad_128")
+mesh = SubResource("Quad_129")
 surface_material_override/0 = ExtResource("40_guestpage")
 cast_shadow = 0
 gi_mode = 0
@@ -2206,7 +2218,7 @@ source = ExtResource("41_clipboard2k")
 
 [node name="ClipboardPaper" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(0.97437, 0.22495, 0, 0, 0, 1, 0.22495, -0.97437, 0, 0.505, 1.078, 0.318)
-mesh = SubResource("Quad_129")
+mesh = SubResource("Quad_130")
 surface_material_override/0 = ExtResource("42_daynote")
 cast_shadow = 0
 gi_mode = 0
@@ -2220,21 +2232,21 @@ recentre = 1
 
 [node name="RegCard1" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(0.99027, 0.13917, 0, 0, 0, 1, 0.13917, -0.99027, 0, -0.355, 1.0717, 0.17)
-mesh = SubResource("Quad_130")
+mesh = SubResource("Quad_131")
 surface_material_override/0 = ExtResource("44_registrationca")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="RegCard2" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(0.9954, 0.09585, 0, 0, 0, 1, 0.09585, -0.9954, 0, -0.352, 1.0723, 0.171)
-mesh = SubResource("Quad_130")
+mesh = SubResource("Quad_131")
 surface_material_override/0 = ExtResource("44_registrationca")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="RegCard3" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(0.98629, 0.16505, 0, 0, 0, 1, 0.16505, -0.98629, 0, -0.358, 1.0729, 0.168)
-mesh = SubResource("Quad_130")
+mesh = SubResource("Quad_131")
 surface_material_override/0 = ExtResource("44_registrationca")
 cast_shadow = 1
 gi_mode = 0
@@ -2271,46 +2283,46 @@ source = ExtResource("48_vintagelighter")
 
 [node name="TvCord" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Tube_131")
+mesh = SubResource("Tube_132")
 surface_material_override/0 = ExtResource("49_plasticblack")
 
 [node name="CameraCoax" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Tube_132")
+mesh = SubResource("Tube_133")
 surface_material_override/0 = ExtResource("19_plasticcream")
 
 [node name="LampCord" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Tube_133")
+mesh = SubResource("Tube_134")
 surface_material_override/0 = ExtResource("49_plasticblack")
 
 [node name="OutletLeft" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.097, 0.36, 0.56)
-mesh = SubResource("Box_134")
+mesh = SubResource("Box_135")
 surface_material_override/0 = ExtResource("19_plasticcream")
 
 [node name="OutletRight" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.097, 0.36, 0.56)
-mesh = SubResource("Box_134")
+mesh = SubResource("Box_135")
 surface_material_override/0 = ExtResource("19_plasticcream")
 
 [node name="Envelope" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(0.91355, -0.40674, 0, 0, 0, 1, -0.40674, -0.91355, 0, -1.36, 0.7905, 0.86)
-mesh = SubResource("Quad_135")
+mesh = SubResource("Quad_136")
 surface_material_override/0 = ExtResource("50_rentenvelope")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="Receipt1" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(0.97815, 0.20791, 0, 0, 0, 1, 0.20791, -0.97815, 0, -1.62, 0.79, 0.8)
-mesh = SubResource("Quad_130")
+mesh = SubResource("Quad_131")
 surface_material_override/0 = ExtResource("44_registrationca")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="Receipt2" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(0.9563, -0.29237, 0, 0, 0, 1, -0.29237, -0.9563, 0, -1.57, 0.7912, 0.84)
-mesh = SubResource("Quad_130")
+mesh = SubResource("Quad_131")
 surface_material_override/0 = ExtResource("44_registrationca")
 cast_shadow = 1
 gi_mode = 0
@@ -2320,32 +2332,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.0695, 0.2)
 
 [node name="Dish" type="MeshInstance3D" parent="Interior/OnCounter/Ashtray"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Lathe_136")
+mesh = SubResource("Lathe_137")
 surface_material_override/0 = ExtResource("51_ashtrayglass")
 
 [node name="Butt1" type="MeshInstance3D" parent="Interior/OnCounter/Ashtray"]
 transform = Transform3D(0.86603, 0.5, 0, 0, 0, -1, -0.5, 0.86603, 0, 0.012, 0.0095, 0.008)
-mesh = SubResource("Butt_137")
+mesh = SubResource("Butt_138")
 surface_material_override/0 = ExtResource("52_cigarettefilte")
 
 [node name="Butt2" type="MeshInstance3D" parent="Interior/OnCounter/Ashtray"]
 transform = Transform3D(-0.17365, 0.98481, 0, 0, 0, -1, -0.98481, -0.17365, 0, -0.018, 0.0095, 0.01)
-mesh = SubResource("Butt_138")
+mesh = SubResource("Butt_139")
 surface_material_override/0 = ExtResource("52_cigarettefilte")
 
 [node name="Butt3" type="MeshInstance3D" parent="Interior/OnCounter/Ashtray"]
 transform = Transform3D(-0.98481, 0.17365, 0, 0, 0, -1, -0.17365, -0.98481, 0, 0.004, 0.0095, -0.02)
-mesh = SubResource("Butt_139")
+mesh = SubResource("Butt_140")
 surface_material_override/0 = ExtResource("52_cigarettefilte")
 
 [node name="Butt4" type="MeshInstance3D" parent="Interior/OnCounter/Ashtray"]
 transform = Transform3D(0.42262, 0.90631, 0, 0, 0, -1, -0.90631, 0.42262, 0, -0.008, 0.0095, -0.004)
-mesh = SubResource("Butt_140")
+mesh = SubResource("Butt_141")
 surface_material_override/0 = ExtResource("52_cigarettefilte")
 
 [node name="PhonePlaceholder" type="MeshInstance3D" parent="Interior/OnCounter"]
 transform = Transform3D(0.9703, 0, -0.24192, 0, 1, 0, 0.24192, 0, 0.9703, 1.72, 1.1245, 0.27)
-mesh = SubResource("Box_141")
+mesh = SubResource("Box_142")
 surface_material_override/0 = ExtResource("53_placeholdergre")
 
 [node name="Bell" type="Node3D" parent="Interior/OnCounter"]
@@ -2353,12 +2365,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 1.0695, -0.115)
 
 [node name="Base" type="MeshInstance3D" parent="Interior/OnCounter/Bell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Lathe_142")
+mesh = SubResource("Lathe_143")
 surface_material_override/0 = ExtResource("49_plasticblack")
 
 [node name="Dome" type="MeshInstance3D" parent="Interior/OnCounter/Bell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0)
-mesh = SubResource("Lathe_143")
+mesh = SubResource("Lathe_144")
 surface_material_override/0 = ExtResource("54_bellchrome")
 
 [node name="DeskSide" type="Node3D" parent="Interior"]
@@ -2413,67 +2425,67 @@ script = ExtResource("59_wallclock")
 
 [node name="Slab" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.135, 1.015, 1.905)
-mesh = SubResource("Box_144")
+mesh = SubResource("Box_145")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="CasingLeft" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09, 1.05, 1.415)
-mesh = SubResource("Box_145")
+mesh = SubResource("Box_146")
 surface_material_override/0 = ExtResource("13_painttrim")
 
 [node name="CasingRight" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09, 1.05, 2.395)
-mesh = SubResource("Box_145")
+mesh = SubResource("Box_146")
 surface_material_override/0 = ExtResource("13_painttrim")
 
 [node name="CasingTop" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09, 2.075, 1.905)
-mesh = SubResource("Box_146")
+mesh = SubResource("Box_147")
 surface_material_override/0 = ExtResource("13_painttrim")
 
 [node name="Rose" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 2.114, 0.96, 1.52)
-mesh = SubResource("Lathe_147")
+mesh = SubResource("Lathe_148")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Knob" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 2.106, 0.96, 1.52)
-mesh = SubResource("Lathe_148")
+mesh = SubResource("Lathe_149")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Deadbolt" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 2.114, 1.13, 1.52)
-mesh = SubResource("Lathe_149")
+mesh = SubResource("Lathe_150")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="BoltTurn" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 0.95106, -0.30902, 0, 0.30902, 0.95106, 2.098, 1.13, 1.52)
-mesh = SubResource("Box_150")
+mesh = SubResource("Box_151")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Peephole" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 2.115, 1.5, 1.905)
-mesh = SubResource("Lathe_151")
+mesh = SubResource("Lathe_152")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hinge1" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.108, 0.25, 2.357)
-mesh = SubResource("Box_152")
+mesh = SubResource("Box_153")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hinge2" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.108, 1.75, 2.357)
-mesh = SubResource("Box_152")
+mesh = SubResource("Box_153")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="SwitchPlate" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.097, 1.2, 1.3)
-mesh = SubResource("Box_134")
+mesh = SubResource("Box_135")
 surface_material_override/0 = ExtResource("19_plasticcream")
 
 [node name="SwitchLever" type="MeshInstance3D" parent="Interior/HallDoor"]
 transform = Transform3D(0.91355, 0.40674, 0, -0.40674, 0.91355, 0, 0, 0, 1, 2.09, 1.204, 1.3)
-mesh = SubResource("Box_153")
+mesh = SubResource("Box_154")
 surface_material_override/0 = ExtResource("19_plasticcream")
 
 [node name="KeyBoard" type="Node3D" parent="Interior"]
@@ -2481,17 +2493,17 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.098, 1.52, 0.88)
 
 [node name="Board" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.009)
-mesh = SubResource("Box_154")
+mesh = SubResource("Box_155")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="Strip" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, 0.012)
-mesh = SubResource("Box_155")
+mesh = SubResource("Box_156")
 surface_material_override/0 = ExtResource("13_painttrim")
 
 [node name="Hook1" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0.175, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Key1" type="Node3D" parent="Interior/KeyBoard"]
@@ -2499,32 +2511,32 @@ transform = Transform3D(0.99916, -0.03981, 0.00929, 0.03981, 0.99921, 0, -0.0092
 
 [node name="Ring" type="MeshInstance3D" parent="Interior/KeyBoard/Key1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, 0)
-mesh = SubResource("Tube_157")
+mesh = SubResource("Tube_158")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="Tag" type="MeshInstance3D" parent="Interior/KeyBoard/Key1"]
 transform = Transform3D(0.99902, 0.04417, 0, -0.04417, 0.99902, 0, 0, 0, 1, -0.006, -0.048, -0.004)
-mesh = SubResource("Tag_159")
-surface_material_override/0 = SubResource("KeyTag_158")
+mesh = SubResource("Tag_160")
+surface_material_override/0 = SubResource("KeyTag_159")
 
 [node name="Bow" type="MeshInstance3D" parent="Interior/KeyBoard/Key1"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.009, -0.033, 0.0028)
-mesh = SubResource("Box_160")
+mesh = SubResource("Box_161")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Blade" type="MeshInstance3D" parent="Interior/KeyBoard/Key1"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.0125, -0.06, 0.0028)
-mesh = SubResource("Box_161")
+mesh = SubResource("Box_162")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook2" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.175, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook3" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.175, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Key3" type="Node3D" parent="Interior/KeyBoard"]
@@ -2532,27 +2544,27 @@ transform = Transform3D(0.9904, 0.03848, -0.13279, -0.03882, 0.99925, 0, 0.13269
 
 [node name="Ring" type="MeshInstance3D" parent="Interior/KeyBoard/Key3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, 0)
-mesh = SubResource("Tube_157")
+mesh = SubResource("Tube_158")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="Tag" type="MeshInstance3D" parent="Interior/KeyBoard/Key3"]
 transform = Transform3D(0.99591, 0.09034, 0, -0.09034, 0.99591, 0, 0, 0, 1, -0.006, -0.048, -0.004)
-mesh = SubResource("Tag_159")
-surface_material_override/0 = SubResource("KeyTag_162")
+mesh = SubResource("Tag_160")
+surface_material_override/0 = SubResource("KeyTag_163")
 
 [node name="Bow" type="MeshInstance3D" parent="Interior/KeyBoard/Key3"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.009, -0.033, 0.0028)
-mesh = SubResource("Box_160")
+mesh = SubResource("Box_161")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Blade" type="MeshInstance3D" parent="Interior/KeyBoard/Key3"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.0125, -0.06, 0.0028)
-mesh = SubResource("Box_161")
+mesh = SubResource("Box_162")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook4" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.175, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Key4" type="Node3D" parent="Interior/KeyBoard"]
@@ -2560,32 +2572,32 @@ transform = Transform3D(0.99435, -0.02155, -0.1039, 0.02167, 0.99977, 0, 0.10387
 
 [node name="Ring" type="MeshInstance3D" parent="Interior/KeyBoard/Key4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, 0)
-mesh = SubResource("Tube_157")
+mesh = SubResource("Tube_158")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="Tag" type="MeshInstance3D" parent="Interior/KeyBoard/Key4"]
 transform = Transform3D(0.99789, -0.06492, 0, 0.06492, 0.99789, 0, 0, 0, 1, -0.006, -0.048, -0.004)
-mesh = SubResource("Tag_159")
-surface_material_override/0 = SubResource("KeyTag_163")
+mesh = SubResource("Tag_160")
+surface_material_override/0 = SubResource("KeyTag_164")
 
 [node name="Bow" type="MeshInstance3D" parent="Interior/KeyBoard/Key4"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.009, -0.033, 0.0028)
-mesh = SubResource("Box_160")
+mesh = SubResource("Box_161")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Blade" type="MeshInstance3D" parent="Interior/KeyBoard/Key4"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.0125, -0.06, 0.0028)
-mesh = SubResource("Box_161")
+mesh = SubResource("Box_162")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook5" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0.02, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook6" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.02, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Key6" type="Node3D" parent="Interior/KeyBoard"]
@@ -2593,85 +2605,85 @@ transform = Transform3D(0.97456, 0.10878, 0.19596, -0.11093, 0.99383, 0, -0.1947
 
 [node name="Ring" type="MeshInstance3D" parent="Interior/KeyBoard/Key6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, 0)
-mesh = SubResource("Tube_157")
+mesh = SubResource("Tube_158")
 surface_material_override/0 = ExtResource("20_steelworn")
 
 [node name="Tag" type="MeshInstance3D" parent="Interior/KeyBoard/Key6"]
 transform = Transform3D(0.99918, -0.04056, 0, 0.04056, 0.99918, 0, 0, 0, 1, -0.006, -0.048, -0.004)
-mesh = SubResource("Tag_159")
-surface_material_override/0 = SubResource("KeyTag_164")
+mesh = SubResource("Tag_160")
+surface_material_override/0 = SubResource("KeyTag_165")
 
 [node name="Bow" type="MeshInstance3D" parent="Interior/KeyBoard/Key6"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.009, -0.033, 0.0028)
-mesh = SubResource("Box_160")
+mesh = SubResource("Box_161")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Blade" type="MeshInstance3D" parent="Interior/KeyBoard/Key6"]
 transform = Transform3D(0.99027, -0.13917, 0, 0.13917, 0.99027, 0, 0, 0, 1, 0.0125, -0.06, 0.0028)
-mesh = SubResource("Box_161")
+mesh = SubResource("Box_162")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook7" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.02, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook8" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.02, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook9" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, -0.135, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook10" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, -0.135, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook11" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -0.135, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Hook12" type="MeshInstance3D" parent="Interior/KeyBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, -0.135, 0.018)
-mesh = SubResource("Tube_156")
+mesh = SubResource("Tube_157")
 surface_material_override/0 = ExtResource("60_brass")
 
 [node name="Rates" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(-0.99995, -0.01047, 0, -0.01047, 0.99995, 0, 0, 0, -1, -0.55, 1.62, 2.598)
-mesh = SubResource("Quad_165")
+mesh = SubResource("Quad_166")
 surface_material_override/0 = ExtResource("62_signrates")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="Calendar" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(-0.9999, 0.01396, 0, 0.01396, 0.9999, 0, 0, 0, -1, 0.62, 1.55, 2.597)
-mesh = SubResource("Quad_166")
+mesh = SubResource("Quad_167")
 surface_material_override/0 = ExtResource("63_calendar")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="FirePlan" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(-0.99998, -0.00698, 0, -0.00698, 0.99998, 0, 0, 0, -1, 1.15, 1.62, 2.597)
-mesh = SubResource("Quad_167")
+mesh = SubResource("Quad_168")
 surface_material_override/0 = ExtResource("64_fireplan")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="Licence" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(-0.99996, 0.00873, 0, 0.00873, 0.99996, 0, 0, 0, -1, -1.05, 1.72, 2.597)
-mesh = SubResource("Quad_168")
+mesh = SubResource("Quad_169")
 surface_material_override/0 = ExtResource("65_licence")
 cast_shadow = 1
 gi_mode = 0
 
 [node name="Outlet" type="MeshInstance3D" parent="Interior"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.32, 2.597)
-mesh = SubResource("Box_169")
+mesh = SubResource("Box_170")
 surface_material_override/0 = ExtResource("19_plasticcream")
 
 [node name="Lobby" type="Node3D" parent="Interior"]
@@ -2699,12 +2711,12 @@ tint = Color(0.8, 0.76, 0.7, 1)
 
 [node name="HeaterPlaceholder" type="MeshInstance3D" parent="Interior/Lobby"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.3, -2.89)
-mesh = SubResource("Box_170")
+mesh = SubResource("Box_171")
 surface_material_override/0 = ExtResource("53_placeholdergre")
 
 [node name="HeaterNote" type="MeshInstance3D" parent="Interior/Lobby"]
 transform = Transform3D(0.99905, 0.04362, 0, -0.04362, 0.99905, 0, 0, 0, 1, -0.8, 0.4, -2.797)
-mesh = SubResource("Quad_171")
+mesh = SubResource("Quad_172")
 surface_material_override/0 = ExtResource("71_signheater")
 cast_shadow = 1
 gi_mode = 0
@@ -2714,7 +2726,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.097, 1.5, -1.05)
 
 [node name="Board" type="MeshInstance3D" parent="Interior/Lobby/PostcardBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-mesh = SubResource("Box_172")
+mesh = SubResource("Box_173")
 surface_material_override/0 = ExtResource("11_walnutdoor")
 
 [node name="Card1" type="Node3D" parent="Interior/Lobby/PostcardBoard"]
@@ -2856,37 +2868,37 @@ cast_shadow = false
 
 [node name="HousingLobby" type="MeshInstance3D" parent="Interior/CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 2.588, -1.535)
-mesh = SubResource("Box_173")
+mesh = SubResource("Box_174")
 surface_material_override/0 = ExtResource("78_fixturepaint")
 cast_shadow = 0
 
 [node name="HousingLobbyEnd1" type="MeshInstance3D" parent="Interior/CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6425, 2.566, -1.535)
-mesh = SubResource("Box_174")
+mesh = SubResource("Box_175")
 surface_material_override/0 = ExtResource("78_fixturepaint")
 cast_shadow = 0
 
 [node name="HousingLobbyEnd2" type="MeshInstance3D" parent="Interior/CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3425, 2.566, -1.535)
-mesh = SubResource("Box_174")
+mesh = SubResource("Box_175")
 surface_material_override/0 = ExtResource("78_fixturepaint")
 cast_shadow = 0
 
 [node name="HousingDesk" type="MeshInstance3D" parent="Interior/CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.588, 1.35)
-mesh = SubResource("Box_175")
+mesh = SubResource("Box_176")
 surface_material_override/0 = ExtResource("78_fixturepaint")
 cast_shadow = 0
 
 [node name="HousingDeskEnd1" type="MeshInstance3D" parent="Interior/CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2925, 2.566, 1.35)
-mesh = SubResource("Box_176")
+mesh = SubResource("Box_177")
 surface_material_override/0 = ExtResource("78_fixturepaint")
 cast_shadow = 0
 
 [node name="HousingDeskEnd2" type="MeshInstance3D" parent="Interior/CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6925, 2.566, 1.35)
-mesh = SubResource("Box_176")
+mesh = SubResource("Box_177")
 surface_material_override/0 = ExtResource("78_fixturepaint")
 cast_shadow = 0
 
@@ -3083,35 +3095,35 @@ monitor_light = NodePath("../Interior/OnCounter/MonitorGlow")
 
 [node name="Floor" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.2)
-shape = SubResource("Shape_177")
+shape = SubResource("Shape_178")
 
 [node name="Left" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.3, -0.2)
-shape = SubResource("Shape_178")
+shape = SubResource("Shape_179")
 
 [node name="Right" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.3, -0.2)
-shape = SubResource("Shape_178")
+shape = SubResource("Shape_179")
 
 [node name="Back" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 2.7)
-shape = SubResource("Shape_179")
+shape = SubResource("Shape_180")
 
 [node name="Front" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -3.1)
-shape = SubResource("Shape_179")
+shape = SubResource("Shape_180")
 
 [node name="Counter" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.15)
-shape = SubResource("Shape_180")
+shape = SubResource("Shape_181")
 
 [node name="Desk" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0.4, 1.62)
-shape = SubResource("Shape_181")
+shape = SubResource("Shape_182")
 
 [node name="Chair" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.4, -1.15)
-shape = SubResource("Shape_182")
+shape = SubResource("Shape_183")
 
 [node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 1.3)
@@ -3120,7 +3132,7 @@ camera = NodePath("Camera")
 
 [node name="Body" type="CollisionShape3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
-shape = SubResource("CapsuleShape3D_183")
+shape = SubResource("CapsuleShape3D_184")
 
 [node name="Camera" type="Camera3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.64, 0)
@@ -3128,7 +3140,7 @@ current = true
 fov = 58.0
 near = 0.05
 far = 220.0
-attributes = SubResource("CameraAttributesPractical_184")
+attributes = SubResource("CameraAttributesPractical_185")
 
 [node name="Film" type="CanvasLayer" parent="." node_paths=PackedStringArray("target")]
 layer = 10

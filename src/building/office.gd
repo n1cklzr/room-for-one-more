@@ -20,13 +20,17 @@ func _ready() -> void:
 	Quality.apply(get_tree())
 	# models are placed in their own _ready, so wait one frame before baking
 	await get_tree().process_frame
-	bake_light()
+	# the browser version has its light baked into textures instead
+	if voxel_gi != null:
+		bake_light()
 	light_ready.emit()
 
 
 func _tune() -> void:
+	if Quality.in_browser():
+		environment.environment.tonemap_exposure = Tuning.num("browser/exposure")
 	environment.environment.volumetric_fog_density = Tuning.num("light/fog_density")
-	if voxel_gi.data != null:
+	if voxel_gi != null and voxel_gi.data != null:
 		voxel_gi.data.energy = Tuning.num("light/gi_energy")
 	var reach: Array[float] = [16.0, 14.0, 4.0]
 	var gain: Array[float] = [5.0, 7.0, 1.6]

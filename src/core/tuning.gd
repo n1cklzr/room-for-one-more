@@ -15,6 +15,8 @@ const SCHEMA: Dictionary[String, Vector2] = {
 	"player/step_length": Vector2(0.3, 1.5),
 	"exposure/sensitivity_min": Vector2(0, 5000), "exposure/sensitivity_max": Vector2(10, 20000),
 	"exposure/scale": Vector2(0.05, 2), "exposure/speed": Vector2(0.01, 50),
+	"browser/exposure": Vector2(0.05, 20), "browser/cctv_exposure": Vector2(0.01, 50), "browser/scale_low": Vector2(0.2, 1),
+	"browser/scale_high": Vector2(0.2, 1), "browser/touch_turn": Vector2(0.2, 10),
 	"film/grain": Vector2(0, 0.5), "film/grain_dark_boost": Vector2(0, 5), "film/vignette": Vector2(0, 1), "film/softness": Vector2(0, 1),
 	"light/fluorescent": Vector2(0, 100), "light/desk_lamp": Vector2(0, 100), "light/neon_red": Vector2(0, 100), "light/window_glow": Vector2(0, 20),
 	"light/neon_white": Vector2(0, 100), "light/sodium": Vector2(0, 200), "light/monitor": Vector2(0, 20),

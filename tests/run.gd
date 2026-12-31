@@ -102,6 +102,8 @@ func _test_office() -> void:
 	check(absf(player.global_position.y) < 0.03, "player stands on the floor (y = %.3f)" % player.global_position.y)
 	check(absf(player.camera.global_position.y - 1.64) < 0.05, "eyes are 1.64 m above the floor")
 	await _test_walking(player)
+	_test_browser_parts()
+	_test_touch(player)
 	var empty: int = 0
 	for node: Node in office.find_children("*", "", true, false):
 		var pick := node as ModelPick
@@ -146,3 +148,46 @@ func _hold(key: Key, frames: int) -> void:
 		Input.parse_input_event(event)
 		for i: int in frames if down else 20:
 			await get_tree().physics_frame
+
+
+func _test_browser_parts() -> void:
+	var low: float = Tuning.num("browser/scale_low")
+	var high: float = Tuning.num("browser/scale_high")
+	check(low < high, "browser resolution limits are the right way round")
+	check(FramePacer.next_scale(0.7, 25.0, true) < 0.7, "a slow phone gets a lower resolution")
+	check(is_equal_approx(FramePacer.next_scale(low, 10.0, true), low), "but never below the limit")
+	check(FramePacer.next_scale(0.6, 60.0, true) > 0.6, "a fast phone gets a higher one")
+	check(is_equal_approx(FramePacer.next_scale(0.6, 60.0, false), 0.6), "unless it already struggled")
+	check(is_equal_approx(FramePacer.next_scale(0.6, 50.0, true), 0.6), "in between nothing changes")
+
+
+func _test_touch(player: Player) -> void:
+	var touch := TouchControls.new()
+	touch.player = player
+	add_child(touch)
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	var press := InputEventScreenTouch.new()
+	press.pressed = true
+	press.position = size * Vector2(0.2, 0.6)
+	touch._input(press)
+	var drag := InputEventScreenDrag.new()
+	drag.position = press.position - Vector2(0.0, size.y * 0.5)
+	touch._input(drag)
+	check(player.stick.is_equal_approx(Vector2(0.0, -1.0)), "dragging up on the left walks forward (%s)" % player.stick)
+	var before: float = player._yaw
+	var second := InputEventScreenTouch.new()
+	second.index = 1
+	second.pressed = true
+	second.position = size * Vector2(0.8, 0.5)
+	touch._input(second)
+	var swipe := InputEventScreenDrag.new()
+	swipe.index = 1
+	swipe.position = second.position
+	swipe.relative = Vector2(size.y * 0.1, 0.0)
+	touch._input(swipe)
+	check(player._yaw < before, "dragging on the right turns while walking")
+	press.pressed = false
+	touch._input(press)
+	check(player.stick == Vector2.ZERO, "letting go stops")
+	player.look(before, 0.0)
+	touch.queue_free()

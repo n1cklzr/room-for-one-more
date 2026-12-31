@@ -35,7 +35,10 @@ func _ready() -> void:
 	env.glow_enabled = true
 	env.glow_intensity = 0.5
 	var attributes := CameraAttributesPractical.new()
-	attributes.auto_exposure_enabled = true
+	if Quality.in_browser():
+		attributes.exposure_multiplier = Tuning.num("browser/cctv_exposure")
+	else:
+		attributes.auto_exposure_enabled = true
 	attributes.auto_exposure_scale = 0.16
 	attributes.auto_exposure_speed = 6.0
 	attributes.auto_exposure_min_sensitivity = 50.0
@@ -45,7 +48,8 @@ func _ready() -> void:
 		view.size = size
 		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		view.positional_shadow_atlas_size = 1024
-		view.msaa_3d = Viewport.MSAA_2X
+		if not Quality.in_browser():
+			view.msaa_3d = Viewport.MSAA_2X
 		add_child(view)
 		var eye := Camera3D.new()
 		eye.environment = env

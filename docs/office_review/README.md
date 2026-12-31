@@ -75,3 +75,15 @@ Pictures: [desk](round_5/desk.jpg), [guest](round_5/guest.jpg), [counter](round_
 | The back of the TV is still a bit bright and bare | Darker again |
 | From the desk, the raised blind shows uneven stripes | Slats lie flatter |
 | Fine grain on the pass tray in still pictures | Not a surface fault: soft shadows need more frames to settle. Final pictures use 20 instead of 12 |
+
+## Round 6: final check
+
+Pictures: [desk](round_6/desk.jpg), [guest](round_6/guest.jpg), [counter](round_6/counter.jpg), [monitor](round_6/monitor.jpg), [window](round_6/window.jpg), [keys](round_6/keys.jpg), [hero](round_6/hero.jpg)
+
+The blind is even, the TV back is dark, and the tray is clean. Library textures now sit compressed in graphics memory, with no visible difference.
+
+Still open, on purpose:
+
+- The **phone** and the **heater** are gray placeholders. Nothing in the approved libraries fits.
+- There is no **brochure rack** yet, for the same reason.
+- The **frame rate** on a real graphics card is unconfirmed until the benchmark runs on the RX 6600.

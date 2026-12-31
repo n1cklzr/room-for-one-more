@@ -5,9 +5,11 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 uniform sampler2D arm_tex : filter_linear_mipmap_anisotropic;
-uniform sampler2D feed_tex : source_color, filter_nearest, repeat_disable, hint_default_black;
 uniform sampler2D previous_tex : source_color, filter_nearest, repeat_disable, hint_default_black;
+#endif
+uniform sampler2D feed_tex : source_color, filter_nearest, repeat_disable, hint_default_black;
 uniform sampler2D overlay_tex : source_color, filter_linear, repeat_disable, hint_default_transparent;
 uniform vec4 screen_rect = vec4(0.691, 0.011, 0.994, 0.235);
 uniform vec2 feed_size = vec2(352.0, 240.0);
@@ -29,7 +31,11 @@ float luma(vec3 c) {
 }
 
 float grab(vec2 uv) {
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	return mix(luma(texture(feed_tex, uv).rgb), luma(texture(previous_tex, uv).rgb), smear * 0.5);
+#else
+	return luma(texture(feed_tex, uv).rgb);
+#endif
 }
 
 vec3 feed(vec2 uv) {
@@ -69,7 +75,11 @@ vec3 feed(vec2 uv) {
 }
 
 void fragment() {
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	vec3 arm = texture(arm_tex, UV).rgb;
+#else
+	vec3 arm = vec3(1.0, 0.55, 0.0);
+#endif
 	vec3 plastic = texture(albedo_tex, UV).rgb;
 	// squeeze the light greys, keep the detail in the blacks
 	ALBEDO = plastic * shell / (vec3(1.0) + plastic * 7.5);

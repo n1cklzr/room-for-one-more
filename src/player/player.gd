@@ -6,6 +6,9 @@ extends CharacterBody3D
 @export var camera: Camera3D
 @export var controllable: bool = true
 
+## Set by the touch controls, same directions as the keys.
+var stick: Vector2 = Vector2.ZERO
+
 var _yaw: float = 0.0
 var _pitch: float = 0.0
 var _time: float = 0.0
@@ -18,7 +21,8 @@ func _ready() -> void:
 	_yaw = rotation.y
 	Tuning.reloaded.connect(_apply)
 	_apply()
-	if controllable and DisplayServer.get_name() != "headless":
+	# a browser only hands over the mouse after a click
+	if controllable and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -37,11 +41,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var motion := event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var k: float = Tuning.num("camera/mouse_sensitivity")
-		_yaw -= motion.relative.x * k
-		_pitch = clampf(_pitch - motion.relative.y * k, -1.45, 1.45)
+		turn(motion.relative * k)
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseButton:
+	elif event is InputEventMouseButton and not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventKey and event.is_pressed() and (event as InputEventKey).physical_keycode == KEY_F5:
 		Tuning.reload()
@@ -52,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	if controllable:
 		wish.x = float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))
 		wish.y = float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
+		wish += stick
 	var dir: Vector3 = Basis(Vector3.UP, _yaw) * Vector3(wish.x, 0.0, wish.y).limit_length(1.0)
 	var flat: Vector3 = Vector3(velocity.x, 0.0, velocity.z).move_toward(dir * Tuning.num("player/walk_speed"), Tuning.num("player/acceleration") * delta)
 	velocity = Vector3(flat.x, velocity.y - 9.8 * delta if not is_on_floor() else 0.0, flat.z)
@@ -63,6 +67,12 @@ func _process(delta: float) -> void:
 	_time += delta
 	camera.transform = hand_held(_time, _walked, Vector2(velocity.x, velocity.z).length())
 	rotation.y = _yaw
+
+
+## Turns by an amount in radians.
+func turn(by: Vector2) -> void:
+	_yaw -= by.x
+	_pitch = clampf(_pitch - by.y, -1.45, 1.45)
 
 
 func look(yaw: float, pitch: float) -> void:

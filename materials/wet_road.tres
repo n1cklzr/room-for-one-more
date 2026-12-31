@@ -3,19 +3,17 @@
 [ext_resource type="Shader" path="res://shaders/wet_ground.gdshader" id="1_wetground"]
 [ext_resource type="Texture2D" path="res://assets/polyhaven/textures/worn_asphalt/worn_asphalt_diff_2k.jpg" id="2_wornasphaltdif"]
 [ext_resource type="Texture2D" path="res://assets/polyhaven/textures/worn_asphalt/worn_asphalt_nor_gl_2k.jpg" id="3_wornasphaltnor"]
-[ext_resource type="Texture2D" path="res://assets/polyhaven/textures/worn_asphalt/worn_asphalt_arm_2k.jpg" id="4_wornasphaltarm"]
-[ext_resource type="Texture2D" path="res://assets/polyhaven/textures/worn_asphalt/worn_asphalt_disp_2k.jpg" id="5_wornasphaltdis"]
-[ext_resource type="Texture2D" path="res://assets/generated/puddle_depth.png" id="6_puddledepth"]
-[ext_resource type="Texture2D" path="res://assets/generated/macro_noise.png" id="7_macronoise"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/textures/worn_asphalt/worn_asphalt_disp_2k.jpg" id="4_wornasphaltdis"]
+[ext_resource type="Texture2D" path="res://assets/generated/puddle_depth.png" id="5_puddledepth"]
+[ext_resource type="Texture2D" path="res://assets/generated/macro_noise.png" id="6_macronoise"]
 
 [resource]
 shader = ExtResource("1_wetground")
 shader_parameter/albedo_tex = ExtResource("2_wornasphaltdif")
 shader_parameter/normal_tex = ExtResource("3_wornasphaltnor")
-shader_parameter/arm_tex = ExtResource("4_wornasphaltarm")
-shader_parameter/height_tex = ExtResource("5_wornasphaltdis")
-shader_parameter/puddle_tex = ExtResource("6_puddledepth")
-shader_parameter/macro_tex = ExtResource("7_macronoise")
+shader_parameter/height_tex = ExtResource("4_wornasphaltdis")
+shader_parameter/puddle_tex = ExtResource("5_puddledepth")
+shader_parameter/macro_tex = ExtResource("6_macronoise")
 shader_parameter/tile_metres = 2.4
 shader_parameter/tint = Color(0.7, 0.72, 0.76, 1)
 shader_parameter/puddle_metres = 17

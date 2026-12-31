@@ -1,0 +1,33 @@
+#!/bin/bash
+# Builds the browser version into docs/play.
+#   tools/web/build.sh [stage|scene|bake|export]   one step, or everything
+# Needs Godot 4.8 with its web export templates, and a display (or xvfb).
+set -euo pipefail
+here=$(cd "$(dirname "$0")/../.." && pwd)
+work=$here/build/web_project
+step=${1:-all}
+# the browser scene doesn't exist yet during the first import
+errors() { grep -E 'ERROR|WARNING|rror:' | grep -v office_web.scn || true; }
+display() { if [ -n "${DISPLAY:-}" ]; then "$@"; else xvfb-run -a -s "-screen 0 1280x720x24" "$@"; fi; }
+
+if [[ $step == all || $step == stage ]]; then
+	rm -rf "$work"; mkdir -p "$work"; touch "$here/build/.gdignore"
+	(cd "$here" && cp -r assets config materials scenes shaders src tools project.godot "$work/")
+	python3 "$here/tools/web/stage.py" "$work"
+	godot --headless --import --path "$work" 2>&1 | errors
+fi
+if [[ $step == all || $step == stage || $step == scene ]]; then
+	for part in src shaders config tools/web; do cp -r "$here/$part/." "$work/$part/"; done
+	rm -rf "$work/tools/web/baker"
+	godot --headless --path "$work" res://tools/web/prepare.tscn 2>&1 | grep -v '^Godot'
+fi
+if [[ $step == all || $step == bake ]]; then
+	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep -E 'ERROR|bak|save|Done'
+fi
+if [[ $step == all || $step == export ]]; then
+	mkdir -p "$work/play"
+	godot --headless --path "$work" --export-release Web play/index.html 2>&1 | errors
+	mkdir -p "$here/docs/play"
+	cp "$work"/play/index.{html,js,wasm,pck} "$work"/play/*.js "$here/docs/play/"
+	du -sh "$here/docs/play"
+fi
