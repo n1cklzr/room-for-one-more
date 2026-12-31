@@ -1,5 +1,6 @@
 extends Node
 ## Takes the fixed review pictures of the office.
+## --scene=res://scenes/web/office_web.scn takes them of the browser version.
 ## xvfb-run godot --path . res://tools/capture.tscn --fixed-fps 12 -- --out=DIR [--shots=desk,keys] [--frames=30] [--size=1920x1080]
 
 ## The angles used in every review round. The others are for checking details.
@@ -23,12 +24,15 @@ const SHOTS: Dictionary[String, Array] = {
 func _ready() -> void:
 	var out: String = "/tmp"
 	var frames: int = 30
+	var scene: String = "res://scenes/office/office.tscn"
 	var size := Vector2i(1920, 1080)
 	var wanted: PackedStringArray = REVIEW
 	for arg: String in OS.get_cmdline_user_args():
 		var value: String = arg.get_slice("=", 1)
 		if arg.begins_with("--out="):
 			out = value
+		elif arg.begins_with("--scene="):
+			scene = value
 		elif arg.begins_with("--frames="):
 			frames = int(value)
 		elif arg.begins_with("--shots="):
@@ -37,7 +41,7 @@ func _ready() -> void:
 			size = Vector2i(int(value.get_slice("x", 0)), int(value.get_slice("x", 1)))
 	# start up at a tiny size: baking and shader compiling don't need the pixels
 	get_window().size = Vector2i(320, 180)
-	var office := (load("res://scenes/office/office.tscn") as PackedScene).instantiate() as Office
+	var office := (load(scene) as PackedScene).instantiate() as Office
 	(office.get_node("Player") as Player).controllable = false
 	add_child(office)
 	await office.light_ready

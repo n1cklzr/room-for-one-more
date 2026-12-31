@@ -41,7 +41,7 @@ text = text.replace("[display]\n", "[display]\n\nwindow/dpi/allow_hidpi=true", 1
 text = text.replace("anti_aliasing/quality/use_taa=true", "anti_aliasing/quality/use_taa=false\nanti_aliasing/quality/msaa_3d=1")
 text = text.replace("positional_shadow/atlas_size=4096", "positional_shadow/atlas_size=2048")
 text = text.replace("[layer_names]", '[editor_plugins]\n\nenabled=PackedStringArray("res://addons/baker/plugin.cfg")\n\n[layer_names]')
-text += "\nlightmapping/bake_performance/region_size=256\nlightmapping/lightmap_gi/use_bicubic_filter=true\nreflections/reflection_atlas/reflection_size=256\n"
+text += "\nlightmapping/bake_performance/region_size=256\nlightmapping/lightmap_gi/use_bicubic_filter=true\nreflections/reflection_atlas/reflection_size=256\nreflections/specular_occlusion/enabled=false\n"
 project.write_text(text)
 
 (copy / "addons").mkdir(exist_ok=True)

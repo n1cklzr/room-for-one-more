@@ -1,11 +1,13 @@
 #!/bin/bash
 # Builds the browser version into docs/play.
-#   tools/web/build.sh [stage|scene|bake|export]   one step, or everything
+#   tools/web/build.sh [stage|scene|bake|export] [--draft]   one step, or everything (all)
+# The light bake takes about 40 minutes without a graphics card, or 2 with --draft.
 # Needs Godot 4.8 with its web export templates, and a display (or xvfb).
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd)
 work=$here/build/web_project
 step=${1:-all}
+draft=${2:-}
 # the browser scene doesn't exist yet during the first import
 errors() { grep -E 'ERROR|WARNING|rror:' | grep -v office_web.scn || true; }
 display() { if [ -n "${DISPLAY:-}" ]; then "$@"; else xvfb-run -a -s "-screen 0 1280x720x24" "$@"; fi; }
@@ -19,10 +21,10 @@ fi
 if [[ $step == all || $step == stage || $step == scene ]]; then
 	for part in src shaders config tools/web; do cp -r "$here/$part/." "$work/$part/"; done
 	rm -rf "$work/tools/web/baker"
-	godot --headless --path "$work" res://tools/web/prepare.tscn 2>&1 | grep -v '^Godot'
+	godot --headless --path "$work" res://tools/web/prepare.tscn -- $draft 2>&1 | grep -v '^Godot'
 fi
 if [[ $step == all || $step == bake ]]; then
-	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep -E 'ERROR|bak|save|Done'
+	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep --line-buffered -aE 'ERROR|baking|^save|Done'
 fi
 if [[ $step == all || $step == export ]]; then
 	mkdir -p "$work/play"

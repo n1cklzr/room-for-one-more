@@ -8,7 +8,12 @@ extends Node
 ## as res://scenes/web/office_web.scn, ready for baking.
 
 const OUT: String = "res://scenes/web/office_web.scn"
+const ROOM_GAIN: float = 2.0
 const DATA: String = "res://scenes/web/office_web.lmbake"
+
+
+## A rough bake takes two minutes instead of forty. For testing the build only.
+var _draft: bool = OS.get_cmdline_user_args().has("--draft")
 
 
 func _ready() -> void:
@@ -22,20 +27,27 @@ func _ready() -> void:
 	var texels: float = 0.0
 	for node: Node in office.get_node("Interior").find_children("*", "MeshInstance3D", true, false):
 		var piece := node as MeshInstance3D
-		if piece.gi_mode != GeometryInstance3D.GI_MODE_STATIC or not piece.is_visible_in_tree() or piece.is_queued_for_deletion() or _see_through(piece):
+		if piece.name.begins_with("Slat") or not piece.is_visible_in_tree() or piece.is_queued_for_deletion() or _see_through(piece):
 			piece.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			continue
 		var plain := _plain(piece)
-		if plain.lightmap_unwrap(piece.global_transform, _texel(piece)) != OK:
+		if plain.lightmap_unwrap(piece.global_transform, _texel(piece) * (2.5 if _draft else 1.0)) != OK:
 			push_error("could not unwrap %s" % piece.get_path())
 			continue
 		texels += float(plain.lightmap_size_hint.x * plain.lightmap_size_hint.y)
 		triangles += plain.get_faces().size() / 3
 		piece.mesh = plain
+		piece.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		baked += 1
 	print("%d meshes to bake, %d triangles, %.2f million texels" % [baked, triangles, texels / 1e6])
 	for node: Node in office.find_children("*", "Light3D", true, false):
 		(node as Light3D).light_bake_mode = Light3D.BAKE_STATIC
+	for node: Node in office.get_node("Interior").find_children("*", "Light3D", true, false):
+		# The PC version's eye adapts to the room. Here the room is baked brighter.
+		(node as Light3D).light_energy *= ROOM_GAIN
+	for node: Node in office.get_node("Interior").find_children("Slat*", "MeshInstance3D", true, false):
+		# too thin to bake, so the baker plugin leaves the lamps on for these alone
+		(node as MeshInstance3D).layers |= 1 << 9
 	for node: Node in office.find_children("*", "", true, false):
 		var tuned := node as TunedLight
 		if tuned != null:
@@ -58,8 +70,8 @@ func _ready() -> void:
 
 	var bake := LightmapGI.new()
 	bake.name = "BakedLight"
-	bake.quality = LightmapGI.BAKE_QUALITY_MEDIUM
-	bake.bounces = 4
+	bake.quality = LightmapGI.BAKE_QUALITY_LOW if _draft else LightmapGI.BAKE_QUALITY_MEDIUM
+	bake.bounces = 2 if _draft else 4
 	bake.environment_mode = LightmapGI.ENVIRONMENT_MODE_DISABLED
 	bake.generate_probes_subdiv = LightmapGI.GENERATE_PROBES_DISABLED
 	bake.max_texture_size = 2048
@@ -134,6 +146,19 @@ func _browser_look(office: Office) -> void:
 	env.volumetric_fog_enabled = false
 	env.ssao_enabled = false  # the baked light already has it
 	office.environment.environment = env
+	# browsers ignore the letter mask on the sign's light, so it needs no make-up gain
+	var sign_light: Light3D = office.get_node("Exterior/NeonSign/Glow") as Light3D
+	sign_light.set("area_texture", null)
+	(sign_light.get_node("Tuned") as TunedLight).share = 1.0
+	# without the eye adapting, the neon would burn out to white
+	for node: Node in office.get_node("Exterior/NeonSign").find_children("*", "MeshInstance3D", true, false):
+		var piece := node as MeshInstance3D
+		for i: int in piece.get_surface_override_material_count():
+			var tube := piece.get_surface_override_material(i) as ShaderMaterial
+			if tube != null and tube.shader.resource_path.contains("neon"):
+				var dimmer := tube.duplicate() as ShaderMaterial
+				dimmer.set_shader_parameter("energy", float(str(tube.get_shader_parameter("energy"))) * 0.4)
+				piece.set_surface_override_material(i, dimmer)
 	var camera: Camera3D = (office.get_node("Player") as Player).camera
 	var eye := camera.attributes.duplicate() as CameraAttributesPractical
 	eye.auto_exposure_enabled = false
