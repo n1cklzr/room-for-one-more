@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"gordon"
+full_name = "Gordon Ames"
+stranger = "Older man"
+wetness = 0.25
+blink_length = 0.22
+id_name = "AMES, GORDON T."
+born = "01-30-1933"
+id_address = "9 Mill Lane, Osterby"
+id_number = "C 0394 7720"
+expires = "01-30-1998"
+card_name = "Gordon Ames"
+card_address = "9 Mill Lane, Osterby"
+card_car = "None"
+plate = "None"
+signature = "Gordon Ames"
+greeting = PackedStringArray("Good evening. Which of your rooms are empty tonight?")
+answers = Dictionary[StringName, String]({
+&"from": "I walked. The bus lets you off at the bridge.",
+&"stay": "Until it's light.",
+&"alone": "I'd like one without a neighbor, if there is one.",
+&"why": "I stayed here once with my wife. I wanted to see if I'd remember which room."
+})
+on_key = "No, it wasn't this one. But thank you."
+on_refuse = "I see. You're right to be careful. It's very late."
+on_leave = "I'll wait at the bridge, then."
+questions = 3
+patience = 90
+soft_tells = Array[StringName]([&"gloves", &"no_luggage", &"asks_empty_rooms"])

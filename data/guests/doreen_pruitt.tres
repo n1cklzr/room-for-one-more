@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"doreen"
+full_name = "Doreen Pruitt"
+stranger = "Room 2"
+wetness = 0.0
+id_name = "PRUITT, DOREEN A."
+born = "03-08-1945"
+id_address = "Room 2"
+id_number = "C 5512 0087"
+expires = "03-08-1999"
+card_name = "Doreen Pruitt"
+card_address = "Weekly"
+card_car = "None"
+plate = "None"
+signature = "Doreen P."
+greeting = PackedStringArray("It's Doreen, in two.")
+answers = Dictionary[StringName, String]({
+&"from": "Two, honey. Same as ever.",
+&"stay": "I pay weekly. It's in the book.",
+&"alone": "Unless you count Walt's television.",
+&"why": "Can you ring five? His set is going again and I've got church."
+})
+on_key = "You're a doll."
+on_refuse = "Well. I'll put a pillow over it, then."
+on_leave = "Never mind."
+questions = 4
+patience = 60
+soft_tells = Array[StringName]([])

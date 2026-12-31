@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="NightPlan" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_plan.gd" id="script"]
+[ext_resource type="Resource" path="res://data/guests/dale_heflin.tres" id="dale_heflin"]
+[ext_resource type="Resource" path="res://data/guests/tessa_quill.tres" id="tessa_quill"]
+[ext_resource type="Resource" path="res://data/guests/ray_castellano.tres" id="ray_castellano"]
+[ext_resource type="Resource" path="res://data/guests/gordon_ames.tres" id="gordon_ames"]
+[ext_resource type="Resource" path="res://data/guests/irene_voss.tres" id="irene_voss"]
+[ext_resource type="Resource" path="res://data/guests/doreen_pruitt.tres" id="doreen_pruitt"]
+[ext_resource type="Resource" path="res://data/guests/walt_sobczak.tres" id="walt_sobczak"]
+[ext_resource type="Script" path="res://src/night/night_event.gd" id="event"]
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="gp"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("event")
+time = "11:01 PM"
+kind = 6
+id = &"timecard"
+lines = PackedStringArray("Sign in.")
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("event")
+time = "11:12 PM"
+kind = 0
+guest = ExtResource("dale_heflin")
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("event")
+time = "11:50 PM"
+kind = 0
+guest = ExtResource("tessa_quill")
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("event")
+time = "12:25 AM"
+kind = 1
+guest = ExtResource("doreen_pruitt")
+room = 2
+id = &"tv_too_loud"
+lines = PackedStringArray("It's Doreen, in two.", "His set is going again. Would you ring five for me? I've got church in the morning.")
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("event")
+time = "1:05 AM"
+kind = 0
+guest = ExtResource("ray_castellano")
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("event")
+time = "1:40 AM"
+kind = 2
+room = 2
+id = &"towels"
+lines = PackedStringArray("Sorry, honey, me again. Could I get some towels? No rush. Well. Some rush.")
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("event")
+time = "2:20 AM"
+kind = 0
+guest = ExtResource("gordon_ames")
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("event")
+time = "2:50 AM"
+kind = 3
+id = &"footsteps"
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("event")
+time = "3:45 AM"
+kind = 0
+guest = ExtResource("irene_voss")
+lines = PackedStringArray("You don't have room for one more?")
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("event")
+time = "4:30 AM"
+kind = 4
+id = &"knocking_from_empty_room"
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("event")
+time = "5:20 AM"
+kind = 5
+id = &"key_on_hook_7"
+
+[resource]
+script = ExtResource("script")
+number = 1
+rooms = 6
+rent = 144
+taken = Dictionary[int, ExtResource("gp")]({
+2: ExtResource("doreen_pruitt"),
+5: ExtResource("walt_sobczak")
+})
+events = Array[ExtResource("event")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10")])

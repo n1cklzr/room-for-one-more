@@ -19,6 +19,8 @@ func _ready() -> void:
 	_test_quality()
 	_test_meshes()
 	_test_camera()
+	TestNight.new(check).run()
+	await _test_people()
 	await _test_office()
 	print("%d passed, %d failed" % [_passed, _failed])
 	get_tree().quit(_failed)
@@ -191,3 +193,43 @@ func _test_touch(player: Player) -> void:
 	check(player.stick == Vector2.ZERO, "letting go stops")
 	player.look(before, 0.0)
 	touch.queue_free()
+
+
+## Everyone in the data can stand at the glass, breathe, blink and look.
+func _test_people() -> void:
+	var looks: Dictionary[StringName, GuestProfile] = {}
+	for file: String in DirAccess.get_files_at("res://data/guests"):
+		var guest := load("res://data/guests/" + file.trim_suffix(".remap")) as GuestProfile
+		looks[guest.look] = guest
+	for look: StringName in looks:
+		var person := Person.new()
+		person.who = look
+		add_child(person)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var eyes: float = person.eye_height()
+		check(eyes > 1.45 and eyes < 1.85, "%s stands upright (eyes at %.2f m)" % [look, eyes])
+		check(person.feet_height() > -0.03 and person.feet_height() < 0.15, "%s stands on the floor (ankles at %.2f m)" % [look, person.feet_height()])
+		person.free()
+	var dale := Person.new()
+	dale.blink_length = 0.2
+	add_child(dale)
+	var target := Node3D.new()
+	add_child(target)
+	dale.gaze = target
+	var shut: float = 0.0
+	var last: float = 0.0
+	for i: int in 700:
+		dale._process(0.01)
+		if dale.shape_value(&"EyeBlinkLeft") > 0.5:
+			shut += 0.01
+		last = maxf(last, dale.shape_value(&"EyeBlinkLeft"))
+	check(last > 0.95 and shut > 0.05 and shut < 0.5, "eyes blink, briefly (%.2f s shut in 7 s)" % shut)
+	target.global_position = Vector3(2.0, 1.6, 2.0)
+	dale._process(0.01)
+	check(dale.shape_value(&"EyeLookOutLeft") > 0.5 and dale.shape_value(&"EyeLookOutRight") < 0.01, "eyes follow something on their left")
+	target.global_position = Vector3(-2.0, 1.6, 2.0)
+	dale._process(0.01)
+	check(dale.shape_value(&"EyeLookOutRight") > 0.5 and dale.shape_value(&"EyeLookOutLeft") < 0.01, "and on their right")
+	dale.free()
+	target.free()

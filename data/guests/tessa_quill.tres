@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"tessa"
+full_name = "Tessa Quill"
+stranger = "Woman"
+wetness = 1.0
+blink_length = 0.14
+id_name = "QUILL, TESSA M."
+born = "09-02-1969"
+id_address = "2240 Alder St #6, Corven"
+id_number = "C 8830 1174"
+expires = "09-02-2000"
+card_name = "Tessa Quill"
+card_address = "2240 Alder St, Corven"
+card_car = "Blue hatchback"
+plate = "CRV 318"
+signature = "Tessa Quill"
+greeting = PackedStringArray("Hi. Do you have a room? Not one that faces the road.")
+answers = Dictionary[StringName, String]({
+&"from": "Does that matter?",
+&"stay": "Tonight. Just tonight.",
+&"alone": "Yes. Why, did someone come in?",
+&"why": "I've been driving since it got dark. I just need a door that locks."
+})
+on_key = "Thank you. If anybody asks, I'm not here. Please."
+on_refuse = "It's pouring. You can see it's pouring."
+on_leave = "Forget it. Forget I came in."
+questions = 2
+patience = 60
+soft_tells = Array[StringName]([&"cash", &"watches_lot", &"wont_say_where"])

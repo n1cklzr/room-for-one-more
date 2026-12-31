@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"ray"
+full_name = "Ray Castellano"
+stranger = "Man in a tie"
+wetness = 0.4
+id_name = "CASTELLANO, RAYMOND J."
+born = "11-02-1949"
+id_address = "77 Belvedere Ct, Port Ansel"
+id_number = "C 2016 5538"
+expires = "11-02-1997"
+card_name = "Ray Castellano"
+card_address = "77 Belvedere Ct, Port Ansel"
+card_car = "White sedan"
+plate = "PAN 752"
+signature = "R. J. Castellano"
+greeting = PackedStringArray("There he is! The man with the keys. Or the lady. This glass, I can't see a thing.", "Tell me you've got a room and I'll name a child after you.")
+answers = Dictionary[StringName, String]({
+&"from": "Port Ansel, by way of every diner in between. Water softeners. You ever think about your water?",
+&"stay": "One night. Two, if the water's bad enough.",
+&"alone": "Three marriages, my friend. Alone is the good part.",
+&"why": "The big hotel by the airport lost my booking. Lost it! Like a sock."
+})
+on_key = "You're a saint. I'll leave you a brochure."
+on_refuse = "Is this about the date on the card? It's three weeks. It's still my face."
+on_leave = "All right, all right. I know when a door's closed."
+questions = 4
+patience = 85
+tip = 3
+soft_tells = Array[StringName]([&"expired_id", &"laughs_late"])

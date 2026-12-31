@@ -89,6 +89,10 @@
 [ext_resource type="Script" path="res://src/player/player.gd" id="87_player"]
 [ext_resource type="Script" path="res://src/render/film_layer.gd" id="88_filmlayer"]
 [ext_resource type="Material" path="res://materials/film.tres" id="89_film"]
+[ext_resource type="Material" path="res://materials/panel_gap.tres" id="panel_gap"]
+
+[sub_resource type="BoxMesh" id="PanelGap"]
+size = Vector3(0.005, 0.91, 2.86)
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
 panorama = ExtResource("2_kloppenheim07p")
@@ -1385,6 +1389,16 @@ surface_material_override/0 = ExtResource("9_rubberbase")
 layers = 4
 
 [node name="Panelling" type="Node3D" parent="Interior/Shell"]
+
+[node name="BackingLeft" type="MeshInstance3D" parent="Interior/Shell/Panelling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0985, 0.555, -1.55)
+mesh = SubResource("PanelGap")
+surface_material_override/0 = ExtResource("panel_gap")
+
+[node name="BackingRight" type="MeshInstance3D" parent="Interior/Shell/Panelling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0985, 0.555, -1.55)
+mesh = SubResource("PanelGap")
+surface_material_override/0 = ExtResource("panel_gap")
 
 [node name="Left1" type="MeshInstance3D" parent="Interior/Shell/Panelling"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.094, 0.555, -2.8785)

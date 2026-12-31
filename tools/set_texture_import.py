@@ -26,8 +26,8 @@ for file in sorted((ROOT / "assets").rglob("*.import")):
     if not name.endswith((".jpg.import", ".png.import")):
         continue
     values = {"mipmaps/generate": "true", "detect_3d/compress_to": "0"}
-    if "polyhaven" in file.parts:
+    if {"polyhaven", "rocketbox"} & set(file.parts):
         values["compress/mode"] = "2"
-        values["compress/normal_map"] = "1" if "_nor_" in name else "2"
+        values["compress/normal_map"] = "1" if "_nor_" in name or "_normal." in name else "2"
     count += patch(file, values)
 print(count, "import files changed")

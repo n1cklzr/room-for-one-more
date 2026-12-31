@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"dale"
+full_name = "Dale Heflin"
+stranger = "Trucker"
+wetness = 0.35
+idle = &"m_idle_neutral_01"
+id_name = "HEFLIN, DALE R."
+born = "04-17-1941"
+id_address = "118 Quarry Rd, Tamsen"
+id_number = "C 4471 0925"
+expires = "04-17-1999"
+card_name = "Dale Heflin"
+card_address = "118 Quarry Rd, Tamsen"
+card_car = "Freight tractor"
+plate = "TK 40 881"
+signature = "D. Heflin"
+greeting = PackedStringArray("Evening. You're new.", "Same as always. One night, the bed that doesn't squeak, if it's free.")
+answers = Dictionary[StringName, String]({
+&"from": "Up from Tamsen. Forty thousand pounds of cat litter. Don't laugh.",
+&"stay": "Five hours. Rolling by six.",
+&"alone": "Me and the radio.",
+&"why": "State says I have to sleep eventually."
+})
+on_key = "Night. If that phone rings and it's nobody, just hang up. The last kid never did."
+on_refuse = "Six years I've been stopping here. Well. It's your desk."
+on_leave = "I can sleep in the cab for free, you know."
+questions = 4
+patience = 80
+tip = 2
+soft_tells = Array[StringName]([])

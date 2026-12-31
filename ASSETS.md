@@ -62,7 +62,7 @@
 |---|---|---|
 | [Kloppenheim 07 (Pure Sky)](https://polyhaven.com/a/kloppenheim_07_puresky) | Overcast night sky, kept very dark | 19.6 MB |
 
-## Batch B: Night 1 rooms and hall
+## Batch B: Night 1 rooms and hall ✅ approved, downloaded
 
 | Asset | For | Size |
 |---|---|---|
@@ -84,7 +84,7 @@
 | [Interior Tiles](https://polyhaven.com/a/interior_tiles) | Bathroom | 8.2 MB |
 | [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall) | Hall walls | 10.9 MB |
 
-## Batch C: Night 1 people
+## Batch C: Night 1 people ✅ approved
 
 From [Microsoft Rocketbox](https://github.com/microsoft/microsoft-rocketbox): five guests, two residents, adults only. I'd fetch the small preview pictures first and pick from those. Each avatar is about 90 MB of raw textures, and gets smaller once converted. Animations include idles, breathing, waiting, talking, handling documents, using a phone, knocking and walking.
 

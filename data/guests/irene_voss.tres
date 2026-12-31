@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"irene"
+full_name = "Irene Voss"
+stranger = "Woman"
+wetness = 0.9
+blink_length = 0.24
+id_name = "VOSS, IRENE K."
+born = "06-11-1958"
+id_address = "410 Harbor View, Corven"
+id_number = "C 6127 3306"
+expires = "06-11-2001"
+card_name = "Irene Voss"
+card_address = "410 Harbor View, Corven"
+card_car = "Green wagon"
+plate = "CRV 961"
+signature = "Irene Voss"
+greeting = PackedStringArray("My car died. About a mile back. I walked.", "Please say you have something.")
+answers = Dictionary[StringName, String]({
+&"from": "My sister's. I should have stayed at my sister's.",
+&"stay": "Until somebody can look at the car.",
+&"alone": "There was a man walking the other way. In this. He didn't even look up.",
+&"why": "I told you. The car just stopped. Everything on the dash went dark at once."
+})
+on_key = "Oh, thank God. Thank you. Which way is it?"
+on_refuse = "But the sign says vacancy."
+on_leave = "I'll... I'll sit in the car. It's fine. It's fine."
+questions = 3
+patience = 70
+soft_tells = Array[StringName]([&"long_pauses"])

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="GuestProfile" format=3]
+
+[ext_resource type="Script" path="res://src/guests/guest_profile.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+look = &"walt"
+full_name = "Walt Sobczak"
+stranger = "Room 5"
+wetness = 0.0
+id_name = "SOBCZAK, WALTER"
+born = "12-19-1938"
+id_address = "Room 5"
+id_number = "C 3345 6071"
+expires = "12-19-1999"
+card_name = "Walt Sobczak"
+card_address = "Room 5"
+card_car = "Brown pickup"
+plate = "OST 226"
+signature = "W. Sobczak"
+greeting = PackedStringArray("Hah? Who's this?")
+answers = Dictionary[StringName, String]({
+&"from": "Five. What time is it?",
+&"stay": "Till my knee's better.",
+&"alone": "What kind of question is that?",
+&"why": "Is it Doreen? It's Doreen. All right. I'm turning it down."
+})
+on_key = "Fine."
+on_refuse = "Fine."
+on_leave = "Fine."
+questions = 4
+patience = 60
+soft_tells = Array[StringName]([])
