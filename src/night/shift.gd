@@ -270,6 +270,8 @@ func hang_back() -> void:
 func _use_tray() -> void:
 	if visit == null or visit.stage != Visit.Stage.TALKING:
 		return
+	# what is on the list may change now, and it would cover the papers
+	hud.offer([])
 	var room: int = carried_room()
 	if room > 0:
 		var key: Node3D = _keys[room]

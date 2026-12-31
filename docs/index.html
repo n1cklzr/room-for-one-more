@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Room for One More</title>
-<meta name="description" content="A first-person psychological horror game about the night desk of a roadside motel. In development. Walk around the front office in your browser.">
+<meta name="description" content="A first-person psychological horror game about the night desk of a roadside motel. In development. Play the first night in your browser.">
 <meta property="og:title" content="Room for One More">
-<meta property="og:description" content="You work the night desk. Some guests aren't human. Walk around the front office in your browser.">
+<meta property="og:description" content="You work the night desk. Some guests aren't human. Play the first night in your browser.">
 <meta property="og:image" content="media/cover.jpg">
 <meta name="theme-color" content="#12100c">
 <link rel="icon" href="media/icon.png">
@@ -49,15 +49,27 @@ footer { border-top: 1px solid var(--line); margin-top: 52px; padding: 22px 0 ma
 	<div class="wrap">
 		<h1>Room for One More</h1>
 		<p>You work the night desk of a roadside motel, 11 PM to 6 AM. Guests want a room. Some of them aren't human. You decide who gets a key.</p>
-		<a class="play" href="play/">Walk around the office</a>
-		<p class="note">Runs in your browser, on a phone or a computer. In development: there are no guests yet.</p>
+		<a class="play" href="play/">Play Night 1</a>
+		<p class="note">Runs in your browser, on a phone or a computer. A night takes eight minutes. Headphones help.</p>
 	</div>
 </header>
 <main class="wrap">
 	<section>
+		<h2>Night 1, November 23, 1997</h2>
+		<div class="grid">
+			<figure><a href="media/n1_talk.jpg"><img src="media/n1_talk_small.jpg" width="960" height="540" alt="A bearded trucker in a tan vest stands behind the security glass, with a list of questions beside him"></a><figcaption>Five guests ask for a room. You choose what to ask.</figcaption></figure>
+			<figure><a href="media/n1_read.jpg"><img src="media/n1_read_small.jpg" width="960" height="540" alt="A driver license and a handwritten registration card held up side by side, the guest waiting behind the glass"></a><figcaption>Does the photo match? The address? The signature?</figcaption></figure>
+			<figure><a href="media/n1_tray.jpg"><img loading="lazy" src="media/n1_tray_small.jpg" width="960" height="540" alt="The counter from above: a steel tray with a license and a card under the glass"></a><figcaption>ID first. Cash before key.</figcaption></figure>
+			<figure><a href="media/n1_hall.jpg"><img loading="lazy" src="media/n1_hall_small.jpg" width="960" height="540" alt="A long narrow motel hall with brown doors, ending in a red exit sign"></a><figcaption>Rooms 1 to 6 are behind the office.</figcaption></figure>
+			<figure><a href="media/n1_dark.jpg"><img loading="lazy" src="media/n1_dark_small.jpg" width="960" height="540" alt="The same hall without power, lit only by the red exit sign"></a><figcaption>The breaker trips at 2:50.</figcaption></figure>
+			<figure><a href="media/n1_door.jpg"><img loading="lazy" src="media/n1_door_small.jpg" width="960" height="540" alt="A brown door with a brass number 1 next to the ice machine alcove"></a><figcaption>Some rooms are empty. Usually.</figcaption></figure>
+		</div>
+		<p class="note">These pictures come straight from the PC version. The browser version is simpler: no live bounce light, plainer reflections, smaller textures.</p>
+	</section>
+	<section>
 		<h2>Thirty seconds on the night shift</h2>
 		<video controls playsinline preload="none" poster="media/walkthrough_poster.jpg" width="1280" height="720" aria-label="A slow walk around the office: the counter, the camera monitor, the key board, the lobby and the rainy window"><source src="media/walkthrough.mp4" type="video/mp4"></video>
-		<p class="note">Recorded from the PC version. There is no sound yet.</p>
+		<p class="note">Recorded from the PC version before the first guests moved in. No sound.</p>
 	</section>
 	<section>
 		<h2>The front office, 3:07 AM</h2>
@@ -69,27 +81,28 @@ footer { border-top: 1px solid var(--line); margin-top: 52px; padding: 22px 0 ma
 			<figure><a href="media/counter.jpg"><img loading="lazy" src="media/counter_small.jpg" width="960" height="540" alt="The worn counter with a guest book, a clipboard with instructions, a stapler and a pack of cigarettes"></a><figcaption>Everything within reach</figcaption></figure>
 			<figure><a href="media/keys.jpg"><img loading="lazy" src="media/keys_small.jpg" width="960" height="540" alt="A desk lamp next to a wooden key board with only a few keys left, beside a closed door"></a><figcaption>Not many keys left</figcaption></figure>
 		</div>
-		<p class="note">These pictures come straight from the PC version. The browser version is simpler: no live bounce light, plainer reflections, smaller textures.</p>
 	</section>
 	<section class="two">
 		<div>
 			<h2>Where it stands</h2>
 			<ul>
-				<li>The front office is built.</li>
-				<li>Next is the first night: guests at the window, IDs, the phone, the cameras.</li>
-				<li>The desk phone and the heater are still plain gray stand-ins.</li>
+				<li>Night 1 is playable from start to end, with five guests and two residents. All of them are human.</li>
+				<li>Next come the ones who aren't.</li>
+				<li>The desk phone, the heater, the ice machine and the beds are still plain gray stand-ins.</li>
+				<li>All sounds are calculated for now, not recorded.</li>
 			</ul>
 		</div>
 		<div>
 			<h2>Controls</h2>
 			<ul>
-				<li><strong>Phone:</strong> drag on the left side to walk, on the right side to look.</li>
-				<li><strong>Computer:</strong> W A S D to walk, mouse to look, Esc to free the mouse.</li>
+				<li><strong>Phone:</strong> drag on the left side to walk, on the right side to look. Tap to use things. Hold it sideways.</li>
+				<li><strong>Computer:</strong> W A S D to walk, mouse to look, E or click to use things, 1 to 9 to pick a question. Esc frees the mouse.</li>
+				<li>Guests ring at the glass. Look at them to talk, at the tray to ask for ID, at the key board to take a key, at the tray again to hand it over.</li>
 			</ul>
 		</div>
 	</section>
 	<footer>
-		Made with Godot. Models and textures by the artists of Poly Haven, CC0.
+		Made with Godot. Models and textures by the artists of Poly Haven, CC0. People by Microsoft Rocketbox, MIT.
 		<a href="https://github.com/n1cklzr/room-for-one-more/blob/main/CREDITS.md">Credits</a> · <a href="play/licences.txt">Licences</a> ·
 		<a href="https://github.com/n1cklzr/room-for-one-more">Source on GitHub</a>
 	</footer>

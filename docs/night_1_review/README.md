@@ -78,5 +78,5 @@ Still open, on purpose:
 
 - **Gray placeholders:** phone, heater, ice machine, bed and pillows, bedside lamp, air conditioner, towels. Nothing in the approved libraries fits.
 - **Breath and fogged glass** come with the first monster, because they are how you tell.
-- All **sounds** are calculated, not recorded. Rain, hum and knocks work well that way. Doors and coins less so.
+- All **sounds** are calculated, not recorded. Their timing and loudness are tested, but nobody has listened to them yet: this machine has no speakers.
 - The **frame rate** on a real graphics card is unconfirmed until the benchmark runs on the RX 6600.

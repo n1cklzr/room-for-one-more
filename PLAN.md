@@ -89,7 +89,7 @@ Optimise on real hardware, settings menu, accessibility, Windows and Linux build
 |---|---|---|
 | How it looks | Yes | Full-size screenshots and short walkthrough videos, rendered here with the real Forward+ renderer |
 | Walking around the office | Yes | [The browser version](https://n1cklzr.github.io/room-for-one-more/), with touch controls. Its light is baked, so it comes close to the PC version, but reflections, rain and shadows outside are simpler. Judge the final look from the PC pictures |
-| How Night 1 plays | Mostly | The same page, once Night 1 is built |
+| How Night 1 plays | Yes | The same page. Guests, hall and events are the same game as on the PC. It is tested in Chromium set up like an iPhone, not yet on a real one |
 | Frame rate | No | Benchmark on the RX 6600, once you're home |
 
 Until that benchmark has run, performance is **unconfirmed** in every milestone.

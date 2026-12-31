@@ -64,8 +64,12 @@ func tap(at: Vector2) -> void:
 		return
 	if hud != null and hud.tap(at):
 		return
-	if reach != null:
-		reach.use(reach.touch_along(camera.project_ray_normal(at)) if reach.reading.is_empty() else null)
+	if reach == null:
+		return
+	var used: bool = reach.use(reach.touch_along(camera.project_ray_normal(at)) if reach.reading.is_empty() else null)
+	if not used and hud != null:
+		# a tap beside the list closes it
+		hud.offer([])
 
 
 func _physics_process(delta: float) -> void:
