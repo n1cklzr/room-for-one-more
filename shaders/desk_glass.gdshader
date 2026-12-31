@@ -16,9 +16,9 @@ void fragment() {
 	float scratch = texture(scratch_tex, p / 0.9).r;
 	// people touch the glass near the counter, not at the top
 	float hands = smoothstep(0.15, 0.95, UV.y);
-	float dirt_here = (smear.r * (0.08 + 0.62 * hands) + smear2.g * 0.10 + smear.b * 0.16 + scratch * 0.25) * dirt;
+	float dirt_here = (smear.r * (0.05 + 0.34 * hands) + smear2.g * 0.05 + smear.b * 0.16 + scratch * 0.25) * dirt;
 	vec2 edge = min(UV, 1.0 - UV) * pane_size;
-	dirt_here += exp(-min(edge.x, edge.y) / 0.018) * 0.28 * dirt;
+	dirt_here += exp(-min(edge.x, edge.y) / 0.018) * 0.30 * dirt * smoothstep(0.25, 0.8, smear2.b + smear.g + 0.25);
 	float facing = clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0);
 	float fresnel = 0.04 + 0.96 * pow(1.0 - facing, 5.0);
 	ALBEDO = mix(glass_tint * 0.25, vec3(0.80, 0.80, 0.76), clamp(dirt_here * 1.6, 0.0, 1.0));

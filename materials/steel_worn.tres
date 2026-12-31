@@ -8,9 +8,9 @@
 shader = ExtResource("1_surface")
 shader_parameter/macro_tex = ExtResource("2_macronoise")
 shader_parameter/scratch_tex = ExtResource("3_scratches")
-shader_parameter/tint = Color(0.58, 0.58, 0.57, 1)
-shader_parameter/roughness_scale = 0.36
-shader_parameter/macro_strength = 0.06
-shader_parameter/scratch_strength = 0.65
-shader_parameter/scratch_colour = Color(0.42, 0.42, 0.42, 1)
-shader_parameter/polish_strength = 0.12
+shader_parameter/tint = Color(0.46, 0.46, 0.45, 1)
+shader_parameter/roughness_scale = 0.5
+shader_parameter/macro_strength = 0.03
+shader_parameter/scratch_strength = 0.6
+shader_parameter/scratch_colour = Color(0.34, 0.34, 0.34, 1)
+shader_parameter/polish_strength = 0.05

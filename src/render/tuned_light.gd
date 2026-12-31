@@ -19,6 +19,8 @@ func _ready() -> void:
 	_rng.seed = hash(get_path())
 	Tuning.reloaded.connect(_apply)
 	_apply()
+	# library models fill in their pieces in their own _ready, maybe after this
+	_apply.call_deferred()
 	set_process(dying)
 
 

@@ -16,7 +16,7 @@ const SCHEMA: Dictionary[String, Vector2] = {
 	"exposure/sensitivity_min": Vector2(0, 5000), "exposure/sensitivity_max": Vector2(10, 20000),
 	"exposure/scale": Vector2(0.05, 2), "exposure/speed": Vector2(0.01, 50),
 	"film/grain": Vector2(0, 0.5), "film/grain_dark_boost": Vector2(0, 5), "film/vignette": Vector2(0, 1), "film/softness": Vector2(0, 1),
-	"light/fluorescent": Vector2(0, 100), "light/desk_lamp": Vector2(0, 100), "light/neon_red": Vector2(0, 100),
+	"light/fluorescent": Vector2(0, 100), "light/desk_lamp": Vector2(0, 100), "light/neon_red": Vector2(0, 100), "light/window_glow": Vector2(0, 20),
 	"light/neon_white": Vector2(0, 100), "light/sodium": Vector2(0, 200), "light/monitor": Vector2(0, 20),
 	"light/gi_energy": Vector2(0, 4), "light/fog_density": Vector2(0, 0.2),
 	"flicker/dips_per_minute": Vector2(0, 120), "flicker/dip_seconds": Vector2(0.02, 5), "flicker/dip_level": Vector2(0, 1),

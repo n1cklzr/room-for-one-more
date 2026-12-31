@@ -4,6 +4,7 @@ render_mode cull_disabled, depth_draw_never, specular_schlick_ggx, shadows_disab
 // reflection of the room, rendered by a mirrored camera (window_mirror.gd).
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
+uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
 uniform sampler2D mirror_tex : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D droplet_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D smear_tex : filter_linear_mipmap_anisotropic, repeat_enable, hint_default_black;
@@ -16,6 +17,7 @@ uniform float rain = 0.65;
 uniform float refraction = 0.050;
 uniform float fog_amount = 0.35;
 uniform float dirt = 0.5;
+uniform vec3 inside_glint = vec3(0.10, 0.11, 0.095);
 uniform float fixed_time = -1.0;
 
 float hash1(float n) {
@@ -61,11 +63,11 @@ void fragment() {
 	vec2 p = vec2(UV.x * pane_size.x, (1.0 - UV.y) * pane_size.y) + offset_metres;
 	float t = fixed_time >= 0.0 ? fixed_time : TIME;
 	vec4 d1 = texture(droplet_tex, vec2(p.x, -p.y) / 0.42);
-	vec4 d2 = texture(droplet_tex, vec2(p.x, -p.y).yx / 0.27 + 0.31);
-	float keep = smoothstep(0.30, 0.62, texture(macro_tex, p / 1.3).g + rain * 0.25);
+	vec4 d2 = texture(droplet_tex, vec2(p.x, -p.y).yx / 0.60 + 0.31);
+	float keep = smoothstep(0.42, 0.72, texture(macro_tex, p / 1.3).g + rain * 0.25);
 	vec3 run = runners(vec2(p.x, p.y - pane_size.y - offset_metres.y), t);
 	float c1 = d1.b * keep * (1.0 - run.z);
-	float c2 = d2.b * 0.8 * (1.0 - run.z) * (1.0 - c1);
+	float c2 = d2.b * keep * (1.0 - run.z) * (1.0 - c1);
 	vec2 slope = (d1.rg * 2.0 - 1.0) * c1 + (d2.rg * 2.0 - 1.0) * c2 * 0.7 + run.xy * 0.9;
 	float cover = clamp(c1 + c2 + run.z, 0.0, 1.0);
 
@@ -79,11 +81,29 @@ void fragment() {
 
 	vec2 bend = vec2(slope.x, -slope.y) * refraction;
 	bend.x *= VIEWPORT_SIZE.y / VIEWPORT_SIZE.x;
-	float lod = mist * 5.0 + grease * 1.6;
-	vec3 through = textureLod(screen_tex, clamp(SCREEN_UV + bend, 0.001, 0.999), lod).rgb;
+	vec2 suv = clamp(SCREEN_UV + bend, 0.001, 0.999);
+	// a drop can't show the frame standing on this side of the glass
+	if (textureLod(depth_tex, suv, 0.0).r > FRAGCOORD.z) {
+		suv = SCREEN_UV;
+	}
+	float lod = mist * 3.5 * smoothstep(0.0, 0.10, edge.y) + grease * 1.2;
+	vec3 through = textureLod(screen_tex, suv, lod).rgb;
 	through *= mix(vec3(1.0), vec3(0.90, 0.95, 0.93), 0.8);
-	// drops are thicker water: slightly darker rim
-	through *= 1.0 - cover * 0.18;
+	// Each drop is a tiny wide-angle lens: it gathers light from far around it,
+	// upside down, so drops near a lamp glow even against black.
+	vec2 wide = vec2(slope.x * VIEWPORT_SIZE.y / VIEWPORT_SIZE.x, -slope.y) * 0.20;
+	vec2 guv = clamp(SCREEN_UV + wide, 0.001, 0.999);
+	vec3 gathered = textureLod(screen_tex, guv, 4.5).rgb;
+	// but only light from outside, so skip it when the blurred area touches the room
+	vec2 reach = 26.0 / VIEWPORT_SIZE;
+	float nearest = max(
+			max(textureLod(depth_tex, guv + reach, 0.0).r, textureLod(depth_tex, guv - reach, 0.0).r),
+			max(textureLod(depth_tex, guv + vec2(reach.x, -reach.y), 0.0).r, textureLod(depth_tex, guv + vec2(-reach.x, reach.y), 0.0).r));
+	gathered *= step(nearest, FRAGCOORD.z);
+	through = mix(through, max(through * 0.75, gathered * 1.35), cover * 0.75);
+	// and it catches a point of light from the tubes inside the room
+	float glint = smoothstep(0.55, 0.95, -slope.y * 0.9 + slope.x * 0.25) * cover;
+	through += inside_glint * glint;
 
 	float facing = clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0);
 	float fresnel = reflectance + (1.0 - reflectance) * pow(1.0 - facing, 5.0);

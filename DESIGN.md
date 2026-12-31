@@ -96,11 +96,11 @@ Everything is built to real measurements.
 
 ```
         ROAD   ·   neon sign   ·   wet asphalt lot
-   ┌──────────── window 2.4 m ───────────┬─ door ─┐
+   ┌──────────── window 2.3 m ───────────┬─ door ─┐
    │  LOBBY, unheated          4.2 × 3.0 m        │
    │  chair · brochure rack · dead heater         │
    ╞═══════ desk 1.07 m high + security glass ════╡
-   │  NIGHT DESK, yours        4.2 × 2.4 m        │
+   │  NIGHT DESK, yours        4.2 × 2.6 m        │
    │  monitor · phone · key board · guest book    ├─ door with peephole
    └──────────────────────────────────────────────┘        │
         ┌──────────────────────────────────────────────────┘

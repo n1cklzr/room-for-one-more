@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/fire_plan.png" id="1_fireplan"]
+
+[resource]
+albedo_color = Color(0.84, 0.84, 0.84, 1)
+albedo_texture = ExtResource("1_fireplan")
+roughness = 0.8

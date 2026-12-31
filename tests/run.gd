@@ -114,4 +114,8 @@ func _test_office() -> void:
 			var mesh := node as MeshInstance3D
 			var box: AABB = mesh.global_transform * mesh.get_aabb()
 			check(room.encloses(box), "%s is inside the room (%s)" % [office.get_path_to(mesh), box])
+	for piece: MeshInstance3D in (office.get_node("Interior/DeskSide/Clock") as ModelPick).pieces:
+		if piece.name.contains("hours"):
+			var points: float = WallClock._tip_angle(piece.mesh) - piece.rotation.z
+			check(absf(angle_difference(points, (3.0 + 7.0 / 60.0) / 12.0 * TAU)) < 0.01, "wall clock shows 3:07 (%.2f h)" % (fposmod(points, TAU) / TAU * 12.0))
 	office.queue_free()

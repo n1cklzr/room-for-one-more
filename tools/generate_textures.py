@@ -155,7 +155,7 @@ def droplets():
     h = np.zeros((n, n))
     cover = np.zeros((n, n))
     placed = []
-    for rad_lo, rad_hi, count in ((9, 17, 60), (4, 9, 420), (1.6, 4, 3400)):
+    for rad_lo, rad_hi, count in ((8, 15, 46), (3.5, 8, 260), (1.5, 3.5, 1100)):
         for _ in range(count):
             rad = r.uniform(rad_lo, rad_hi)
             x, y = r.random(2) * n
@@ -453,9 +453,140 @@ def smudge_rough():
     save("smudge_rough", np.dstack([0.55 + 0.45 * smooth(spectral(512, 1.3, 291, 4), 0.3, 0.8)] * 3))
 
 
+def scribble(d, r, x, y, w, size, ink):
+    """Handwriting seen from a normal distance: joined strokes, not letters."""
+    while w > size:
+        word = min(w, r.uniform(2.0, 5.5) * size)
+        t = np.arange(0, word, 1.5)
+        up = np.sin(t / size * 5.2 + r.uniform(0, 6)) * 0.30 + np.sin(t / size * 8.7 + r.uniform(0, 6)) * 0.16
+        for _ in range(int(word / size)):
+            c = r.uniform(0, word)
+            up += np.exp(-((t - c) / (size * 0.13)) ** 2) * r.choice([0.55, 0.75, -0.6])
+        d.line([(x + a + b * size * 0.22, y - b * size * 0.55) for a, b in zip(t, up)], fill=ink, width=3, joint="curve")
+        x += word + size * 0.7
+        w -= word + size * 0.7
+
+
+def guest_page():
+    """The open page of the guest book: name, room, time in."""
+    r = rng(301)
+    im = paper(790, 1130, (0.90, 0.88, 0.79), 302)
+    d = ImageDraw.Draw(im)
+    for k, (x, t) in enumerate(((40, "NAME"), (440, "ROOM"), (590, "IN"))):
+        d.text((x, 58), t, font=font(26, True), fill=(90, 70, 60), anchor="lm")
+    for i in range(20):
+        y = 96 + i * 50
+        d.line([(24, y), (770, y)], fill=(150, 165, 185), width=2)
+    for x in (420, 570):
+        d.line([(x, 34), (x, 1100)], fill=(190, 120, 110), width=2)
+    for i in range(11):
+        ink = [(35, 45, 110), (30, 30, 36), (35, 45, 110), (80, 30, 34)][r.integers(0, 4)]
+        size = r.uniform(17, 25)
+        y = 134 + i * 50
+        scribble(d, r, 44 + r.uniform(0, 14), y, r.uniform(220, 340), size, ink)
+        scribble(d, r, 470, y, size * 1.6, size * 0.8, ink)
+        scribble(d, r, 606, y, 110, size * 0.8, ink)
+    save("guest_page", aged(im, 303, 0.35))
+
+
+def wall_papers():
+    """Paper on the wall behind the desk."""
+    import calendar as cal
+    im = paper(840, 1200, (0.93, 0.92, 0.87), 311)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 840, 420], fill=(120, 60, 42))
+    d.text((420, 170), "HOLLIS & SON", font=font(72, True), fill=(240, 225, 190), anchor="mm")
+    d.text((420, 260), "PLUMBING  HEATING", font=font(44), fill=(240, 225, 190), anchor="mm")
+    d.text((420, 330), "we answer nights", font=font(30), fill=(225, 205, 170), anchor="mm")
+    d.text((420, 480), "NOVEMBER", font=font(60, True), fill=(120, 40, 32), anchor="mm")
+    for c, t in enumerate("SMTWTFS"):
+        d.text((90 + c * 110, 560), t, font=font(34, True), fill=(60, 56, 50), anchor="mm")
+    cal.setfirstweekday(6)
+    for row, week in enumerate(cal.monthcalendar(1997, 11)):
+        for c, day in enumerate(week):
+            if day:
+                x, y = 90 + c * 110, 640 + row * 92
+                d.text((x, y), str(day), font=font(44), fill=(50, 48, 46), anchor="mm")
+                if day < 24:
+                    d.line([(x - 34, y + 30), (x + 34, y - 30)], fill=(70, 40, 120), width=5)
+    save("calendar", aged(im, 312, 0.4))
+
+    im = paper(1188, 840, (0.92, 0.92, 0.88), 321)
+    d = ImageDraw.Draw(im)
+    ink = (40, 40, 44)
+    d.text((594, 70), "IN CASE OF FIRE", font=font(56, True), fill=(165, 30, 24), anchor="mm")
+    for i in range(6):
+        x = 330 + i * 125
+        d.rectangle([x, 190, x + 125, 400], outline=ink, width=5)
+        d.text((x + 62, 290), str(i + 1), font=font(46, True), fill=ink, anchor="mm")
+        d.rectangle([x + 40, 396, x + 85, 404], fill=(235, 235, 225))
+    d.rectangle([110, 190, 330, 560], outline=ink, width=5)
+    d.text((220, 370), "OFFICE", font=font(36, True), fill=ink, anchor="mm")
+    d.rectangle([330, 400, 1080, 480], outline=ink, width=5)
+    d.line([(400, 440), (1120, 440)], fill=(165, 30, 24), width=8)
+    d.polygon([(1150, 440), (1110, 420), (1110, 460)], fill=(165, 30, 24))
+    d.text((594, 640), "Leave by the nearest exit. Knock on every door.", font=font(32), fill=ink, anchor="mm")
+    d.text((594, 700), "Count your guests in the parking lot.", font=font(32), fill=ink, anchor="mm")
+    save("fire_plan", aged(im, 322, 0.35))
+
+    im = paper(864, 1116, (0.93, 0.92, 0.86), 331)
+    d = ImageDraw.Draw(im)
+    for k in (28, 44):
+        d.rectangle([k, k, 864 - k, 1116 - k], outline=(70, 96, 84), width=5 if k == 28 else 2)
+    d.text((432, 170), "LODGING LICENSE", font=font(58, True), fill=(50, 74, 64), anchor="mm")
+    for i, t in enumerate(["This establishment is licensed to let", "SIX (6) ROOMS", "to the travelling public."]):
+        d.text((432, 330 + i * 80), t, font=font(48 if i == 1 else 32, i == 1), fill=ink, anchor="mm")
+    r = rng(332)
+    d.line([(150, 860), (430, 860)], fill=ink, width=2)
+    scribble(d, r, 170, 846, 230, 34, (30, 40, 100))
+    d.text((290, 890), "County clerk", font=font(24), fill=ink, anchor="mm")
+    d.ellipse([560, 740, 760, 940], outline=(150, 50, 40), width=6)
+    d.ellipse([585, 765, 735, 915], outline=(150, 50, 40), width=3)
+    save("licence", aged(im, 333, 0.45))
+
+
+def rent_envelope():
+    im = paper(940, 420, (0.80, 0.72, 0.55), 341)
+    d = ImageDraw.Draw(im)
+    r = rng(342)
+    d.line([(0, 6), (470, 190), (940, 6)], fill=(150, 130, 96), width=3)
+    d.text((610, 270), "RENT", font=font(84, True), fill=(36, 36, 44), anchor="mm")
+    scribble(d, r, 500, 356, 260, 32, (36, 36, 44))
+    save("rent_envelope", aged(im, 343, 0.5))
+
+
+def treeline():
+    """A far row of trees against the night sky, only ever seen as a shape."""
+    w, h = 4096, 256
+    r = rng(351)
+    x = np.arange(w)
+    base = 34 + 40 * spectral(w, 1.9, 352, 2)[0] + 16 * np.interp(x, np.linspace(0, w, 60), r.random(60))
+    im = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(im)
+    d.polygon([(0, h)] + [(int(a), h - b) for a, b in zip(x, base)] + [(w, h)], fill=255)
+    density = np.interp(np.arange(w), np.linspace(0, w, 24), r.random(24))
+    for _ in range(620):
+        cx = r.uniform(0, w)
+        if r.random() > density[int(cx)] * 1.5:
+            continue
+        top = base[int(cx)] + r.uniform(20, 120) * density[int(cx)]
+        half = r.uniform(5, 14)
+        if r.random() < 0.7:  # fir
+            for t in np.linspace(0, 1, 11):
+                y = h - top * (1 - t)
+                s = half * (0.12 + t) * r.uniform(0.75, 1.15)
+                d.polygon([(cx - s, y + 9), (cx + s, y + 9), (cx + r.normal(0, 1), y - 9)], fill=255)
+        else:  # bare crown
+            for _ in range(40):
+                a, q = r.uniform(0, 6.28), r.random() ** 0.5 * half * 1.7
+                d.ellipse([cx + np.cos(a) * q - 3, h - top * 0.8 + np.sin(a) * q - 3, cx + np.cos(a) * q + 3, h - top * 0.8 + np.sin(a) * q + 3], fill=255)
+            d.line([(cx, h), (cx, h - top * 0.8)], fill=255, width=3)
+    save("treeline", np.dstack([np.broadcast_to([0.045, 0.050, 0.062], (h, w, 3)), np.asarray(im) / 255.0]))
+
+
 ALL = [macro_noise, scratches, smears, droplets, water_stains, drip_streaks, cup_rings, burns, hand_grime,
        corner_dirt, floor_maps, puddles, signs, registration_card, key_tags, framed_print, grille, road_paint, day_note,
-       smudge_rough]
+       smudge_rough, guest_page, wall_papers, rent_envelope, treeline]
 
 
 def run(name):

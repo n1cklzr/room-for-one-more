@@ -11,6 +11,8 @@ uniform sampler2D previous_tex : source_color, filter_nearest, repeat_disable, h
 uniform sampler2D overlay_tex : source_color, filter_linear, repeat_disable, hint_default_transparent;
 uniform vec4 screen_rect = vec4(0.691, 0.011, 0.994, 0.235);
 uniform vec2 feed_size = vec2(352.0, 240.0);
+// the shell is aged black plastic, darker than the library original
+uniform float shell = 0.75;
 uniform float brightness = 1.5;
 uniform float noise = 0.10;
 uniform float block = 8.0;
@@ -68,8 +70,9 @@ vec3 feed(vec2 uv) {
 
 void fragment() {
 	vec3 arm = texture(arm_tex, UV).rgb;
-	ALBEDO = texture(albedo_tex, UV).rgb;
-	ROUGHNESS = arm.g;
+	vec3 plastic = texture(albedo_tex, UV).rgb;
+	ALBEDO = plastic * min(shell, 0.12 + dot(plastic, vec3(0.3)) * 0.2 + shell * (1.0 - smoothstep(0.03, 0.20, plastic.g)));
+	ROUGHNESS = min(arm.g * 1.25, 1.0);
 	METALLIC = arm.b;
 	AO = arm.r;
 	NORMAL_MAP = texture(normal_tex, UV).rgb;

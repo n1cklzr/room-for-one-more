@@ -34,7 +34,8 @@ func _ready() -> void:
 			wanted = value.split(",")
 		elif arg.begins_with("--size="):
 			size = Vector2i(int(value.get_slice("x", 0)), int(value.get_slice("x", 1)))
-	get_window().size = size
+	# start up at a tiny size: baking and shader compiling don't need the pixels
+	get_window().size = Vector2i(320, 180)
 	var office := (load("res://scenes/office/office.tscn") as PackedScene).instantiate() as Office
 	(office.get_node("Player") as Player).controllable = false
 	add_child(office)
@@ -44,6 +45,11 @@ func _ready() -> void:
 	var eye := player.camera.attributes as CameraAttributesPractical
 	# let the eye settle within the few frames we render
 	eye.auto_exposure_speed = 12.0
+	print("ready after %d s" % (Time.get_ticks_msec() / 1000))
+	for i: int in 3:
+		await RenderingServer.frame_post_draw
+	print("warm after %d s" % (Time.get_ticks_msec() / 1000))
+	get_window().size = size
 	for shot: String in wanted:
 		player.camera.global_position = SHOTS[shot][0]
 		player.camera.look_at(SHOTS[shot][1] as Vector3)

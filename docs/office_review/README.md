@@ -1,0 +1,40 @@
+# Front office review log
+
+Every round uses the same six camera angles at 1920×1080 on the High preset: desk, guest, counter, monitor, window, keys. I look at each picture full size, list what gives it away as fake, fix it, and shoot again.
+
+These are rendered on a machine without a graphics card, so they show the look, not the speed.
+
+## Round 1
+
+Pictures: [desk](round_1/desk.jpg), [guest](round_1/guest.jpg), [counter](round_1/counter.jpg), [monitor](round_1/monitor.jpg), [window](round_1/window.jpg), [keys](round_1/keys.jpg)
+
+| What looks fake | Fix |
+|---|---|
+| Rain covers the whole window like bathroom glass, and breaks the neon into dots | A third of the drops, in patches, with clear glass between them |
+| Drops beside the frame show the frame's colour | Drops can only show things outside the glass |
+| The neon throws a sharp red rectangle on the back wall | The light now comes from the window as a soft area light |
+| Plaster shines in wet-looking blotches, and everything leans mustard | Duller, less yellow paint |
+| Steel tray is white and cloudy, aluminium has pink patches | Darker, rougher, evenly worn metal |
+| Paper under the lamp is burnt out, so the notes can't be read | Weaker lamp, darker paper |
+| Bare tubes float on the ceiling | Painted metal housing with end caps |
+| Wall clock says 10:10, the camera says 03:07 | Clock hands now follow the game time |
+| Guest book is blank, and the wall behind the desk is bare | Handwritten page, calendar, licence, fire plan |
+| Scratches on the panels look stamped on | Two thirds weaker |
+| Armchair stands 15 cm inside the wall (found by a test) | Moved, and the test stays |
+| Nothing is plugged in | Cables and outlets for the TV, the lamp and the camera |
+
+## Round 2
+
+Pictures: [desk](round_2/desk.jpg), [guest](round_2/guest.jpg), [counter](round_2/counter.jpg), [monitor](round_2/monitor.jpg), [window](round_2/window.jpg), [keys](round_2/keys.jpg)
+
+| What looks fake | Fix |
+|---|---|
+| Raindrops look like dark specks of dirt | Drops now gather light from around them, the way small lenses do |
+| The sign's thin tubes break into dashes | Tubes never get thinner than a pixel, only dimmer |
+| The horizon is a ruler-straight line | A far row of trees, with a few porch lights |
+| The sign's reflection on the asphalt is one solid pink block | The puddles reflect the tubes, and the soft glow is weaker |
+| The pass tray is a white slab | Darker brushed steel with wear |
+| Orange cast on the ceiling | Weaker window glow, less yellow ceiling paint |
+| The back of the TV looks like grey card | Darker plastic |
+| Every pane of security glass has the same neat dirty border | Dirt builds up unevenly |
+| The guest book page sticks out past the book | Moved and trimmed |

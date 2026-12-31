@@ -48,9 +48,9 @@ func _process(_delta: float) -> void:
 		_view.size = size
 	var plane := Plane(global_basis.z.normalized(), global_position)
 	var here: Transform3D = main.global_transform
-	var in_front: bool = plane.is_point_over(here.origin)
-	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if in_front else SubViewport.UPDATE_DISABLED
-	if not in_front:
+	var needed: bool = plane.is_point_over(here.origin) and _any_glass_in(main.get_frustum())
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if needed else SubViewport.UPDATE_DISABLED
+	if not needed:
 		return
 	var n: Vector3 = plane.normal
 	var pos: Vector3 = here.origin - n * 2.0 * plane.distance_to(here.origin)
@@ -61,3 +61,19 @@ func _process(_delta: float) -> void:
 	_camera.fov = main.fov
 	_camera.near = main.near
 	_camera.far = 40.0
+
+
+## The second render is the most expensive thing in the office, so it stops when
+## no window is on screen.
+func _any_glass_in(frustum: Array[Plane]) -> bool:
+	for pane: MeshInstance3D in glass:
+		var box: AABB = pane.global_transform * pane.get_aabb()
+		var seen: bool = true
+		for side: Plane in frustum:
+			var inside: bool = false
+			for i: int in 8:
+				inside = inside or not side.is_point_over(box.get_endpoint(i))
+			seen = seen and inside
+		if seen:
+			return true
+	return false
