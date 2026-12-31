@@ -81,6 +81,18 @@ Optimise on real hardware, settings menu, accessibility, Windows and Linux build
 
 ---
 
+## Testing while you're away from your PC
+
+| What | On an iPhone | How |
+|---|---|---|
+| How it looks | Yes | Full-size screenshots and short walkthrough videos, rendered here with the real Forward+ renderer |
+| How Night 1 plays | Mostly | A browser build with touch controls. Browsers only get Godot's Compatibility renderer, so it will look much plainer. Never judge the visuals from it |
+| Frame rate | No | Benchmark on the RX 6600, once you're home |
+
+Until that benchmark has run, performance is **unconfirmed** in every milestone.
+
+---
+
 ## Biggest risks
 
 | Risk | What I'm doing about it |
@@ -98,7 +110,7 @@ Optimise on real hardware, settings menu, accessibility, Windows and Linux build
 |---|---|---|
 | 1 | Approve batch A in ASSETS.md? | I can't start on final materials |
 | 2 | Where may the desk phone and other missing props come from? | They stay gray |
-| 3 | Which graphics card do you have? | I target RTX 3060 / RX 6600 |
+| 3 | ~~Which graphics card do you have?~~ | Answered: RX 6600 (ASRock Challenger). High must hold 60 fps on it at 1080p |
 | 4 | Night 1 has no monster, only humans who seem wrong. OK? | I build it that way |
 | 5 | Voices: subtitles only for now? | Yes, with room to add recordings later |
 | 6 | Sounds: you didn't name a source. CC0 recordings from Freesound? | I generate hums, rain and rings myself, and list the rest as missing |
