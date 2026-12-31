@@ -101,6 +101,7 @@ func _test_office() -> void:
 	var player := office.get_node("Player") as Player
 	check(absf(player.global_position.y) < 0.03, "player stands on the floor (y = %.3f)" % player.global_position.y)
 	check(absf(player.camera.global_position.y - 1.64) < 0.05, "eyes are 1.64 m above the floor")
+	await _test_walking(player)
 	var empty: int = 0
 	for node: Node in office.find_children("*", "", true, false):
 		var pick := node as ModelPick
@@ -119,3 +120,29 @@ func _test_office() -> void:
 			var points: float = WallClock._tip_angle(piece.mesh) - piece.rotation.z
 			check(absf(angle_difference(points, (3.0 + 7.0 / 60.0) / 12.0 * TAU)) < 0.01, "wall clock shows 3:07 (%.2f h)" % (fposmod(points, TAU) / TAU * 12.0))
 	office.queue_free()
+
+
+## Holds real keys down and checks where the body ends up.
+func _test_walking(player: Player) -> void:
+	player.controllable = true
+	var start: Vector3 = player.global_position
+	await _hold(KEY_W, 120)
+	check(start.z - player.global_position.z > 0.2, "W walks forward (%.2f m)" % (start.z - player.global_position.z))
+	check(player.global_position.z > 0.70, "the counter stops the player (z = %.2f)" % player.global_position.z)
+	await _hold(KEY_D, 150)
+	check(player.global_position.x > 1.5 and player.global_position.x < 1.9, "D walks right, up to the wall (x = %.2f)" % player.global_position.x)
+	await _hold(KEY_S, 180)
+	check(player.global_position.z > 2.0 and player.global_position.z < 2.4, "S walks back, up to the wall (z = %.2f)" % player.global_position.z)
+	await _hold(KEY_A, 240)
+	check(player.global_position.x > -1.15 and player.global_position.x < -0.8, "the metal desk stops the player (x = %.2f)" % player.global_position.x)
+	player.controllable = false
+
+
+func _hold(key: Key, frames: int) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		event.pressed = down
+		Input.parse_input_event(event)
+		for i: int in frames if down else 20:
+			await get_tree().physics_frame

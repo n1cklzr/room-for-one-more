@@ -26,7 +26,7 @@
 - [x] Proved that Forward+ renders here without a GPU, so I can take my own screenshots
 - [x] Compared lighting methods and chose VoxelGI
 - [x] Asset list with checked sizes and licences
-- [ ] Your approval of batch A
+- [x] Your approval of batch A
 
 ## 1. Front office 🛑
 
@@ -108,7 +108,7 @@ Until that benchmark has run, performance is **unconfirmed** in every milestone.
 
 | | Question | If you say nothing |
 |---|---|---|
-| 1 | Approve batch A in ASSETS.md? | I can't start on final materials |
+| 1 | ~~Approve batch A in ASSETS.md?~~ | Answered: approved and downloaded |
 | 2 | Where may the desk phone and other missing props come from? | They stay gray |
 | 3 | ~~Which graphics card do you have?~~ | Answered: RX 6600 (ASRock Challenger). High must hold 60 fps on it at 1080p |
 | 4 | Night 1 has no monster, only humans who seem wrong. OK? | I build it that way |
