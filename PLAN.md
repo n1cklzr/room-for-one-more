@@ -10,9 +10,9 @@
 | | Milestone | Status |
 |---|---|---|
 | 0 | Design and plan | ✅ Done, waiting for your answers below |
-| 1 | Front office at final quality 🛑 | Next |
-| 2 | Night 1 playable 🛑 | |
-| 3 | Five monsters, one at a time | |
+| 1 | Front office at final quality 🛑 | ✅ Done |
+| 2 | Night 1 playable 🛑 | ✅ Built, waiting for your review |
+| 3 | Five monsters, one at a time | Next |
 | 4 | Nights 2 to 7 | |
 | 5 | Three endings | |
 | 6 | Performance, polish, release build | |
@@ -54,6 +54,8 @@ Only the office, lobby and the view through its window. No gameplay.
 7. Sound pass, debug menu, tests for guests and economy.
 
 **Done when:** Night 1 runs from 11 PM to 6 AM, can be won and lost, and the tests pass.
+
+**Moved to milestone 3:** visible breath and fogged glass. It is the first shared monster tell, so it is built together with the first guest who doesn't have it.
 
 ## 3. Monsters
 

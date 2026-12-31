@@ -116,7 +116,7 @@ Not in Poly Haven's catalogue. These stay **plain gray placeholders** until you 
 | Wall heater and air conditioner unit | Milestone 2 | Medium |
 | Folded towels | Milestone 2 | Medium |
 | Door locks and handles | Milestone 2 | Medium |
-| All recorded sound | Milestone 2 | High |
+| Recorded sound | Milestone 2 | High. 24 sounds are calculated for now: rain, lamp hum, ice machine, television through a wall, phone, bell, doors, steps, knocks, breaker. Voices, clothes, cars and thunder are missing |
 
 **Ways to fill the gaps**
 

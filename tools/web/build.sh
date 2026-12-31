@@ -26,14 +26,16 @@ if [[ $step == all || $step == stage || $step == scene ]]; then
 fi
 if [[ $step == all || $step == bake ]]; then
 	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep --line-buffered -aE 'ERROR|baking|^save|Done|share the light'
-	godot --headless --path "$work" -s tools/web/round_light.gd -- "$work"/scenes/web/*.exr 2>&1 | grep -v '^Godot'
-	# phones can't read compressed high dynamic range pictures
-	sed -i 's|^compress/mode=.*|compress/mode=3|' "$work"/scenes/web/*.exr.import
+	cp "$here/tools/web/pack_light.gd" "$work/tools/web/"
 	godot --headless --import --path "$work" 2>&1 | errors
+	display godot --path "$work" --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy -s tools/web/pack_light.gd 2>&1 | grep -E 'ERROR|MB'
 fi
 if [[ $step == all || $step == export ]]; then
 	mkdir -p "$work/play"
 	godot --headless --path "$work" --export-release Web play/index.html 2>&1 | errors
+	for id in office_web hall_web; do
+		if ! grep -aq "scenes/web/${id}_light.res" "$work/play/index.pck"; then echo "the light of $id is not in the package"; exit 1; fi
+	done
 	if [ "$(stat -c %s "$work/play/index.pck")" -gt 95000000 ]; then echo "index.pck is too big for a phone and close to GitHub's limit"; exit 1; fi
 	mkdir -p "$here/docs/play"
 	cp "$work"/play/*.{html,js,wasm,pck} "$here/docs/play/"

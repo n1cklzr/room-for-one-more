@@ -110,7 +110,8 @@ project.write_text(text)
 # Godot follows links from the scene by itself, but not things found by name
 people = {re.search(r'look = &"(\w+)"', file.read_text())[1] for file in (copy / "data/guests").glob("*.tres")}
 extra = [*(copy / "data").rglob("*.tres"), *(copy / "assets/generated/sound").glob("*.wav"), *(copy / "assets/generated/id").glob("*.jpg"),
-    *(copy / "assets/rocketbox/motion").glob("*.gltf"), copy / "scenes/web/hall_web.scn", copy / "scenes/web/office_web.scn"]
+    *(copy / "assets/rocketbox/motion").glob("*.gltf"), *(copy / f"scenes/web/{name}" for name in
+    ("hall_web.scn", "hall_web.lmbake", "hall_web_light.res", "office_web.scn", "office_web.lmbake", "office_web_light.res"))]
 for who in people:
     extra += [copy / f"assets/rocketbox/{who}/{who}.gltf", *(copy / f"assets/rocketbox/{who}").glob("*.jpg"), *(copy / f"assets/rocketbox/{who}").glob("*.png")]
 extra += [*(copy / "src").rglob("*.gd"), *(copy / "shaders").glob("*.gdshader*"), *(copy / "assets/fonts").glob("*.ttf")]

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="../media/icon.png">
 <link rel="icon" href="../media/icon.png">
-<title>Room for One More: the front office</title>
+<title>Room for One More: Night 1</title>
 <style>
 html, body { margin: 0; height: 100%; background: #0b0a08; color: #cfc8b8; overflow: hidden; overscroll-behavior: none;
 	font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -27,11 +27,11 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 $GODOT_HEAD_INCLUDE
 </head>
 <body>
-<canvas id="canvas" tabindex="0">This browser can't show the office.</canvas>
+<canvas id="canvas" tabindex="0">This browser can't run the game.</canvas>
 <div id="cover">
 	<div id="panel">
 		<p id="turn">Turn your phone sideways for the best view.</p>
-		<button id="start" type="button">Enter the office</button>
+		<button id="start" type="button">Start the night</button>
 		<div id="bar" hidden><div id="fill"></div></div>
 		<p id="status" role="status"></p>
 	</div>
@@ -44,12 +44,12 @@ const byId = (id) => document.getElementById(id);
 const touch = matchMedia("(pointer: coarse)").matches;
 const total = Object.values(config.fileSizes || {}).reduce((a, b) => a + b, 0);
 byId("status").textContent = (total ? "Downloads about " + Math.round(total / 1048576) + " MB. " : "")
-	+ (touch ? "Drag on the left side to walk, on the right side to look." : "Walk with W A S D, look with the mouse, Esc frees the mouse.");
+	+ (touch ? "Drag on the left side to walk, on the right side to look. Tap to use things. Headphones help." : "Walk with W A S D, look with the mouse, use things with E or a click. Headphones help.");
 function fail(error) {
 	console.error(error);
 	byId("cover").hidden = false;
 	byId("bar").hidden = true;
-	byId("status").textContent = "The office could not start: " + (error && error.message ? error.message : error);
+	byId("status").textContent = "The game could not start: " + (error && error.message ? error.message : error);
 }
 window.officeReady = () => { byId("cover").hidden = true; byId("canvas").focus(); };
 byId("start").addEventListener("click", () => {

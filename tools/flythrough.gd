@@ -22,6 +22,10 @@ const PATH: Array[Dictionary] = [
 	{"t": 22.0, "eye": Vector3(0.30, 1.62, -1.75), "at": Vector3(-0.15, 1.28, 1.0)},
 	{"t": 25.0, "eye": Vector3(-0.20, 1.62, -1.70), "at": Vector3(-1.6, 1.45, -3.2)},
 	{"t": 30.0, "eye": Vector3(-0.45, 1.60, -2.25), "at": Vector3(-0.90, 1.55, -4.2)},
+	# only the benchmark goes on into the hall
+	{"t": 30.01, "eye": Vector3(3.0, 1.62, 1.9), "at": Vector3(3.0, 1.4, 4.6), "cut": true},
+	{"t": 34.0, "eye": Vector3(3.0, 1.62, 4.66), "at": Vector3(6.0, 1.5, 4.66)},
+	{"t": 40.0, "eye": Vector3(12.0, 1.62, 4.66), "at": Vector3(15.4, 1.5, 4.66)},
 ]
 
 var _from: float = 0.0
@@ -33,6 +37,7 @@ func _ready() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg == "--benchmark":
 			bench = true
+			_to = 40.0
 		elif arg.begins_with("--from="):
 			_from = float(arg.get_slice("=", 1))
 		elif arg.begins_with("--to="):
@@ -44,6 +49,16 @@ func _ready() -> void:
 	var player := office.get_node("Player") as Player
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	if bench:
+		# the whole motel, with a guest at the glass, as in a real night
+		var shift := Shift.new()
+		shift.office = office
+		shift.plan = load("res://data/nights/night_1.tres") as NightPlan
+		add_child(shift)
+		shift.bake_light()
+		var guest := Person.new()
+		guest.who = &"dale"
+		office.add_child(guest)
+		guest.position = Person.AT_GLASS
 		await _benchmark(player)
 	else:
 		# hold the first pose until exposure and noise settle; cut these frames off
@@ -93,6 +108,8 @@ func _benchmark(player: Player) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var lines := PackedStringArray(["%s, %s" % [RenderingServer.get_video_adapter_name(), get_window().size]])
 	for p: String in Quality.Preset:
+		if p == "BROWSER":
+			continue
 		Quality.set_preset(Quality.Preset[p] as Quality.Preset)
 		# one unmeasured pass, so shader compiling doesn't count
 		await _play(player, 0.25)
@@ -104,5 +121,6 @@ func _benchmark(player: Player) -> void:
 		var low: float = times[int(float(times.size()) * 0.99)]
 		lines.append("%-7s average %5.1f fps   1%% low %5.1f fps   worst frame %5.1f ms" % [p, 1000.0 * times.size() / total, 1000.0 / low, times[times.size() - 1]])
 		print(lines[lines.size() - 1])
+	lines.append("graphics memory %d MB" % (RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576))
 	var file := FileAccess.open("res://benchmark.txt", FileAccess.WRITE)
 	file.store_string("\n".join(lines) + "\n")

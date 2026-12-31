@@ -14,6 +14,14 @@ func check(ok: bool, what: String) -> void:
 		printerr("FAILED: ", what)
 
 
+class TappedCard extends Timecard:
+	var taps: int = 0
+
+	func tap() -> bool:
+		taps += 1
+		return true
+
+
 func _ready() -> void:
 	_test_tuning()
 	_test_quality()
@@ -105,6 +113,7 @@ func _test_office() -> void:
 	check(absf(player.camera.global_position.y - 1.64) < 0.05, "eyes are 1.64 m above the floor")
 	await _test_walking(player)
 	_test_browser_parts()
+	_test_material_zeros()
 	_test_touch(player)
 	var empty: int = 0
 	for node: Node in office.find_children("*", "", true, false):
@@ -191,8 +200,35 @@ func _test_touch(player: Player) -> void:
 	press.pressed = false
 	touch._input(press)
 	check(player.stick == Vector2.ZERO, "letting go stops")
+	var card := TappedCard.new()
+	player.timecard = card
+	press.pressed = true
+	touch._input(press)
+	OS.delay_msec(int(TouchControls.TAP_SECONDS * 1000.0) + 60)
+	press.pressed = false
+	touch._input(press)
+	check(card.taps == 1, "a tap counts even when one picture takes long")
+	press.pressed = true
+	touch._input(press)
+	touch._down[0] = [press.position, Time.get_ticks_msec() - 1000, Engine.get_process_frames() - 30]
+	press.pressed = false
+	touch._input(press)
+	check(card.taps == 1, "holding the finger down is no tap")
+	player.timecard = null
+	card.free()
 	player.look(before, 0.0)
 	touch.queue_free()
+
+
+## An exported game forgets shader values that are exactly 0 and uses the
+## shader's own default instead. Paint turned into bare metal that way.
+func _test_material_zeros() -> void:
+	var zero := RegEx.create_from_string("(?m)^shader_parameter/\\w+ = 0(\\.0)?$")
+	var bad: PackedStringArray = []
+	for file: String in DirAccess.get_files_at("res://materials"):
+		if zero.search(FileAccess.get_file_as_string("res://materials/" + file)) != null:
+			bad.append(file)
+	check(bad.is_empty(), "no material uses an exact 0, write 0.001 instead (%s)" % ", ".join(bad))
 
 
 ## Everyone in the data can stand at the glass, breathe, blink and look.
