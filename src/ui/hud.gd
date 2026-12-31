@@ -89,9 +89,10 @@ func speech() -> String:
 	return _speech.text
 
 
-func set_prompt(text: String) -> void:
+func set_prompt(text: String, below: bool = false) -> void:
 	_prompt.text = text
-	_dot.visible = text != "" and not is_offering()
+	_prompt.position.y = _root.get_viewport_rect().size.y * (0.84 if below else 0.53)
+	_dot.visible = text != "" and not below and not is_offering()
 	_prompt.visible = not is_offering()
 
 

@@ -5,6 +5,7 @@
 Smaller textures in a format every phone and computer can read, the browser
 scene as main scene, the light baker switched on, and the export settings.
 """
+import json
 import pathlib
 import re
 import sys
@@ -28,11 +29,31 @@ for script, scene, own in (("src/core/game.gd", "scenes/office/office.tscn", "of
 if "--code" in sys.argv:
     sys.exit()
 
+# A face has 67 shapes and the game moves some 15 of them. The rest only costs memory.
+person = (copy / "src/guests/person.gd").read_text()
+for file in (copy / "assets/rocketbox").glob("*/*.gltf"):
+    model = json.loads(file.read_text())
+    for mesh in model.get("meshes", []):  # movements have none
+        names = mesh.get("extras", {}).get("targetNames", [])
+        keep = [i for i, name in enumerate(names) if f'&"{name}"' in person or name.startswith("EyeLook")]
+        if not names:
+            continue
+        assert len(keep) > 10, file
+        mesh["extras"]["targetNames"] = [names[i] for i in keep]
+        mesh["weights"] = [mesh["weights"][i] for i in keep]
+        for part in mesh["primitives"]:
+            part["targets"] = [part["targets"][i] for i in keep]
+    file.write_text(json.dumps(model))
+
+# Things that only stand in the hall and the rooms are seen in passing.
+models = {part: set(re.findall(r"assets/polyhaven/models/([^/]+)/", "".join(f.read_text() for f in (copy / "scenes" / part).glob("*.tscn")))) for part in ("office", "motel")}
+passing = models["motel"] - models["office"]
+
 # Room surfaces and things on the counter keep the most detail.
 LARGE = ("beige_wall_001", "old_linoleum_flooring_01", "wood_table_worn", "metal_office_desk", "walnut_veneer_02",
     "dirty_carpet", "asphalt_02", "painted_concrete", "decrepit_wallpaper")
 PAPER = ("calendar", "day_note", "fire_plan", "framed_print", "guest_page", "licence", "registration_card",
-    "rent_envelope", "sign_bell", "sign_heater", "sign_rates", "key_tags", "desk_floor_map", "lobby_floor_map")
+    "rent_envelope", "sign_bell", "sign_heater", "sign_rates", "key_tags", "water_stain", "drip_streaks", "hall_floor_map", "exit_sign", "ice_sign", "desk_floor_map", "lobby_floor_map")
 for file in (copy / "assets").rglob("*.import"):
     name = file.name.lower()
     if name.endswith(".exr.import"):
@@ -48,6 +69,8 @@ for file in (copy / "assets").rglob("*.import"):
         size = 1024 if name.startswith(LARGE) else 512
         if "_arm_" in name or "_rough" in name:
             size //= 2
+        if passing.intersection(file.parts) and "_diff" not in name:
+            size = 256
         if "_disp_" in name:
             size = 64  # the browser shaders have no room for height maps
         # 4 = Basis Universal: one small file that each device unpacks to its own format

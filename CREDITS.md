@@ -72,18 +72,18 @@ Downloaded from [microsoft/microsoft-rocketbox](https://github.com/microsoft/mic
 | In the game | Original | Used now |
 |---|---|---|
 | Dale Heflin | Male_Adult_05 | Yes |
-| Tessa Quill | Female_Adult_04 | Next |
-| Ray Castellano | Business_Male_07 | Next |
-| Gordon Ames | Male_Adult_03 | Next |
-| Irene Voss | Female_Adult_14 | Next |
-| Doreen Pruitt | Female_Adult_09 | Next |
-| Walt Sobczak | Male_Adult_14 | Next |
+| Tessa Quill | Female_Adult_04 | Yes |
+| Ray Castellano | Business_Male_07 | Yes |
+| Gordon Ames | Male_Adult_03 | Yes |
+| Irene Voss | Female_Adult_14 | Yes |
+| Doreen Pruitt | Female_Adult_09 | Yes |
+| Walt Sobczak | Male_Adult_14 | Yes |
 
-Movements: `m_idle_breathe_01`, `m_idle_neutral_01`, `m_idle_waiting_01`, `m_gestic_talk_neutral_01`, `m_documents_take`.
+Movements: `f_documents_note`, `f_documents_take`, `f_gestic_listen_neutral_01`, `f_gestic_talk_nervous_01`, `f_gestic_talk_neutral_01`, `f_idle_breathe_01`, `f_idle_nervous_01`, `f_idle_neutral_01`, `f_idle_waiting_01`, `f_walk_neutral_01`, `f_walk_slow_01`, `m_documents_note`, `m_documents_take`, `m_gestic_listen_neutral_01`, `m_gestic_talk_neutral_01`, `m_idle_breathe_01`, `m_idle_nervous_01`, `m_idle_neutral_01`, `m_idle_neutral_03`, `m_idle_waiting_01`, `m_walk_neutral_01`, `m_walk_slow_01`.
 
 ## Made for this project
 
-Everything in `assets/generated/` comes from `tools/generate_textures.py`. One picture in it, the framed print in the lobby, is a crop of the CC0 postcard set above. All shaders, scripts, architecture and simple objects are original.
+Everything in `assets/generated/` comes from `tools/generate_textures.py`. The sounds in `assets/generated/sound` are calculated from noise and sine waves by `tools/generate_sounds.py`, nothing is recorded. The license photos in `assets/generated/id` are pictures of the people above, taken by `tools/people/id_photo.gd`. One picture in it, the framed print in the lobby, is a crop of the CC0 postcard set above. All shaders, scripts, architecture and simple objects are original.
 
 ## Notices that must ship with the game
 

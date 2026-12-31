@@ -6,6 +6,13 @@ extends Node
 signal over(outcome: Night.Outcome)
 
 const HALL: String = "res://scenes/motel/hall.tscn"
+## The typed page on the clipboard, for everyone who can't read it from there.
+const NOTE: PackedStringArray = [
+	"Rooms 2 and 5 are taken. 2 pays weekly, 5 sleeps with the TV on.",
+	"ID first. Cash before key. Rent is $144, envelope by 6. No excuses this week.",
+	"Towels are in the closet out back, the breaker is on the wall next to it.",
+	"If the phone rings and nobody talks, hang up.",
+]
 
 @export var office: Office
 @export var plan: NightPlan
@@ -102,9 +109,17 @@ func _set_up_desk() -> void:
 	_monitor.used.connect(func() -> void:
 		_cctv.select((_cctv.active + 1) % _cctv.cameras.size())
 		sounds.play_at(&"handset", _monitor.global_position, -10.0))
+	var clipboard: Touchable = Touchable.box(office.get_node("Interior/OnCounter/Clipboard") as Node3D, "Read the day clerk's note", Vector3(0.24, 0.05, 0.34), Vector3(0.0, 0.02, 0.0))
+	clipboard.used.connect(read_note)
 	_spare_key = (office.get_node("Interior/KeyBoard/Key3") as Node3D).duplicate(0) as Node3D
 	_spare_key.visible = false
 	add_child(_spare_key)
+
+
+func read_note() -> void:
+	if not hud.is_talking():
+		for line: String in NOTE:
+			hud.say("Note", line)
 
 
 func _set_up_doors() -> void:
@@ -285,7 +300,7 @@ func _refresh_prompt() -> void:
 	phone.touch.prompt = "Answer the phone" if phone.ringing > 0 else "Call a room"
 	phone.touch.enabled = not phone.busy
 	if not reach.reading.is_empty():
-		hud.set_prompt("Put them back")
+		hud.set_prompt("Put them back", true)
 	elif reach.target != null and is_instance_valid(reach.target) and reach.target.enabled:
 		hud.set_prompt(reach.target.prompt)
 	else:

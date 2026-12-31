@@ -5,6 +5,8 @@ extends Node3D
 
 enum Kind { ID_CARD, REGISTRATION, TIMECARD }
 
+## Render layer for the little light that helps with reading.
+const LAYER: int = 1 << 4
 const FORM: Texture2D = preload("res://assets/generated/registration_card.png")
 const PHOTOS: String = "res://assets/generated/id/%s.jpg"
 const SIZES: Dictionary[Kind, Vector2] = { Kind.ID_CARD: Vector2(0.0856, 0.054), Kind.REGISTRATION: Vector2(0.152, 0.095), Kind.TIMECARD: Vector2(0.086, 0.178) }
@@ -35,6 +37,7 @@ func _ready() -> void:
 	quad.size = SIZES[kind]
 	sheet.mesh = quad
 	sheet.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	sheet.layers |= LAYER
 	_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_material.roughness = 0.38 if kind == Kind.ID_CARD else 0.85
 	_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -70,6 +73,8 @@ func _draw_page() -> void:
 
 
 class Page extends Node2D:
+	## Held here because drawing only borrows it until the frame is finished.
+	var _photo: Texture2D
 	const SANS: Font = preload("res://assets/fonts/DejaVuSans.ttf")
 	const BOLD: Font = preload("res://assets/fonts/DejaVuSans-Bold.ttf")
 	const MONO: Font = preload("res://assets/fonts/DejaVuSansMono-Bold.ttf")
@@ -125,7 +130,8 @@ class Page extends Node2D:
 		draw_string(SANS, Vector2(846, 66), "CLASS C", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color(0.93, 0.92, 0.86))
 		var photo: String = PHOTOS % g.look
 		if ResourceLoader.exists(photo):
-			draw_texture_rect(load(photo) as Texture2D, Rect2(36, 136, 296, 380), false)
+			_photo = load(photo) as Texture2D
+			draw_texture_rect(_photo, Rect2(36, 136, 296, 380), false)
 		draw_rect(Rect2(36, 136, 296, 380), Color(0.2, 0.25, 0.28), false, 3.0)
 		var fields: Array[Array] = [["NAME", g.id_name], ["ADDRESS", g.id_address.get_slice(",", 0).to_upper()], ["", g.id_address.get_slice(",", 1).strip_edges().to_upper()],
 			["BORN", g.born], ["EXPIRES", g.expires], ["LICENSE NO.", g.id_number]]

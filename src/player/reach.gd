@@ -21,8 +21,22 @@ var locked: bool = false
 var reading: Array[Paper] = []
 ## Extra tilt while reading, moved by the mouse or a finger.
 var tilt: Vector2 = Vector2.ZERO
+var _reading_light: OmniLight3D
 var _homes: Dictionary[Node3D, Transform3D] = {}
 var _parents: Dictionary[Node3D, Node] = {}
+
+
+func _ready() -> void:
+	# A page held against the lamps would be too dark to read, although a real
+	# eye manages. This one shines on papers only.
+	_reading_light = OmniLight3D.new()
+	_reading_light.light_cull_mask = Paper.LAYER
+	_reading_light.omni_range = 0.8
+	_reading_light.light_specular = 0.0
+	_reading_light.light_color = Color(1.0, 0.96, 0.88)
+	_reading_light.light_energy = 0.0
+	_reading_light.position = Vector3(0.0, 0.10, 0.05)
+	add_child(_reading_light)
 
 
 func _physics_process(_delta: float) -> void:
@@ -35,6 +49,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	_reading_light.light_energy = move_toward(_reading_light.light_energy, 0.0 if reading.is_empty() else Tuning.num("light/reading"), delta * 0.6)
+	_reading_light.visible = _reading_light.light_energy > 0.0
 	for i: int in reading.size():
 		var pose: Transform3D = READ_LEFT if i == 0 and reading.size() > 1 else (READ_RIGHT if reading.size() > 1 else READ_RIGHT.translated(Vector3(-0.058, 0.0, 0.0)))
 		pose.basis = pose.basis * Basis.from_euler(Vector3(tilt.y, tilt.x, 0.0))

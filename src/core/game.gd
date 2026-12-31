@@ -39,10 +39,13 @@ func _start_night() -> void:
 	await shift.warm_up()
 	await get_tree().create_timer(maxf(2.6 - (Time.get_ticks_msec() - shown) / 1000.0, 0.1)).timeout
 	shift.hud.dark(0.0, "", 2.0)
-	if save.clerk_name == "":
+	var first_time: bool = save.clerk_name == ""
+	if first_time:
 		await _sign_timecard()
 	office.player().controllable = true
 	shift.begin(save.cash)
+	if first_time:
+		shift.read_note()
 
 
 func _sign_timecard() -> void:

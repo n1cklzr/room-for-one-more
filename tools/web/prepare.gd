@@ -79,7 +79,11 @@ func _hall() -> int:
 	await get_tree().process_frame
 	for part: String in ["Shell", "Closet", "Utilities", "Details", "Lights"]:
 		_make_plain(hall.get_node(part), 1.5)
-	_make_plain(hall.get_node("Rooms"), 3.0)
+	_make_plain(hall.get_node("Rooms"), 2.0)
+	# All rooms are built the same, so only the first one is painted with light.
+	# The baker plugin gives the others a share in it.
+	for number: int in hall.rooms:
+		hall.rooms[number].visible = number == 1
 	_make_static(hall)
 	for node: Node in hall.find_children("*", "Light3D", true, false):
 		var lamp := node as Light3D
@@ -114,9 +118,6 @@ func _hall() -> int:
 			_probe(hall, Vector3(3.4, y, z))
 	# somebody may stand behind each door
 	for number: int in hall.rooms:
-		for y: float in [0.3, 1.1, 1.8]:
-			for z: float in [-0.5, -1.6]:
-				_probe(hall, hall.rooms[number].global_transform * Vector3(1.1, y, z))
 		var lamp: OmniLight3D = _people_lamp(hall, hall.rooms[number].global_transform * Vector3(1.0, 2.25, 0.75), 0.9)
 		hall.people_lamps.append(lamp)
 	var bake: LightmapGI = _save_light(hall, "hall_web")

@@ -1,12 +1,12 @@
 # Asset list
 
-**Batch A is downloaded and in the project.** Batches B and C are not: I picked those from catalogue text and haven't seen the pictures, so some may be swapped. Click a name to see it.
+**All three batches are downloaded and in the project.** Click a name to see it.
 
 | Batch | Contents | Download | Licence | Status |
 |---|---|---|---|---|
 | **A. Front office** | 35 Poly Haven assets at 2K | **275 MB** | CC0 | Approved and downloaded |
-| B. Night 1 rooms and hall | 14 Poly Haven assets at 2K | 160 MB | CC0 | Later, with milestone 2 |
-| C. Night 1 people | 7 Rocketbox adults, about 25 animations | About 700 MB raw | MIT | Later, with milestone 2 |
+| B. Night 1 rooms and hall | 14 Poly Haven assets at 2K | 160 MB | CC0 | Approved and downloaded |
+| C. Night 1 people | 7 Rocketbox adults, 22 animations | About 700 MB raw | MIT | Approved and downloaded |
 
 ---
 

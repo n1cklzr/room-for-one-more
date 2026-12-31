@@ -475,9 +475,10 @@ def day_note():
     d = ImageDraw.Draw(im)
     ink = (40, 40, 48)
     lines = ["NIGHT DESK", "", "Rooms 2 and 5 are taken.", "2 pays weekly.  5 sleeps", "with the TV on.", "", "ID first. Cash before key.",
-             "", "Rent envelope by 6. No", "excuses this week.", "", "Lobby heater still dead.", "", "If the phone rings and nobody", "talks, hang up."]
+             "Rent is 144, envelope by 6.", "No excuses this week.", "", "Towels: closet out back.", "Breaker: wall next to it.", "Lobby heater still dead.", "",
+             "If the phone rings and nobody", "talks, hang up."]
     for i, t in enumerate(lines):
-        d.text((70 + (i % 3), 90 + i * 60), t, font=font(44 if i == 0 else 33, i == 0, True), fill=ink, anchor="lm")
+        d.text((70 + (i % 3), 84 + i * 58), t, font=font(44 if i == 0 else 33, i == 0, True), fill=ink, anchor="lm")
     save("day_note", aged(im, 282, 0.3))
 
 
