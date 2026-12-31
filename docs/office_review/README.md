@@ -65,3 +65,13 @@ Pictures: [desk](round_4/desk.jpg), [guest](round_4/guest.jpg), [counter](round_
 | The post outside glows green | Greyer paint |
 | Night air is too thick and brown | 40% less fog |
 | Pass tray still has cloud shapes | They came from the polish layer, now nearly off |
+
+## Round 5
+
+Pictures: [desk](round_5/desk.jpg), [guest](round_5/guest.jpg), [counter](round_5/counter.jpg), [monitor](round_5/monitor.jpg), [window](round_5/window.jpg), [keys](round_5/keys.jpg), [hero](round_5/hero.jpg)
+
+| What looks fake | Fix |
+|---|---|
+| The back of the TV is still a bit bright and bare | Darker again |
+| From the desk, the raised blind shows uneven stripes | Slats lie flatter |
+| Fine grain on the pass tray in still pictures | Not a surface fault: soft shadows need more frames to settle. Final pictures use 20 instead of 12 |

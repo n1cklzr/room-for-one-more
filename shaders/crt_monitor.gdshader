@@ -72,7 +72,7 @@ void fragment() {
 	vec3 arm = texture(arm_tex, UV).rgb;
 	vec3 plastic = texture(albedo_tex, UV).rgb;
 	// squeeze the light greys, keep the detail in the blacks
-	ALBEDO = plastic * shell / (vec3(1.0) + plastic * 4.5);
+	ALBEDO = plastic * shell / (vec3(1.0) + plastic * 7.5);
 	ROUGHNESS = min(arm.g * 1.25, 1.0);
 	METALLIC = arm.b;
 	AO = arm.r;

@@ -46,6 +46,14 @@ func _ready() -> void:
 	if bench:
 		await _benchmark(player)
 	else:
+		# hold the first pose until exposure and noise settle; cut these frames off
+		var eye := player.camera.attributes as CameraAttributesPractical
+		eye.auto_exposure_speed = 12.0
+		for i: int in 16:
+			pose(player.camera, player.hand_held(_from, 0.0, 0.0), _from)
+			await get_tree().process_frame
+		eye.auto_exposure_speed = Tuning.num("exposure/speed")
+		print("video starts at frame %d" % Engine.get_process_frames())
 		await _play(player, 1.0 / 24.0)
 	get_tree().quit()
 

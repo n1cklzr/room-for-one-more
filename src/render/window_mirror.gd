@@ -43,7 +43,8 @@ func _process(_delta: float) -> void:
 	var main: Camera3D = get_viewport().get_camera_3d()
 	if main == null:
 		return
-	var size := Vector2i(Vector2(get_viewport().get_visible_rect().size) * Quality.mirror_scale())
+	# the real pixel size, not the stretched canvas size
+	var size := Vector2i(Vector2(get_window().size) * Quality.mirror_scale())
 	if _view.size != size:
 		_view.size = size
 	var plane := Plane(global_basis.z.normalized(), global_position)
