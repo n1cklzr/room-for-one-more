@@ -32,6 +32,7 @@ fi
 if [[ $step == all || $step == export ]]; then
 	mkdir -p "$work/play"
 	godot --headless --path "$work" --export-release Web play/index.html 2>&1 | errors
+	if [ "$(stat -c %s "$work/play/index.pck")" -gt 60000000 ]; then echo "index.pck is too big for a phone and close to GitHub's limit"; exit 1; fi
 	mkdir -p "$here/docs/play"
 	cp "$work"/play/*.{html,js,wasm,pck} "$here/docs/play/"
 	cp "$here/docs/media/cover.jpg" "$here/docs/play/"

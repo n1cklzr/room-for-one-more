@@ -24,6 +24,11 @@ func _ready() -> void:
 	if voxel_gi != null:
 		bake_light()
 	light_ready.emit()
+	if OS.has_feature("web"):
+		# the first frames build all shaders, so the page keeps its cover until then
+		for i: int in 4:
+			await RenderingServer.frame_post_draw
+		JavaScriptBridge.eval("window.officeReady && window.officeReady()")
 
 
 func _tune() -> void:

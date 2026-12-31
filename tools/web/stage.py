@@ -23,6 +23,8 @@ def patch(path: pathlib.Path, values: dict[str, str]) -> None:
 # Room surfaces and things on the counter keep the most detail.
 LARGE = ("beige_wall_001", "old_linoleum_flooring_01", "wood_table_worn", "metal_office_desk", "walnut_veneer_02",
     "dirty_carpet", "asphalt_02", "painted_concrete", "decrepit_wallpaper")
+PAPER = ("calendar", "day_note", "fire_plan", "framed_print", "guest_page", "licence", "registration_card",
+    "rent_envelope", "sign_bell", "sign_heater", "sign_rates", "key_tags", "desk_floor_map", "lobby_floor_map")
 for file in (copy / "assets").rglob("*.import"):
     name = file.name.lower()
     if name.endswith(".exr.import"):
@@ -34,8 +36,12 @@ for file in (copy / "assets").rglob("*.import"):
         size = 1024 if name.startswith(LARGE) else 512
         if "_arm_" in name or "_rough" in name:
             size //= 2
+        if "_disp_" in name:
+            size = 64  # the browser shaders have no room for height maps
         # 4 = Basis Universal: one small file that each device unpacks to its own format
         patch(file, {"compress/mode": "4", "compress/rdo_quality_loss": "1.0", "process/size_limit": str(size)})
+    elif name.startswith(PAPER):
+        patch(file, {"compress/mode": "4", "process/size_limit": "1024"})
     else:
         patch(file, {"process/size_limit": "512" if name.startswith(("macro", "glass_smears", "puddle", "scratches")) else "1024"})
 
@@ -59,6 +65,9 @@ project.write_text(text)
 (copy / "tools/web/baker").rename(copy / "addons/baker")
 (copy / "scenes/web").mkdir(exist_ok=True)
 
+# Godot follows links from the scene by itself, but not things found by name
+extra = [*(copy / "src").rglob("*.gd"), *(copy / "shaders").glob("*.gdshaderinc"), *(copy / "assets/fonts").glob("*.ttf")]
+wanted = ", ".join(f'"res://{path.relative_to(copy).as_posix()}"' for path in extra)
 (copy / "export_presets.cfg").write_text('''[preset.0]
 
 name="Web"
@@ -67,8 +76,8 @@ runnable=true
 advanced_options=false
 dedicated_server=false
 custom_features=""
-export_filter="scenes"
-export_files=PackedStringArray("res://scenes/web/office_web.scn")
+export_filter="resources"
+export_files=PackedStringArray("res://scenes/web/office_web.scn", WANTED)
 include_filter="config/*.cfg"
 exclude_filter=""
 export_path="play/index.html"
@@ -89,5 +98,5 @@ html/canvas_resize_policy=2
 html/focus_canvas_on_start=true
 html/experimental_virtual_keyboard=false
 progressive_web_app/enabled=false
-''')
+'''.replace("WANTED", wanted))
 print("staged", copy)

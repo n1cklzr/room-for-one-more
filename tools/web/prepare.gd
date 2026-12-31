@@ -33,7 +33,7 @@ func _ready() -> void:
 			piece.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			continue
 		var plain := _plain(piece)
-		if plain.lightmap_unwrap(piece.global_transform, _texel(piece) * (2.5 if _draft else 1.0)) != OK:
+		if plain.lightmap_unwrap(piece.global_transform, _texel(piece) * (2.5 if _draft else 1.4)) != OK:
 			push_error("could not unwrap %s" % piece.get_path())
 			continue
 		texels += float(plain.lightmap_size_hint.x * plain.lightmap_size_hint.y)
@@ -43,7 +43,9 @@ func _ready() -> void:
 		baked += 1
 	print("%d meshes to bake, %d triangles, %.2f million texels" % [baked, triangles, texels / 1e6])
 	for node: Node in office.find_children("*", "Light3D", true, false):
-		(node as Light3D).light_bake_mode = Light3D.BAKE_STATIC
+		# the sign's own light only belongs on the wet ground and stays live
+		if (node as Light3D).light_bake_mode != Light3D.BAKE_DISABLED:
+			(node as Light3D).light_bake_mode = Light3D.BAKE_STATIC
 	for node: Node in office.get_node("Interior").find_children("*", "Light3D", true, false):
 		# The PC version's eye adapts to the room. Here the room is baked brighter.
 		(node as Light3D).light_energy *= ROOM_GAIN * (0.25 if node.name == "WindowGlow" else 1.0)
@@ -147,7 +149,17 @@ func _browser_look(office: Office) -> void:
 	# browsers ignore the letter mask on the sign's light, so it needs no make-up gain
 	var sign_light: Light3D = office.get_node("Exterior/NeonSign/Glow") as Light3D
 	sign_light.set("area_texture", null)
+	sign_light.light_cull_mask = 2  # no shadows here, so it would shine through the front wall
 	(sign_light.get_node("Tuned") as TunedLight).share = 0.35
+	# One reflection zone for the whole office. The PC version has two and fills
+	# the gap at the glass screen with live reflections.
+	office.get_node("ProbeDesk").free()
+	var probe := office.get_node("ProbeLobby") as ReflectionProbe
+	probe.position = Vector3(0.0, 1.3, -0.2)
+	probe.size = Vector3(4.6, 2.9, 6.4)
+	probe.origin_offset = Vector3(0.1, 0.25, -0.6)
+	probe.blend_distance = 0.05
+	probe.intensity = 1.8  # makes up for the highlights that baked lamps no longer give
 	var camera: Camera3D = (office.get_node("Player") as Player).camera
 	var eye := camera.attributes.duplicate() as CameraAttributesPractical
 	eye.auto_exposure_enabled = false

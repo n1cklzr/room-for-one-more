@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../media/icon.png">
+<link rel="icon" href="../media/icon.png">
 <title>Room for One More: the front office</title>
 <style>
 html, body { margin: 0; height: 100%; background: #0b0a08; color: #cfc8b8; overflow: hidden; overscroll-behavior: none;
@@ -46,6 +51,7 @@ function fail(error) {
 	byId("bar").hidden = true;
 	byId("status").textContent = "The office could not start: " + (error && error.message ? error.message : error);
 }
+window.officeReady = () => { byId("cover").hidden = true; byId("canvas").focus(); };
 byId("start").addEventListener("click", () => {
 	const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
 	if (missing.length) { fail("this browser is missing " + missing.join(", ")); return; }
@@ -57,7 +63,7 @@ byId("start").addEventListener("click", () => {
 			byId("fill").style.width = (100 * now / all) + "%";
 			byId("status").textContent = now < all ? "Loading… " + Math.round(100 * now / all) + "%" : "Turning on the lights…";
 		}
-	} }).then(() => { byId("cover").hidden = true; byId("canvas").focus(); }, fail);
+	} }).catch(fail);
 });
 </script>
 </body>

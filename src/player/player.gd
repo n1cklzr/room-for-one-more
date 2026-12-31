@@ -44,7 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		turn(motion.relative * k)
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseButton and not DisplayServer.is_touchscreen_available():
+	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventKey and event.is_pressed() and (event as InputEventKey).physical_keycode == KEY_F5:
 		Tuning.reload()
