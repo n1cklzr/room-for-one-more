@@ -25,7 +25,8 @@
 - [x] Godot 4.8 installed in the build container, checksum verified
 - [x] Proved that Forward+ renders here without a GPU, so I can take my own screenshots
 - [x] Compared lighting methods and chose VoxelGI
-- [ ] Your approval of the asset list
+- [x] Asset list with checked sizes and licences
+- [ ] Your approval of batch A
 
 ## 1. Front office 🛑
 
@@ -95,8 +96,9 @@ Optimise on real hardware, settings menu, accessibility, Windows and Linux build
 
 | | Question | If you say nothing |
 |---|---|---|
-| 1 | Approve the downloads in ASSETS.md? | I can't start on final materials |
-| 2 | Which graphics card do you have? | I target RTX 3060 / RX 6600 |
-| 3 | Night 1 has no monster, only humans who seem wrong. OK? | I build it that way |
-| 4 | Voices: subtitles only for now? | Yes, with room to add recordings later |
-| 5 | Sounds: you didn't name a source. CC0 recordings from Freesound? | I generate hums, rain and rings myself, and list the rest as missing |
+| 1 | Approve batch A in ASSETS.md? | I can't start on final materials |
+| 2 | Where may the desk phone and other missing props come from? | They stay gray |
+| 3 | Which graphics card do you have? | I target RTX 3060 / RX 6600 |
+| 4 | Night 1 has no monster, only humans who seem wrong. OK? | I build it that way |
+| 5 | Voices: subtitles only for now? | Yes, with room to add recordings later |
+| 6 | Sounds: you didn't name a source. CC0 recordings from Freesound? | I generate hums, rain and rings myself, and list the rest as missing |
