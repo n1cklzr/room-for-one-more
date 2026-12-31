@@ -2,14 +2,15 @@ extends Node
 ## Takes the fixed review pictures of the office.
 ## xvfb-run godot --path . res://tools/capture.tscn --fixed-fps 12 -- --out=DIR [--shots=desk,keys] [--frames=30] [--size=1920x1080]
 
-## The six angles used in every review round. The others are for checking details.
-const REVIEW: PackedStringArray = ["desk", "guest", "counter", "monitor", "window", "keys"]
+## The angles used in every review round. The others are for checking details.
+const REVIEW: PackedStringArray = ["desk", "guest", "counter", "monitor", "window", "keys", "hero"]
 const SHOTS: Dictionary[String, Array] = {
 	"desk": [Vector3(0.10, 1.64, 1.35), Vector3(-0.22, 1.40, -3.0)],
 	"guest": [Vector3(0.30, 1.62, -1.95), Vector3(-0.12, 1.28, 1.0)],
 	"counter": [Vector3(0.42, 1.58, 0.98), Vector3(0.38, 1.02, 0.20)],
 	"monitor": [Vector3(-0.72, 1.52, 1.12), Vector3(-1.42, 1.27, 0.27)],
 	"window": [Vector3(-0.25, 1.60, -1.85), Vector3(-0.95, 1.42, -4.2)],
+	"hero": [Vector3(1.45, 1.66, 2.15), Vector3(-0.75, 1.22, -1.3)],
 	"board": [Vector3(1.25, 1.58, 1.0), Vector3(2.1, 1.45, 0.88)],
 	"sign": [Vector3(-2.2, 1.7, -7.5), Vector3(-3.2, 2.4, -14.2)],
 	"outside": [Vector3(-0.2, 1.64, -3.6), Vector3(-3.0, 2.2, -14.0)],

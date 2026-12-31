@@ -38,3 +38,18 @@ Pictures: [desk](round_2/desk.jpg), [guest](round_2/guest.jpg), [counter](round_
 | The back of the TV looks like grey card | Darker plastic |
 | Every pane of security glass has the same neat dirty border | Dirt builds up unevenly |
 | The guest book page sticks out past the book | Moved and trimmed |
+
+## Round 3
+
+Pictures: [desk](round_3/desk.jpg), [guest](round_3/guest.jpg), [counter](round_3/counter.jpg), [monitor](round_3/monitor.jpg), [window](round_3/window.jpg), [keys](round_3/keys.jpg)
+
+| What looks fake | Fix |
+|---|---|
+| No water runs down the window (the code moved it up, off the glass) | Rewritten: drops slide down in stops and starts, wipe a path, and leave beads |
+| Each drop is a flat dot | Drops are shaded like small lenses: bright at the top, dark at the rim |
+| Far trees are lighter than the sky and look like icicles | Fog now covers the sky too, and the trees are darker |
+| The red patch on the asphalt has a hard rectangular edge | Only the real reflection of the tubes is left |
+| Blotches on the pass tray look like clouds | Evened out, scratches kept |
+| The speaker panel under the TV screen vanished into black | Lighter plastic |
+| Speaking grille looks like white plastic | Darker steel |
+| Desk in the corner is spotless | Grime and cup rings |

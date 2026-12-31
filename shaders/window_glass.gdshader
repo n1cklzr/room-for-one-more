@@ -24,39 +24,43 @@ float hash1(float n) {
 	return fract(sin(n * 91.345) * 47453.5453);
 }
 
-// Water running down in crooked tracks. Returns slope xy, coverage z.
-vec3 runners(vec2 p, float t) {
-	vec3 sum = vec3(0.0);
+// Water running down in crooked tracks. p.y is 0 at the top of the pane and
+// negative below. Returns slope xy, coverage z, and w: how much of the resting
+// rain the track has wiped away.
+vec4 runners(vec2 p, float t) {
+	vec4 sum = vec4(0.0);
 	for (int layer = 0; layer < 2; layer++) {
-		float width = layer == 0 ? 0.105 : 0.062;
+		float width = layer == 0 ? 0.115 : 0.071;
 		float lane = floor(p.x / width) + float(layer) * 57.0;
 		float h = hash1(lane);
-		if (h > rain * 0.75) {
+		if (h > rain * 0.8) {
 			continue;
 		}
-		float speed = mix(0.05, 0.16, hash1(lane + 3.0));
-		float cycle = 2.4;
-		float run = t * speed + h * 19.0;
-		float epoch = floor(run / cycle);
+		float speed = mix(0.05, 0.15, hash1(lane + 3.0));
+		float cycle = 3.0;
+		float run = t * speed / cycle + h * 19.0;
+		float epoch = floor(run);
 		// stop and go, the way drops really fall
-		float go = fract(run / cycle);
-		go = go + sin(go * 37.0 + h * 9.0) * 0.012 + sin(go * 13.0) * 0.02;
-		float head = 0.35 - go * cycle;
-		float wander = sin(p.y * 9.0 + h * 40.0 + epoch) * 0.10 + sin(p.y * 23.0 + h * 17.0) * 0.05;
-		float centre = 0.5 + (hash1(lane + epoch * 7.0) - 0.5) * 0.45 + wander;
+		float go = fract(run);
+		go += sin(go * 37.0 + h * 9.0) * 0.012 + sin(go * 13.0) * 0.02;
+		float above = p.y - (0.12 - go * cycle);
+		float wander = sin(p.y * 9.0 + h * 40.0 + epoch) * 0.11 + sin(p.y * 31.0 + h * 17.0) * 0.045;
+		float centre = 0.5 + (hash1(lane + epoch * 7.0) - 0.5) * 0.40 + wander;
 		float dx = (fract(p.x / width) - centre) * width;
-		float dy = p.y + head;
-		float size = mix(0.0026, 0.0048, hash1(lane + 5.0));
-		vec2 q = vec2(dx, (p.y - (-head)) * 0.72) / size;
+		float size = mix(0.0030, 0.0052, hash1(lane + 5.0));
+		vec2 q = vec2(dx, above * mix(0.95, 0.55, step(0.0, above))) / size;
 		float body = 1.0 - smoothstep(0.75, 1.0, length(q));
-		sum += vec3(q * body, body);
-		// broken trail above the drop
-		float above = p.y - (-head);
-		float beads = smoothstep(0.35, 0.75, hash1(floor(p.y * 210.0) + lane * 3.0));
-		float trail = step(0.0, above) * exp(-above * 2.6) * (1.0 - smoothstep(0.35, 1.0, abs(dx) / (size * 0.52)));
-		sum += vec3(dx / size * trail, 0.0, trail * mix(0.35, 1.0, beads));
+		sum += vec4(q * body, body, body);
+		// behind it, a thin film that breaks up into beads as it ages
+		float age = max(above, 0.0);
+		float behind = step(0.0, above);
+		float bead = smoothstep(0.30, 0.70, texture(macro_tex, vec2(lane * 0.37, p.y * 4.5)).b + 0.45 - age * 0.9);
+		float narrow = size * mix(0.62, 0.34, clamp(age * 1.5, 0.0, 1.0));
+		float film = behind * bead * exp(-age * 1.1) * (1.0 - smoothstep(0.55, 1.0, abs(dx) / narrow));
+		sum += vec4(dx / narrow * film, 0.0, film, 0.0);
+		sum.w += behind * exp(-age * 1.4) * (1.0 - smoothstep(0.8, 1.25, abs(dx) / size));
 	}
-	return vec3(sum.xy, clamp(sum.z, 0.0, 1.0));
+	return vec4(sum.xy, clamp(sum.zw, 0.0, 1.0));
 }
 
 void fragment() {
@@ -65,9 +69,9 @@ void fragment() {
 	vec4 d1 = texture(droplet_tex, vec2(p.x, -p.y) / 0.42);
 	vec4 d2 = texture(droplet_tex, vec2(p.x, -p.y).yx / 0.60 + 0.31);
 	float keep = smoothstep(0.42, 0.72, texture(macro_tex, p / 1.3).g + rain * 0.25);
-	vec3 run = runners(vec2(p.x, p.y - pane_size.y - offset_metres.y), t);
-	float c1 = d1.b * keep * (1.0 - run.z);
-	float c2 = d2.b * keep * (1.0 - run.z) * (1.0 - c1);
+	vec4 run = runners(vec2(p.x, p.y - pane_size.y - offset_metres.y), t);
+	float c1 = d1.b * keep * (1.0 - run.w);
+	float c2 = d2.b * keep * (1.0 - run.w) * (1.0 - c1);
 	vec2 slope = (d1.rg * 2.0 - 1.0) * c1 + (d2.rg * 2.0 - 1.0) * c2 * 0.7 + run.xy * 0.9;
 	float cover = clamp(c1 + c2 + run.z, 0.0, 1.0);
 
@@ -100,7 +104,9 @@ void fragment() {
 			max(textureLod(depth_tex, guv + reach, 0.0).r, textureLod(depth_tex, guv - reach, 0.0).r),
 			max(textureLod(depth_tex, guv + vec2(reach.x, -reach.y), 0.0).r, textureLod(depth_tex, guv + vec2(-reach.x, reach.y), 0.0).r));
 	gathered *= step(nearest, FRAGCOORD.z);
-	through = mix(through, max(through * 0.75, gathered * 1.35), cover * 0.75);
+	// upside down: the lit ground shows at the top of a drop, dark sky at the bottom
+	float shade = mix(0.30, 1.25, smoothstep(-0.55, 0.55, slope.y)) * (1.0 - 0.55 * smoothstep(0.70, 1.0, length(slope)));
+	through = mix(through, max(through * 0.70, gathered * 1.35 * shade), cover * 0.80);
 	// and it catches a point of light from the tubes inside the room
 	float glint = smoothstep(0.55, 0.95, -slope.y * 0.9 + slope.x * 0.25) * cover;
 	through += inside_glint * glint;

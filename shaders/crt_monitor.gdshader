@@ -71,7 +71,7 @@ vec3 feed(vec2 uv) {
 void fragment() {
 	vec3 arm = texture(arm_tex, UV).rgb;
 	vec3 plastic = texture(albedo_tex, UV).rgb;
-	ALBEDO = plastic * min(shell, 0.12 + dot(plastic, vec3(0.3)) * 0.2 + shell * (1.0 - smoothstep(0.03, 0.20, plastic.g)));
+	ALBEDO = plastic * min(shell, 0.34 + dot(plastic, vec3(0.3)) * 0.2 + shell * (1.0 - smoothstep(0.03, 0.20, plastic.g)));
 	ROUGHNESS = min(arm.g * 1.25, 1.0);
 	METALLIC = arm.b;
 	AO = arm.r;

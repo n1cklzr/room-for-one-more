@@ -6,7 +6,7 @@
 transparency = 2
 alpha_scissor_threshold = 0.5
 albedo_texture = ExtResource("1_grille")
-albedo_color = Color(0.7, 0.7, 0.7, 1)
+albedo_color = Color(0.42, 0.42, 0.41, 1)
 metallic = 0.9
-roughness = 0.35
+roughness = 0.42
 cull_mode = 2
