@@ -584,9 +584,33 @@ def treeline():
     save("treeline", np.dstack([np.broadcast_to([0.045, 0.050, 0.062], (h, w, 3)), np.asarray(im) / 255.0]))
 
 
+def sign_glow():
+    """The lit sign as a light source, so wet ground reflects letters, not a block."""
+    w, h = 512, 256
+    k = 4
+    im = Image.new("L", (w * k, h * k), 0)
+    d = ImageDraw.Draw(im)
+
+    def text(t, cx, cy, tall, wide):
+        f = font(400)
+        box = f.getbbox(t)
+        one = Image.new("L", (box[2] - box[0], box[3] - box[1]), 0)
+        ImageDraw.Draw(one).text((-box[0], -box[1]), t, font=f, fill=255)
+        # keep the outline only: the tubes are thin strokes
+        one = one.resize((int(wide * w * k), int(tall * h * k)), Image.LANCZOS)
+        im.paste(one, (int(cx * w * k) - one.width // 2, int(cy * h * k) - one.height // 2), one)
+
+    text("MOTEL", 0.5, 0.33, 0.44, 0.84)
+    text("VACANCY", 0.655, 0.83, 0.15, 0.50)
+    d.rounded_rectangle([14, 14, w * k - 14, h * k - 14], 60, outline=130, width=10)
+    a = np.asarray(im.resize((w, h), Image.LANCZOS)) / 255.0
+    a = np.clip(ndi.gaussian_filter(a, 1.2) + ndi.gaussian_filter(a, 9) * 0.35, 0, 1)
+    save("sign_glow", np.dstack([a] * 3))
+
+
 ALL = [macro_noise, scratches, smears, droplets, water_stains, drip_streaks, cup_rings, burns, hand_grime,
        corner_dirt, floor_maps, puddles, signs, registration_card, key_tags, framed_print, grille, road_paint, day_note,
-       smudge_rough, guest_page, wall_papers, rent_envelope, treeline]
+       smudge_rough, guest_page, wall_papers, rent_envelope, treeline, sign_glow]
 
 
 def run(name):

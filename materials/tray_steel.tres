@@ -13,4 +13,4 @@ shader_parameter/roughness_scale = 0.36
 shader_parameter/macro_strength = 0.035
 shader_parameter/scratch_strength = 0.85
 shader_parameter/scratch_colour = Color(0.14, 0.14, 0.14, 1)
-shader_parameter/polish_strength = 0.1
+shader_parameter/polish_strength = 0.015

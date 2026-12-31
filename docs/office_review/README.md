@@ -53,3 +53,15 @@ Pictures: [desk](round_3/desk.jpg), [guest](round_3/guest.jpg), [counter](round_
 | The speaker panel under the TV screen vanished into black | Lighter plastic |
 | Speaking grille looks like white plastic | Darker steel |
 | Desk in the corner is spotless | Grime and cup rings |
+
+## Round 4
+
+Pictures: [desk](round_4/desk.jpg), [guest](round_4/guest.jpg), [counter](round_4/counter.jpg), [monitor](round_4/monitor.jpg), [window](round_4/window.jpg), [keys](round_4/keys.jpg), and a new wide angle, [hero](round_4/hero.jpg)
+
+| What looks fake | Fix |
+|---|---|
+| With the red block gone, the wet ground no longer reflects the sign at all | The sign's light now carries a picture of its letters, so puddles reflect blurred letters |
+| Tracks of running water are hardly visible | Wider drops, longer tracks |
+| The post outside glows green | Greyer paint |
+| Night air is too thick and brown | 40% less fog |
+| Pass tray still has cloud shapes | They came from the polish layer, now nearly off |

@@ -47,7 +47,7 @@ vec4 runners(vec2 p, float t) {
 		float wander = sin(p.y * 9.0 + h * 40.0 + epoch) * 0.11 + sin(p.y * 31.0 + h * 17.0) * 0.045;
 		float centre = 0.5 + (hash1(lane + epoch * 7.0) - 0.5) * 0.40 + wander;
 		float dx = (fract(p.x / width) - centre) * width;
-		float size = mix(0.0030, 0.0052, hash1(lane + 5.0));
+		float size = mix(0.0036, 0.0064, hash1(lane + 5.0));
 		vec2 q = vec2(dx, above * mix(0.95, 0.55, step(0.0, above))) / size;
 		float body = 1.0 - smoothstep(0.75, 1.0, length(q));
 		sum += vec4(q * body, body, body);
@@ -55,8 +55,8 @@ vec4 runners(vec2 p, float t) {
 		float age = max(above, 0.0);
 		float behind = step(0.0, above);
 		float bead = smoothstep(0.30, 0.70, texture(macro_tex, vec2(lane * 0.37, p.y * 4.5)).b + 0.45 - age * 0.9);
-		float narrow = size * mix(0.62, 0.34, clamp(age * 1.5, 0.0, 1.0));
-		float film = behind * bead * exp(-age * 1.1) * (1.0 - smoothstep(0.55, 1.0, abs(dx) / narrow));
+		float narrow = size * mix(0.85, 0.48, clamp(age * 1.5, 0.0, 1.0));
+		float film = behind * bead * exp(-age * 0.8) * (1.0 - smoothstep(0.55, 1.0, abs(dx) / narrow));
 		sum += vec4(dx / narrow * film, 0.0, film, 0.0);
 		sum.w += behind * exp(-age * 1.4) * (1.0 - smoothstep(0.8, 1.25, abs(dx) / size));
 	}
