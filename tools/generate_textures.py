@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
-OUT = "assets/generated"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/generated")
 FONT_DIR = "/usr/share/fonts/truetype/dejavu/"
 os.makedirs(OUT, exist_ok=True)
 
@@ -383,6 +383,38 @@ def registration_card():
     save("registration_card", aged(im, 212, 0.3))
 
 
+def hall_signs():
+    im = Image.new("RGB", (600, 340), (28, 5, 4))
+    d = ImageDraw.Draw(im)
+    d.text((300, 168), "EXIT", font=font(205, True), fill=(255, 58, 34), anchor="mm")
+    a = np.asarray(im).astype(float) / 255
+    # one of the two bulbs behind the sign is weaker
+    a *= (0.55 + 0.45 * np.linspace(1, 0.35, 600))[None, :, None]
+    save("exit_sign", a * (0.88 + 0.2 * spectral(600, 1.4, 311, 3)[:340, :, None]))
+    im = paper(800, 280, (0.80, 0.86, 0.90), 312)
+    d = ImageDraw.Draw(im)
+    d.text((400, 104), "ICE", font=font(150, True), fill=(28, 66, 118), anchor="mm")
+    d.text((400, 222), "GUESTS ONLY", font=font(50, True), fill=(28, 66, 118), anchor="mm")
+    save("ice_sign", aged(im, 313, 0.6))
+
+
+def hall_floor_map():
+    """Traffic wear for the hall, 13.2 x 1.5 m: one path down the middle, turning off at every door."""
+    w, h = 2048, 236
+    nz = spectral(2048, 1.3, 321, 4)[:h]
+    yy, xx = np.mgrid[0:h, 0:w]
+    y = yy / h * 1.52
+    x = xx / w * 13.22
+    line = 0.76 + 0.10 * np.sin(x * 0.9)
+    worn = np.exp(-(((y - line) / 0.27) ** 2))
+    for i in range(3):
+        for cx, wall in ((2.44 + 3.9 * i, 0.0), (4.62 + 3.9 * i, 1.52)):
+            worn = np.maximum(worn, np.exp(-(((x - cx) / 0.30) ** 2 + ((y - wall) / 0.55) ** 2)) * 0.9)
+    worn = np.clip(worn * (0.55 + 0.8 * nz), 0, 1)
+    edge = np.minimum(y, 1.52 - y)
+    save("hall_floor_map", np.dstack([worn, np.zeros_like(worn), np.clip(np.exp(-edge / 0.09) * 0.9 + 0.25 * nz, 0, 1)]))
+
+
 def key_tags():
     """Twelve diamond key tags, 4 x 3. The board uses as many as there are rooms."""
     s = 256
@@ -610,7 +642,7 @@ def sign_glow():
 
 ALL = [macro_noise, scratches, smears, droplets, water_stains, drip_streaks, cup_rings, burns, hand_grime,
        corner_dirt, floor_maps, puddles, signs, registration_card, key_tags, framed_print, grille, road_paint, day_note,
-       smudge_rough, guest_page, wall_papers, rent_envelope, treeline, sign_glow]
+       smudge_rough, guest_page, wall_papers, rent_envelope, treeline, sign_glow, hall_signs, hall_floor_map]
 
 
 def run(name):

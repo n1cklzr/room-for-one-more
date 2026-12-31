@@ -11,6 +11,7 @@ const SCHEMA: Dictionary[String, Vector2] = {
 	"camera/fov_max": Vector2(40, 100), "camera/mouse_sensitivity": Vector2(0.0001, 0.02),
 	"camera/sway_degrees": Vector2(0, 3), "camera/sway_metres": Vector2(0, 0.05), "camera/sway_speed": Vector2(0, 5),
 	"camera/breath_metres": Vector2(0, 0.05), "camera/breath_per_minute": Vector2(4, 40), "camera/sway_amount": Vector2(0, 1),
+	"night/length": Vector2(1, 60), "money/room_price": Vector2(1, 500), "money/towels": Vector2(0, 50),
 	"player/walk_speed": Vector2(0.5, 5), "player/acceleration": Vector2(1, 30), "player/step_bob": Vector2(0, 0.1),
 	"player/step_length": Vector2(0.3, 1.5),
 	"exposure/sensitivity_min": Vector2(0, 5000), "exposure/sensitivity_max": Vector2(10, 20000),

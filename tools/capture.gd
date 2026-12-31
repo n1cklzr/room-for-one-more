@@ -24,6 +24,19 @@ const SHOTS: Dictionary[String, Array] = {
 	"beside": [Vector3(-1.55, 1.60, -1.35), Vector3(-0.02, 1.35, -0.45)],
 	"keys": [Vector3(-0.55, 1.60, 1.75), Vector3(2.1, 1.42, 1.22)],
 }
+## Behind the office. "room" and "roomback" are inside room 1 with its door open.
+const HALL_SHOTS: Dictionary[String, Array] = {
+	"passage": [Vector3(2.75, 1.64, 1.55), Vector3(3.25, 1.35, 5.2)],
+	"breaker": [Vector3(2.60, 1.62, 1.95), Vector3(3.7, 1.42, 2.75)],
+	"closet": [Vector3(3.0, 1.62, 2.55), Vector3(3.0, 1.10, 0.0)],
+	"corner": [Vector3(3.05, 1.64, 3.55), Vector3(6.5, 1.35, 4.75)],
+	"hall": [Vector3(2.75, 1.64, 4.75), Vector3(15.0, 1.35, 4.62)],
+	"halfway": [Vector3(8.0, 1.64, 4.55), Vector3(15.4, 1.45, 4.70)],
+	"back": [Vector3(14.6, 1.64, 4.70), Vector3(3.0, 1.30, 4.60)],
+	"number": [Vector3(5.15, 1.62, 5.0), Vector3(4.69, 1.42, 3.9)],
+	"room": [Vector3(4.55, 1.62, 3.35), Vector3(6.4, 0.85, -0.6)],
+	"roomback": [Vector3(6.2, 1.62, -1.5), Vector3(4.6, 1.05, 3.4)],
+}
 
 
 func _ready() -> void:
@@ -55,7 +68,17 @@ func _ready() -> void:
 	var office := (load(scene) as PackedScene).instantiate() as Office
 	(office.get_node("Player") as Player).controllable = false
 	add_child(office)
+	var hall: Hall = null
+	if Array(wanted).any(func(shot: String) -> bool: return HALL_SHOTS.has(shot)):
+		hall = (load("res://scenes/motel/hall.tscn") as PackedScene).instantiate() as Hall
+		add_child(hall)
 	await office.light_ready
+	if hall != null:
+		hall.bake_light()
+		var zones := Zones.new()
+		zones.office = office
+		zones.hall = hall
+		add_child(zones)
 	var people: Array[Person] = []
 	for guest: String in guests:
 		var person := Person.new()
@@ -80,8 +103,14 @@ func _ready() -> void:
 	print("warm after %d s" % (Time.get_ticks_msec() / 1000))
 	get_window().size = size
 	for shot: String in wanted:
-		player.camera.global_position = SHOTS[shot][0]
-		player.camera.look_at(SHOTS[shot][1] as Vector3)
+		var pose: Array = HALL_SHOTS[shot] if HALL_SHOTS.has(shot) else SHOTS[shot]
+		player.camera.global_position = pose[0]
+		player.camera.look_at(pose[1] as Vector3)
+		if hall != null:
+			hall.closet.held_open = true
+			hall.doors[2].glow = GuestDoor.Glow.LAMP
+			hall.doors[5].glow = GuestDoor.Glow.TELEVISION
+			hall.doors[1].swing.held_open = shot.begins_with("room")
 		var started: int = Time.get_ticks_msec()
 		for turn: int in maxi(people.size(), 1):
 			for i: int in people.size():

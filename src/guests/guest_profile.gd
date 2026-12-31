@@ -36,6 +36,9 @@ extends Resource
 @export var on_refuse: String
 ## Said when patience runs out.
 @export var on_leave: String
+## Answering the phone in their room, and through their door.
+@export var on_call: String
+@export var on_knock: String
 ## Questions they put up with before it costs patience.
 @export_range(1, 6) var questions: int = 3
 ## In-game minutes they wait at the glass before leaving.
@@ -61,7 +64,7 @@ const HARD: Array[StringName] = [&"no_breath", &"slow_blink", &"late_reflection"
 ## Everything wrong with this guest's data. Empty when it is fair and complete.
 func problems() -> PackedStringArray:
 	var found := PackedStringArray()
-	for field: String in ["look", "full_name", "id_name", "born", "id_address", "id_number", "expires", "card_name", "card_address", "on_key", "on_refuse", "on_leave"]:
+	for field: String in ["look", "full_name", "id_name", "born", "id_address", "id_number", "expires", "card_name", "card_address", "on_key", "on_refuse", "on_leave", "on_call", "on_knock"]:
 		if String(get(field)).is_empty():
 			found.append("%s has no %s" % [full_name, field])
 	if greeting.is_empty():

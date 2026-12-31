@@ -17,6 +17,10 @@ var ledger: Ledger
 var outcome: Outcome = Outcome.RUNNING
 ## Who stands at the glass. The others wait outside.
 var at_glass: GuestProfile
+## Patience only runs while they stand at the glass, not on their way in.
+var waiting: bool = true
+## Someone is still on the way out, so the next one stays in the rain.
+var door_busy: bool = false
 var asked: Array[StringName] = []
 var refused: Array[GuestProfile] = []
 var walked_out: Array[GuestProfile] = []
@@ -60,6 +64,11 @@ func give_key(room: int) -> bool:
 	return true
 
 
+## Puts someone at the front of the queue, script or not. For the debug menu.
+func send(guest: GuestProfile) -> void:
+	_queue.push_front(guest)
+
+
 func refuse() -> void:
 	if at_glass != null:
 		refused.append(at_glass)
@@ -78,7 +87,7 @@ func take_player() -> void:
 func _on_minute(minute: int) -> void:
 	if outcome != Outcome.RUNNING:
 		return
-	if at_glass != null:
+	if at_glass != null and waiting:
 		_waited += 1.0
 		if _waited >= at_glass.patience:
 			walked_out.append(at_glass)
@@ -90,7 +99,7 @@ func _on_minute(minute: int) -> void:
 			_queue.append(event.guest)
 		else:
 			event_started.emit(event)
-	if at_glass == null and not _queue.is_empty():
+	if at_glass == null and not door_busy and not _queue.is_empty():
 		at_glass = _queue.pop_front()
 		asked.clear()
 		_waited = 0.0

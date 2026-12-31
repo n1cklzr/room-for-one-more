@@ -8,6 +8,10 @@ extends CharacterBody3D
 
 ## Set by the touch controls, same directions as the keys.
 var stick: Vector2 = Vector2.ZERO
+## Set by the shift: what the hands do and what is on the screen.
+var reach: Reach
+var hud: Hud
+var timecard: Timecard
 
 var _yaw: float = 0.0
 var _pitch: float = 0.0
@@ -40,14 +44,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var motion := event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var k: float = Tuning.num("camera/mouse_sensitivity")
-		turn(motion.relative * k)
+		turn(motion.relative * Tuning.num("camera/mouse_sensitivity"))
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		elif event.is_pressed() and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and reach != null:
+			reach.use()
 	elif event is InputEventKey and event.is_pressed() and (event as InputEventKey).physical_keycode == KEY_F5:
 		Tuning.reload()
+	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and (event as InputEventKey).physical_keycode == KEY_E and reach != null:
+		reach.use()
+
+
+## A finger tapped the picture, or the mouse clicked it.
+func tap(at: Vector2) -> void:
+	if timecard != null and timecard.tap():
+		return
+	if hud != null and hud.tap(at):
+		return
+	if reach != null:
+		reach.use(reach.touch_along(camera.project_ray_normal(at)) if reach.reading.is_empty() else null)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,8 +87,11 @@ func _process(delta: float) -> void:
 	rotation.y = _yaw
 
 
-## Turns by an amount in radians.
+## Turns by an amount in radians. While reading, tilts the papers instead.
 func turn(by: Vector2) -> void:
+	if reach != null and not reach.reading.is_empty():
+		reach.tilt = (reach.tilt - by * 1.6).clamp(Vector2(-0.7, -0.5), Vector2(0.7, 0.5))
+		return
 	_yaw -= by.x
 	_pitch = clampf(_pitch - by.y, -1.45, 1.45)
 

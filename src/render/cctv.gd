@@ -11,6 +11,7 @@ extends Node
 
 var active: int = 0
 ## Seconds since midnight shown on the picture. The night clock drives this later.
+var _hall_feeds: Array[int] = []
 var clock_seconds: float = 3.0 * 3600.0 + 7.0 * 60.0 + 41.0
 
 var _views: Array[SubViewport] = []
@@ -95,6 +96,18 @@ func _tune() -> void:
 		screen_material.set_shader_parameter(id, Tuning.num("cctv/" + id))
 
 
+## More cameras than the office has. `hall` marks those behind the office.
+func add_camera(at: Marker3D, label: String, hall: bool = false) -> void:
+	cameras.append(at)
+	labels.append(label)
+	if hall:
+		_hall_feeds.append(cameras.size() - 1)
+
+
+func shows_hall() -> bool:
+	return _hall_feeds.has(active)
+
+
 func select(index: int) -> void:
 	active = clampi(index, 0, cameras.size() - 1)
 
@@ -116,7 +129,7 @@ func _shoot() -> void:
 	_views[_turn].render_target_update_mode = SubViewport.UPDATE_ONCE
 	var t: int = int(clock_seconds)
 	_name.text = labels[active]
-	_text.text = "11-24  %02d:%02d:%02d" % [t / 3600 % 24, t / 60 % 60, t % 60]
+	_text.text = "11-%d  %02d:%02d:%02d" % [24 if t / 3600 % 24 < 12 else 23, t / 3600 % 24, t / 60 % 60, t % 60]
 	_overlay.render_target_update_mode = SubViewport.UPDATE_ONCE
 	screen_material.set_shader_parameter("feed_tex", _views[_turn].get_texture())
 	screen_material.set_shader_parameter("previous_tex", _views[1 - _turn].get_texture())

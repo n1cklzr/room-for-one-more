@@ -5,11 +5,13 @@
 [resource]
 script = ExtResource("script")
 look = &"doreen"
+on_call = "What is it, honey?"
+on_knock = "Who is it at this hour?"
 full_name = "Doreen Pruitt"
 stranger = "Room 2"
 wetness = 0.0
 id_name = "PRUITT, DOREEN A."
-born = "03-08-1945"
+born = "03-08-1957"
 id_address = "Room 2"
 id_number = "C 5512 0087"
 expires = "03-08-1999"

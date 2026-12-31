@@ -54,7 +54,7 @@ func apply(tree: SceneTree) -> void:
 	if in_browser():
 		view.scaling_3d_scale = scale
 		RenderingServer.positional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_LOW)
-		_limit_shadows(tree)
+		limit_shadows(tree)
 		changed.emit(preset)
 		return
 	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if scale < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
@@ -70,13 +70,15 @@ func apply(tree: SceneTree) -> void:
 		var env: Environment = (n as WorldEnvironment).environment
 		env.ssr_enabled = TABLE[preset]["ssr"]
 		env.ssil_enabled = TABLE[preset]["ssil"]
-	_limit_shadows(tree)
+	limit_shadows(tree)
 	changed.emit(preset)
 
 
-func _limit_shadows(tree: SceneTree) -> void:
+## Only lamps that can be seen count.
+func limit_shadows(tree: SceneTree) -> void:
 	# lights carry a priority: the most important ones keep their shadows
 	var lights: Array[Node] = tree.get_nodes_in_group("area_light")
 	lights.sort_custom(func(a: Node, b: Node) -> bool: return int(str(a.get_meta("priority", 99))) < int(str(b.get_meta("priority", 99))))
+	lights = lights.filter(func(light: Node) -> bool: return (light as Light3D).is_visible_in_tree())
 	for i: int in lights.size():
 		(lights[i] as Light3D).shadow_enabled = i < int(str(TABLE[preset]["area_shadows"]))

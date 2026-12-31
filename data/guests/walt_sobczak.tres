@@ -5,11 +5,13 @@
 [resource]
 script = ExtResource("script")
 look = &"walt"
+on_call = "I turned it down. I'm looking at it. It's down."
+on_knock = "It's DOWN, Doreen!"
 full_name = "Walt Sobczak"
 stranger = "Room 5"
 wetness = 0.0
 id_name = "SOBCZAK, WALTER"
-born = "12-19-1938"
+born = "12-19-1946"
 id_address = "Room 5"
 id_number = "C 3345 6071"
 expires = "12-19-1999"

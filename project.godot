@@ -6,7 +6,7 @@ config_version=5
 config/name="Room for One More"
 config/version="0.1.0"
 config/features=PackedStringArray("4.8", "Forward Plus")
-run/main_scene="res://scenes/office/office.tscn"
+run/main_scene="res://scenes/main/game.tscn"
 
 [autoload]
 
@@ -42,6 +42,7 @@ import/blender/enabled=false
 3d_render/layer_2="Exterior (hidden from window mirror)"
 3d_render/layer_3="Front wall (hidden from window mirror)"
 3d_render/layer_4="CCTV hidden"
+3d_physics/layer_5="Things to use"
 
 [rendering]
 

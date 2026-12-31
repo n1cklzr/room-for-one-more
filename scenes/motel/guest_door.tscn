@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/building/guest_door.gd" id="1_guestdoor"]
+[ext_resource type="Script" path="res://src/meshes/bevel_box_mesh.gd" id="2_bevelboxmesh"]
+[ext_resource type="Material" path="res://materials/paint_trim.tres" id="3_painttrim"]
+[ext_resource type="Material" path="res://materials/oak_door.tres" id="4_oakdoor"]
+[ext_resource type="Script" path="res://src/meshes/lathe_mesh.gd" id="5_lathemesh"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="6_brass"]
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSans-Bold.ttf" id="7_dejavusansbold"]
+[ext_resource type="Material" path="res://materials/door_number.tres" id="8_doornumber"]
+[ext_resource type="Material" path="res://materials/door_glow.tres" id="9_doorglow"]
+[ext_resource type="Script" path="res://src/building/swing_door.gd" id="10_swingdoor"]
+
+[sub_resource type="PrimitiveMesh" id="Box_1"]
+script = ExtResource("2_bevelboxmesh")
+size = Vector3(0.016, 2.045, 0.124)
+bevel = 0.002
+max_quad = 0.6
+
+[sub_resource type="PrimitiveMesh" id="Box_2"]
+script = ExtResource("2_bevelboxmesh")
+size = Vector3(0.93, 0.016, 0.124)
+bevel = 0.002
+max_quad = 0.6
+
+[sub_resource type="PrimitiveMesh" id="Box_3"]
+script = ExtResource("2_bevelboxmesh")
+size = Vector3(0.062, 2.095, 0.018)
+bevel = 0.004
+max_quad = 0.6
+
+[sub_resource type="PrimitiveMesh" id="Box_4"]
+script = ExtResource("2_bevelboxmesh")
+size = Vector3(1.048, 0.062, 0.0185)
+bevel = 0.004
+max_quad = 0.6
+
+[sub_resource type="PrimitiveMesh" id="Box_5"]
+script = ExtResource("2_bevelboxmesh")
+size = Vector3(0.892, 2.026, 0.044)
+bevel = 0.002
+max_quad = 0.6
+rotate_uv = true
+
+[sub_resource type="PrimitiveMesh" id="Lathe_6"]
+script = ExtResource("5_lathemesh")
+profile = PackedVector2Array(0.033, 0, 0.03, 0.006, 0.018, 0.01, 0, 0.01)
+segments = 40
+
+[sub_resource type="PrimitiveMesh" id="Lathe_7"]
+script = ExtResource("5_lathemesh")
+profile = PackedVector2Array(0.011, 0, 0.01, 0.03, 0.014, 0.036, 0.025, 0.042, 0.0285, 0.053, 0.026, 0.064, 0.016, 0.071, 0, 0.073)
+segments = 40
+
+[sub_resource type="PrimitiveMesh" id="Lathe_8"]
+script = ExtResource("5_lathemesh")
+profile = PackedVector2Array(0.026, 0, 0.025, 0.007, 0.012, 0.01, 0, 0.01)
+segments = 40
+
+[sub_resource type="PrimitiveMesh" id="Lathe_9"]
+script = ExtResource("5_lathemesh")
+profile = PackedVector2Array(0.0115, 0, 0.0115, 0.004, 0.0095, 0.005, 0.007, 0.003, 0, 0.002)
+segments = 28
+
+[sub_resource type="TextMesh" id="Number_10"]
+text = "1"
+font = ExtResource("7_dejavusansbold")
+font_size = 64
+pixel_size = 0.0021
+depth = 0.004
+
+[sub_resource type="QuadMesh" id="Quad_11"]
+size = Vector2(0.89, 0.012)
+
+[sub_resource type="BoxShape3D" id="Shape_12"]
+size = Vector3(0.93, 2.04, 0.1)
+
+[node name="GuestDoor" type="Node3D"]
+script = ExtResource("1_guestdoor")
+
+[node name="JambLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.457, 1.0225, 0)
+mesh = SubResource("Box_1")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="JambRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.457, 1.0225, 0)
+mesh = SubResource("Box_1")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="JambTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.037, 0)
+mesh = SubResource("Box_2")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="CasingHallLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.493, 1.0475, 0.069)
+mesh = SubResource("Box_3")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="CasingHallRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.493, 1.0475, 0.069)
+mesh = SubResource("Box_3")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="CasingHallTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.073, 0.069)
+mesh = SubResource("Box_4")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="CasingRoomLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.493, 1.0475, -0.069)
+mesh = SubResource("Box_3")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="CasingRoomRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.493, 1.0475, -0.069)
+mesh = SubResource("Box_3")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="CasingRoomTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.073, -0.069)
+mesh = SubResource("Box_4")
+surface_material_override/0 = ExtResource("3_painttrim")
+
+[node name="Slab" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.026, 0.012)
+mesh = SubResource("Box_5")
+surface_material_override/0 = ExtResource("4_oakdoor")
+
+[node name="RoseHall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.385, 0.96, 0.034)
+mesh = SubResource("Lathe_6")
+surface_material_override/0 = ExtResource("6_brass")
+
+[node name="KnobHall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.385, 0.96, 0.034)
+mesh = SubResource("Lathe_7")
+surface_material_override/0 = ExtResource("6_brass")
+
+[node name="RoseRoom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.385, 0.96, -0.01)
+mesh = SubResource("Lathe_6")
+surface_material_override/0 = ExtResource("6_brass")
+
+[node name="KnobRoom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.385, 0.96, -0.01)
+mesh = SubResource("Lathe_7")
+surface_material_override/0 = ExtResource("6_brass")
+
+[node name="Bolt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.385, 1.12, 0.034)
+mesh = SubResource("Lathe_8")
+surface_material_override/0 = ExtResource("6_brass")
+
+[node name="Peephole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.5, 0.034)
+mesh = SubResource("Lathe_9")
+surface_material_override/0 = ExtResource("6_brass")
+
+[node name="Number" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.64, 0.0355)
+mesh = SubResource("Number_10")
+surface_material_override/0 = ExtResource("8_doornumber")
+gi_mode = 0
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065, 0)
+mesh = SubResource("Quad_11")
+surface_material_override/0 = ExtResource("9_doorglow")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Spill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.13)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 0.0
+omni_range = 0.9
+light_specular = 0.0
+visible = false
+
+[node name="Swing" type="Node" parent="."]
+script = ExtResource("10_swingdoor")
+pieces = Array[NodePath]([NodePath("../Slab"), NodePath("../RoseHall"), NodePath("../KnobHall"), NodePath("../RoseRoom"), NodePath("../KnobRoom"), NodePath("../Bolt"), NodePath("../Peephole"), NodePath("../Number")])
+hinge = Vector3(-0.446, 0, -0.01)
+angle = 94.0
+opens_for_people = false
+open_seconds = 1.5
+close_seconds = 1.6
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+shape = SubResource("Shape_12")

@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_surface"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/textures/dirty_carpet/dirty_carpet_diff_2k.jpg" id="2_dirtycarpetdif"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/textures/dirty_carpet/dirty_carpet_nor_gl_2k.jpg" id="3_dirtycarpetnor"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/textures/dirty_carpet/dirty_carpet_arm_2k.jpg" id="4_dirtycarpetarm"]
+[ext_resource type="Texture2D" path="res://assets/generated/macro_noise.png" id="5_macronoise"]
+[ext_resource type="Texture2D" path="res://assets/generated/scratches.png" id="6_scratches"]
+
+[resource]
+shader = ExtResource("1_surface")
+shader_parameter/albedo_tex = ExtResource("2_dirtycarpetdif")
+shader_parameter/normal_tex = ExtResource("3_dirtycarpetnor")
+shader_parameter/arm_tex = ExtResource("4_dirtycarpetarm")
+shader_parameter/macro_tex = ExtResource("5_macronoise")
+shader_parameter/scratch_tex = ExtResource("6_scratches")
+shader_parameter/tile_metres = 0.62
+shader_parameter/world_uv = true
+shader_parameter/tint = Color(1, 0.9, 0.72, 1)
+shader_parameter/saturation = 0.5
+shader_parameter/macro_strength = 0.35
+shader_parameter/scratch_strength = 0
+shader_parameter/normal_depth = 1.4
+shader_parameter/polish_strength = 0
+shader_parameter/specular = 0.2

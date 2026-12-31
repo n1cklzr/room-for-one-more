@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("script")
 look = &"irene"
+on_call = "Is it about the car?"
+on_knock = "Hello? Is somebody there?"
 full_name = "Irene Voss"
 stranger = "Woman"
 wetness = 0.9

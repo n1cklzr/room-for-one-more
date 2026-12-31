@@ -1,7 +1,10 @@
 class_name Person
 extends Node3D
-## One Rocketbox person: model, skin, breathing, blinking and eyes that look
-## at things. What they do and say is decided elsewhere.
+## One Rocketbox person: model, skin, breathing, blinking, walking, and eyes
+## and a head that look at things. What they do and say is decided elsewhere.
+
+## Reached the last point of walk().
+signal arrived
 
 const FOLDER: String = "res://assets/rocketbox/"
 ## Where guests stand: next to the speaker in the glass, not behind it.
@@ -23,7 +26,19 @@ const HAIR: Shader = preload("res://shaders/person_hair.gdshader")
 @export var motion: StringName = &"m_idle_breathe_01"
 
 ## What the eyes follow. Null looks straight ahead.
-var gaze: Node3D
+var gaze: Node3D:
+	set(value):
+		gaze = value
+		if _head_turn != null:
+			_head_turn.target = value
+var walking: bool = false
+var _head_turn: HeadTurn
+var _path: PackedVector3Array = []
+var _facing: float = 0.0
+var _speeds: Dictionary[StringName, float] = {}
+var _talk_left: float = 0.0
+var _talk_time: float = 0.0
+var _noise := FastNoiseLite.new()
 var _head: MeshInstance3D
 var _skeleton: Skeleton3D
 var _player: AnimationPlayer
@@ -36,6 +51,9 @@ var _blink_time: float = -1.0
 
 func _ready() -> void:
 	_rng.seed = hash(who)
+	_noise.frequency = 1.0
+	_facing = rotation.y
+	add_to_group(&"people")
 	var model: Node3D = (load("%s%s/%s.gltf" % [FOLDER, who, who]) as PackedScene).instantiate()
 	add_child(model)
 	_skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
@@ -51,6 +69,9 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in [body, _head]:
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	wetness = wetness
+	_head_turn = HeadTurn.new()
+	_head_turn.target = gaze
+	_skeleton.add_child(_head_turn)
 	_player = AnimationPlayer.new()
 	_skeleton.get_parent().add_child(_player)
 	_player.add_animation_library("", AnimationLibrary.new())
@@ -60,6 +81,78 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_blink(delta)
 	_look()
+	_talk(delta)
+	if walking:
+		_step(delta)
+	rotation.y = rotate_toward(rotation.y, _facing, absf(angle_difference(rotation.y, _facing)) * minf(delta * 4.0, 1.0))
+
+
+## "m_" or "f_", as in the names of the movements.
+func voice() -> String:
+	return "f_" if String(motion).begins_with("f_") else "m_"
+
+
+## Walks through the points, then turns to look along `face` (radians).
+func walk(points: PackedVector3Array, face: float = 0.0, pace: StringName = &"walk_neutral_01") -> void:
+	_path = points.duplicate()
+	_path.append(Vector3(face, 0.0, 0.0))
+	walking = _path.size() > 1
+	play(StringName(voice() + pace), 0.35)
+
+
+func stop() -> void:
+	walking = false
+	_path.clear()
+	play(motion, 0.4)
+
+
+func _step(delta: float) -> void:
+	var left: Vector3 = _path[0] - global_position
+	left.y = 0.0
+	var speed: float = _speeds.get(StringName(_player.current_animation), 1.0)
+	var stride: float = speed * delta
+	if left.length() <= stride:
+		global_position = Vector3(_path[0].x, global_position.y, _path[0].z)
+		_path.remove_at(0)
+		if _path.size() == 1:
+			_facing = _path[0].x
+			stop()
+			arrived.emit()
+		return
+	global_position += left.normalized() * stride
+	_facing = atan2(left.x, left.z)
+
+
+## Turns on the spot.
+func face_towards(angle: float) -> void:
+	_facing = angle
+
+
+## Moves the mouth for a while, as if speaking.
+func talk(seconds: float) -> void:
+	_talk_left = seconds
+	_talk_time = 0.0
+
+
+func is_talking() -> bool:
+	return _talk_left > 0.0
+
+
+## Syllables: the jaw opens four to five times a second, lips change slower.
+func _talk(delta: float) -> void:
+	if _talk_left <= 0.0:
+		return
+	_talk_left -= delta
+	_talk_time += delta
+	var strength: float = smoothstep(0.0, 0.15, _talk_time) * smoothstep(0.0, 0.2, _talk_left)
+	var pause: float = smoothstep(-0.45, -0.2, _noise.get_noise_1d(_talk_time * 0.9))
+	var open: float = maxf(sin(_talk_time * TAU * 4.4 + _noise.get_noise_1d(_talk_time * 2.0 + 50.0) * 5.0), 0.0) * strength * pause
+	var round_lips: float = clampf(_noise.get_noise_1d(_talk_time * 2.6 + 90.0) * 2.0, 0.0, 1.0)
+	shape(&"JawOpen", open * 0.28)
+	shape(&"aa", open * (1.0 - round_lips) * 0.45)
+	shape(&"O", open * round_lips * 0.55)
+	shape(&"E", clampf(-_noise.get_noise_1d(_talk_time * 3.1 + 20.0) * 1.4, 0.0, 1.0) * strength * pause * 0.4)
+	shape(&"PP", smoothstep(0.75, 1.0, -sin(_talk_time * TAU * 1.3)) * strength * 0.5)
 
 
 ## Starts a movement and fades over from the last one.
@@ -86,12 +179,28 @@ func _fitted(id: StringName) -> Animation:
 		if bone == String(hips.name):
 			animation.track_set_path(t, ^".")
 			if animation.track_get_type(t) == Animation.TYPE_POSITION_3D:
+				_speeds[id] = _stay_in_place(animation, t) * hips.position.y / 0.9
 				_fit_height(animation, t, hips.position.y)
 		elif index < 0 or _is_face(index):
 			animation.remove_track(t)
 		else:
 			animation.track_set_path(t, NodePath("%s:%s" % [_skeleton.name, bone]))
 	return animation
+
+
+## Takes the way forward out of a walk and returns its speed, so the person's
+## own movement can put it back without the feet sliding.
+func _stay_in_place(animation: Animation, track: int) -> float:
+	var last: int = animation.track_get_key_count(track) - 1
+	var start: Vector3 = animation.track_get_key_value(track, 0)
+	var way: Vector3 = (animation.track_get_key_value(track, last) as Vector3) - start
+	way.y = 0.0
+	if way.length() < 0.5:
+		return 0.0
+	for k: int in last + 1:
+		var place: Vector3 = animation.track_get_key_value(track, k)
+		animation.track_set_key_value(track, k, place - way * (animation.track_get_key_time(track, k) / animation.length))
+	return way.length() / animation.length
 
 
 ## Recorded with one actor, so taller and shorter people need other hips.
