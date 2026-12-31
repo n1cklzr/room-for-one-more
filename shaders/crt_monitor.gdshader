@@ -1,5 +1,10 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// The browser renderer fades reflections wherever baked light is dim, which
+// would turn every piece of metal in this room black.
+render_mode specular_occlusion_disabled;
+#endif
 // The whole TV model. The tube has its own area in the texture, so that part
 // shows the camera feed and the rest stays the library material.
 

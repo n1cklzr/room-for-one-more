@@ -19,17 +19,21 @@ if [[ $step == all || $step == stage ]]; then
 	godot --headless --import --path "$work" 2>&1 | errors
 fi
 if [[ $step == all || $step == stage || $step == scene ]]; then
-	for part in src shaders config tools/web; do cp -r "$here/$part/." "$work/$part/"; done
+	for part in src shaders config tools; do cp -r "$here/$part/." "$work/$part/"; done
 	rm -rf "$work/tools/web/baker"
 	godot --headless --path "$work" res://tools/web/prepare.tscn -- $draft 2>&1 | grep -v '^Godot'
 fi
 if [[ $step == all || $step == bake ]]; then
 	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep --line-buffered -aE 'ERROR|baking|^save|Done'
+	# phones can't read compressed high dynamic range pictures
+	sed -i 's|^compress/mode=.*|compress/mode=3|' "$work/scenes/web/office_web.exr.import"
+	godot --headless --import --path "$work" 2>&1 | errors
 fi
 if [[ $step == all || $step == export ]]; then
 	mkdir -p "$work/play"
 	godot --headless --path "$work" --export-release Web play/index.html 2>&1 | errors
 	mkdir -p "$here/docs/play"
-	cp "$work"/play/index.{html,js,wasm,pck} "$work"/play/*.js "$here/docs/play/"
+	cp "$work"/play/*.{html,js,wasm,pck} "$here/docs/play/"
+	cp "$here/docs/media/cover.jpg" "$here/docs/play/"
 	du -sh "$here/docs/play"
 fi

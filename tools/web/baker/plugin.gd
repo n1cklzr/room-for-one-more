@@ -26,6 +26,6 @@ func _ready() -> void:
 	# The room's lamps are in the textures now. Browsers give area lights no
 	# shadows, so left on they would shine through the walls onto the lot.
 	for node: Node in root.get_node("Interior").find_children("*", "Light3D", true, false):
-		(node as Light3D).light_cull_mask = 1 << 9
+		(node as Light3D).visible = false
 	print("save: %s" % error_string(EditorInterface.save_scene()))
 	get_tree().quit()

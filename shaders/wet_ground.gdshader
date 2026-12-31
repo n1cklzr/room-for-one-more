@@ -1,5 +1,10 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// The browser renderer fades reflections wherever baked light is dim, which
+// would turn every piece of metal in this room black.
+render_mode specular_occlusion_disabled;
+#endif
 // Rain-soaked asphalt: damp everywhere, standing water in the low spots,
 // and rings where drops land.
 

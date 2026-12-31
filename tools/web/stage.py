@@ -20,18 +20,29 @@ def patch(path: pathlib.Path, values: dict[str, str]) -> None:
     path.write_text(text)
 
 
-# seen from close by, so they keep their full size
-SHARP = ("linoleum", "beige_wall", "wood_table_worn", "metal_office_desk", "notepads", "clipboard")
+# Room surfaces and things on the counter keep the most detail.
+LARGE = ("beige_wall_001", "old_linoleum_flooring_01", "wood_table_worn", "metal_office_desk", "walnut_veneer_02",
+    "dirty_carpet", "asphalt_02", "painted_concrete", "decrepit_wallpaper")
 for file in (copy / "assets").rglob("*.import"):
     name = file.name.lower()
-    if not name.endswith((".jpg.import", ".png.import")):
+    if name.endswith(".exr.import"):
+        # phones can't read compressed high dynamic range pictures: 3 = uncompressed
+        patch(file, {"compress/mode": "3", "process/size_limit": "512"})
+    elif not name.endswith((".jpg.import", ".png.import")):
         continue
-    if "polyhaven" in file.parts:
-        size = 1024 if "_arm_" not in name or any(word in name for word in SHARP) else 512
+    elif "polyhaven" in file.parts:
+        size = 1024 if name.startswith(LARGE) else 512
+        if "_arm_" in name or "_rough" in name:
+            size //= 2
         # 4 = Basis Universal: one small file that each device unpacks to its own format
-        patch(file, {"compress/mode": "4", "process/size_limit": str(size)})
+        patch(file, {"compress/mode": "4", "compress/rdo_quality_loss": "1.0", "process/size_limit": str(size)})
     else:
-        patch(file, {"process/size_limit": "1024"})
+        patch(file, {"process/size_limit": "512" if name.startswith(("macro", "glass_smears", "puddle", "scratches")) else "1024"})
+
+# the PC version's eye adapts to bright neon, this one would burn it out to white
+for name, energy in {"neon_red": 6, "neon_white": 2}.items():
+    file = copy / "materials" / (name + ".tres")
+    file.write_text(re.sub(r"^shader_parameter/energy = .*$", f"shader_parameter/energy = {energy}", file.read_text(), flags=re.M))
 
 project = copy / "project.godot"
 text = project.read_text()
@@ -41,7 +52,7 @@ text = text.replace("[display]\n", "[display]\n\nwindow/dpi/allow_hidpi=true", 1
 text = text.replace("anti_aliasing/quality/use_taa=true", "anti_aliasing/quality/use_taa=false\nanti_aliasing/quality/msaa_3d=1")
 text = text.replace("positional_shadow/atlas_size=4096", "positional_shadow/atlas_size=2048")
 text = text.replace("[layer_names]", '[editor_plugins]\n\nenabled=PackedStringArray("res://addons/baker/plugin.cfg")\n\n[layer_names]')
-text += "\nlightmapping/bake_performance/region_size=256\nlightmapping/lightmap_gi/use_bicubic_filter=true\nreflections/reflection_atlas/reflection_size=256\nreflections/specular_occlusion/enabled=false\n"
+text += "\nlightmapping/bake_performance/region_size=256\nlightmapping/lightmap_gi/use_bicubic_filter=true\ntextures/basis_universal/zstd_supercompression_level=19\nreflections/reflection_atlas/reflection_size=256\nreflections/specular_occlusion/enabled=false\n"
 project.write_text(text)
 
 (copy / "addons").mkdir(exist_ok=True)

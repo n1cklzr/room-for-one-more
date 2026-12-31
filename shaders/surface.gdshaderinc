@@ -1,4 +1,9 @@
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// The browser renderer fades reflections wherever baked light is dim, which
+// would turn every piece of metal in this room black.
+render_mode specular_occlusion_disabled;
+#endif
 // The base for every wall, floor and piece of furniture we build.
 // A clean library texture plus blotches, scratches, grime and old layers
 // underneath, all in world space so neighbouring pieces line up.

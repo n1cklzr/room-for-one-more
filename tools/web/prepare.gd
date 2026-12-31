@@ -22,12 +22,14 @@ func _ready() -> void:
 	add_child(office)
 	await office.light_ready
 	await get_tree().process_frame
+	for node: Node in office.get_node("Interior/Window").find_children("Slat*", "MeshInstance3D", true, false):
+		node.free()  # the slats are too thin for baked light, the solid blind behind them does
 	var baked: int = 0
 	var triangles: int = 0
 	var texels: float = 0.0
 	for node: Node in office.get_node("Interior").find_children("*", "MeshInstance3D", true, false):
 		var piece := node as MeshInstance3D
-		if piece.name.begins_with("Slat") or not piece.is_visible_in_tree() or piece.is_queued_for_deletion() or _see_through(piece):
+		if not piece.is_visible_in_tree() or piece.is_queued_for_deletion() or _see_through(piece):
 			piece.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			continue
 		var plain := _plain(piece)
@@ -44,10 +46,7 @@ func _ready() -> void:
 		(node as Light3D).light_bake_mode = Light3D.BAKE_STATIC
 	for node: Node in office.get_node("Interior").find_children("*", "Light3D", true, false):
 		# The PC version's eye adapts to the room. Here the room is baked brighter.
-		(node as Light3D).light_energy *= ROOM_GAIN
-	for node: Node in office.get_node("Interior").find_children("Slat*", "MeshInstance3D", true, false):
-		# too thin to bake, so the baker plugin leaves the lamps on for these alone
-		(node as MeshInstance3D).layers |= 1 << 9
+		(node as Light3D).light_energy *= ROOM_GAIN * (0.25 if node.name == "WindowGlow" else 1.0)
 	for node: Node in office.find_children("*", "", true, false):
 		var tuned := node as TunedLight
 		if tuned != null:
@@ -116,9 +115,8 @@ func _keep(office: Office) -> void:
 
 func _see_through(piece: MeshInstance3D) -> bool:
 	var mat: Material = piece.get_active_material(0)
-	var plain := mat as BaseMaterial3D
-	if plain != null:
-		return plain.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED and plain.transparency != BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	if mat is BaseMaterial3D:
+		return mat.resource_name.to_lower().contains("glass")
 	var own := mat as ShaderMaterial
 	return own != null and (own.shader.resource_path.contains("glass") or own.shader.resource_path.contains("tube"))
 
@@ -149,16 +147,7 @@ func _browser_look(office: Office) -> void:
 	# browsers ignore the letter mask on the sign's light, so it needs no make-up gain
 	var sign_light: Light3D = office.get_node("Exterior/NeonSign/Glow") as Light3D
 	sign_light.set("area_texture", null)
-	(sign_light.get_node("Tuned") as TunedLight).share = 1.0
-	# without the eye adapting, the neon would burn out to white
-	for node: Node in office.get_node("Exterior/NeonSign").find_children("*", "MeshInstance3D", true, false):
-		var piece := node as MeshInstance3D
-		for i: int in piece.get_surface_override_material_count():
-			var tube := piece.get_surface_override_material(i) as ShaderMaterial
-			if tube != null and tube.shader.resource_path.contains("neon"):
-				var dimmer := tube.duplicate() as ShaderMaterial
-				dimmer.set_shader_parameter("energy", float(str(tube.get_shader_parameter("energy"))) * 0.4)
-				piece.set_surface_override_material(i, dimmer)
+	(sign_light.get_node("Tuned") as TunedLight).share = 0.35
 	var camera: Camera3D = (office.get_node("Player") as Player).camera
 	var eye := camera.attributes.duplicate() as CameraAttributesPractical
 	eye.auto_exposure_enabled = false
