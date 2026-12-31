@@ -70,6 +70,12 @@ func _ready() -> void:
 		eye.auto_exposure_speed = Tuning.num("exposure/speed")
 		print("video starts at frame %d" % Engine.get_process_frames())
 		await _play(player, 1.0 / 24.0)
+	# sounds need a moment to stop
+	for child: Node in get_children():
+		child.queue_free()
+	for i: int in 5:
+		OS.delay_msec(30)
+		await get_tree().process_frame
 	get_tree().quit()
 
 
