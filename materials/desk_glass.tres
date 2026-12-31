@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/desk_glass.gdshader" id="1_deskglass"]
+[ext_resource type="Texture2D" path="res://assets/generated/glass_smears.png" id="2_glasssmears"]
+[ext_resource type="Texture2D" path="res://assets/generated/scratches.png" id="3_scratches"]
+
+[resource]
+shader = ExtResource("1_deskglass")
+shader_parameter/smear_tex = ExtResource("2_glasssmears")
+shader_parameter/scratch_tex = ExtResource("3_scratches")
+shader_parameter/pane_size = Vector2(1.4, 0.92)
+shader_parameter/dirt = 0.8

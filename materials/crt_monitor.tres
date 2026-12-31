@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/crt_monitor.gdshader" id="1_crtmonitor"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/models/television_02/textures/television_02_diff_2k.jpg" id="2_television02di"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/models/television_02/textures/television_02_nor_gl_2k.jpg" id="3_television02no"]
+[ext_resource type="Texture2D" path="res://assets/polyhaven/models/television_02/textures/television_02_arm_2k.jpg" id="4_television02ar"]
+
+[resource]
+shader = ExtResource("1_crtmonitor")
+shader_parameter/albedo_tex = ExtResource("2_television02di")
+shader_parameter/normal_tex = ExtResource("3_television02no")
+shader_parameter/arm_tex = ExtResource("4_television02ar")
+shader_parameter/brightness = 1

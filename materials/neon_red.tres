@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/neon_tube.gdshader" id="1_neontube"]
+
+[resource]
+shader = ExtResource("1_neontube")
+shader_parameter/glow = Color(1, 0.05, 0.03, 1)
+shader_parameter/core = Color(1, 0.36, 0.22, 1)
+shader_parameter/energy = 13

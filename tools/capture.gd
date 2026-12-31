@@ -1,0 +1,55 @@
+extends Node
+## Takes the fixed review pictures of the office.
+## xvfb-run godot --path . res://tools/capture.tscn --fixed-fps 12 -- --out=DIR [--shots=desk,keys] [--frames=30] [--size=1920x1080]
+
+## The six angles used in every review round. The others are for checking details.
+const REVIEW: PackedStringArray = ["desk", "guest", "counter", "monitor", "window", "keys"]
+const SHOTS: Dictionary[String, Array] = {
+	"desk": [Vector3(0.10, 1.64, 1.35), Vector3(-0.22, 1.40, -3.0)],
+	"guest": [Vector3(0.30, 1.62, -1.95), Vector3(-0.12, 1.28, 1.0)],
+	"counter": [Vector3(0.42, 1.58, 0.98), Vector3(0.38, 1.02, 0.20)],
+	"monitor": [Vector3(-0.72, 1.52, 1.12), Vector3(-1.42, 1.27, 0.27)],
+	"window": [Vector3(-0.25, 1.60, -1.85), Vector3(-0.95, 1.42, -4.2)],
+	"board": [Vector3(1.25, 1.58, 1.0), Vector3(2.1, 1.45, 0.88)],
+	"sign": [Vector3(-2.2, 1.7, -7.5), Vector3(-3.2, 2.4, -14.2)],
+	"outside": [Vector3(-0.2, 1.64, -3.6), Vector3(-3.0, 2.2, -14.0)],
+	"lot": [Vector3(-7.0, 2.2, -7.5), Vector3(2.0, 1.2, -9.0)],
+	"facade": [Vector3(-1.5, 1.7, -10.5), Vector3(0.2, 1.5, -3.0)],
+	"keys": [Vector3(-0.55, 1.60, 1.75), Vector3(2.1, 1.42, 1.22)],
+}
+
+
+func _ready() -> void:
+	var out: String = "/tmp"
+	var frames: int = 30
+	var size := Vector2i(1920, 1080)
+	var wanted: PackedStringArray = REVIEW
+	for arg: String in OS.get_cmdline_user_args():
+		var value: String = arg.get_slice("=", 1)
+		if arg.begins_with("--out="):
+			out = value
+		elif arg.begins_with("--frames="):
+			frames = int(value)
+		elif arg.begins_with("--shots="):
+			wanted = value.split(",")
+		elif arg.begins_with("--size="):
+			size = Vector2i(int(value.get_slice("x", 0)), int(value.get_slice("x", 1)))
+	get_window().size = size
+	var office := (load("res://scenes/office/office.tscn") as PackedScene).instantiate() as Office
+	(office.get_node("Player") as Player).controllable = false
+	add_child(office)
+	await office.light_ready
+	var player := office.get_node("Player") as Player
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	var eye := player.camera.attributes as CameraAttributesPractical
+	# let the eye settle within the few frames we render
+	eye.auto_exposure_speed = 12.0
+	for shot: String in wanted:
+		player.camera.global_position = SHOTS[shot][0]
+		player.camera.look_at(SHOTS[shot][1] as Vector3)
+		var started: int = Time.get_ticks_msec()
+		for i: int in frames:
+			await RenderingServer.frame_post_draw
+		get_window().get_texture().get_image().save_png("%s/%s.png" % [out, shot])
+		print("%s: %d ms per frame" % [shot, (Time.get_ticks_msec() - started) / frames])
+	get_tree().quit()

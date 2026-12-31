@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/day_note.png" id="1_daynote"]
+
+[resource]
+albedo_texture = ExtResource("1_daynote")
+roughness = 0.85
+cull_mode = 2

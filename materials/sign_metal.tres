@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_surface"]
+[ext_resource type="Texture2D" path="res://assets/generated/macro_noise.png" id="2_macronoise"]
+[ext_resource type="Texture2D" path="res://assets/generated/scratches.png" id="3_scratches"]
+
+[resource]
+shader = ExtResource("1_surface")
+shader_parameter/macro_tex = ExtResource("2_macronoise")
+shader_parameter/scratch_tex = ExtResource("3_scratches")
+shader_parameter/tint = Color(0.55, 0.52, 0.44, 1)
+shader_parameter/metallic_scale = 0
+shader_parameter/roughness_scale = 0.34
+shader_parameter/macro_strength = 0.3
+shader_parameter/scratch_strength = 0.3
+shader_parameter/scratch_colour = Color(0.3, 0.16, 0.09, 1)
+shader_parameter/polish_strength = 0.1

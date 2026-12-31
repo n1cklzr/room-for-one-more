@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/window_glass.gdshader" id="1_windowglass"]
+[ext_resource type="Texture2D" path="res://assets/generated/droplets.png" id="2_droplets"]
+[ext_resource type="Texture2D" path="res://assets/generated/glass_smears.png" id="3_glasssmears"]
+[ext_resource type="Texture2D" path="res://assets/generated/macro_noise.png" id="4_macronoise"]
+
+[resource]
+shader = ExtResource("1_windowglass")
+shader_parameter/droplet_tex = ExtResource("2_droplets")
+shader_parameter/smear_tex = ExtResource("3_glasssmears")
+shader_parameter/macro_tex = ExtResource("4_macronoise")
+shader_parameter/pane_size = Vector2(0.8, 1.72)
+shader_parameter/offset_metres = Vector2(5.3, 1.7)
+shader_parameter/rain = 0.35
+shader_parameter/dirt = 0.95
+shader_parameter/fog_amount = 0.25

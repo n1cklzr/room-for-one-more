@@ -1,0 +1,117 @@
+extends Node
+## Headless tests:  godot --headless --path . res://tests/run.tscn
+## Exit code is the number of failed checks.
+
+var _failed: int = 0
+var _passed: int = 0
+
+
+func check(ok: bool, what: String) -> void:
+	if ok:
+		_passed += 1
+	else:
+		_failed += 1
+		printerr("FAILED: ", what)
+
+
+func _ready() -> void:
+	_test_tuning()
+	_test_quality()
+	_test_meshes()
+	_test_camera()
+	await _test_office()
+	print("%d passed, %d failed" % [_passed, _failed])
+	get_tree().quit(_failed)
+
+
+func _test_tuning() -> void:
+	check(Tuning.load_from(Tuning.PATH).is_empty(), "tuning.cfg has no unknown, missing or out-of-range values")
+	var bad: String = "user://bad_tuning.cfg"
+	var file := FileAccess.open(bad, FileAccess.WRITE)
+	file.store_string("[camera]\nfov = 500.0\nnonsense = 1.0\n")
+	file.close()
+	var problems: String = "\n".join(Tuning.load_from(bad))
+	check(problems.contains("camera/fov = 500"), "out-of-range value is reported")
+	check(problems.contains("unknown key camera/nonsense"), "unknown key is reported")
+	check(problems.contains("missing key rain/amount"), "missing key is reported")
+	Tuning.reload()
+	check(is_equal_approx(Tuning.num("camera/fov"), 58.0), "reload restores the real file")
+
+
+func _test_quality() -> void:
+	var keys: Array = (Quality.TABLE[Quality.Preset.HIGH] as Dictionary).keys()
+	for p: String in Quality.Preset:
+		var row: Dictionary = Quality.TABLE[Quality.Preset[p]]
+		check(row.keys() == keys, "preset %s defines every setting" % p)
+
+
+func _test_meshes() -> void:
+	var box := BevelBoxMesh.new()
+	box.size = Vector3(0.4, 0.2, 1.0)
+	box.bevel = 0.01
+	_solid(box, "bevel box", AABB(Vector3(-0.2, -0.1, -0.5), Vector3(0.4, 0.2, 1.0)))
+	box.bevel = 0.0
+	_solid(box, "sharp box", AABB(Vector3(-0.2, -0.1, -0.5), Vector3(0.4, 0.2, 1.0)))
+	var tube := TubePathMesh.new()
+	tube.paths = [PackedVector3Array([Vector3.ZERO, Vector3(0, 0.3, 0), Vector3(0.3, 0.3, 0)])]
+	_solid(tube, "tube", AABB())
+	var bell := LatheMesh.new()
+	bell.profile = PackedVector2Array([Vector2(0.04, 0), Vector2(0.03, 0.03), Vector2(0, 0.04)])
+	_solid(bell, "lathe", AABB())
+
+
+## Triangles must face the same way as their normals, and nothing may be NaN.
+func _solid(mesh: PrimitiveMesh, what: String, bounds: AABB) -> void:
+	var a: Array = mesh.get_mesh_arrays()
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	var flipped: int = 0
+	var broken: int = 0
+	for i: int in range(0, idx.size(), 3):
+		# Godot's front faces wind clockwise
+		var face: Vector3 = (v[idx[i + 2]] - v[idx[i]]).cross(v[idx[i + 1]] - v[idx[i]])
+		if face.length() > 1e-9 and face.dot(n[idx[i]] + n[idx[i + 1]] + n[idx[i + 2]]) < 0.0:
+			flipped += 1
+	for i: int in v.size():
+		if not v[i].is_finite() or not n[i].is_finite() or absf(n[i].length() - 1.0) > 0.01:
+			broken += 1
+	check(flipped == 0, "%s: %d triangles face inward" % [what, flipped])
+	check(broken == 0, "%s: %d broken vertices" % [what, broken])
+	if bounds.has_volume():
+		check(mesh.get_aabb().is_equal_approx(bounds), "%s has its exact size" % what)
+
+
+func _test_camera() -> void:
+	var player := Player.new()
+	var moving: float = 0.0
+	for i: int in 200:
+		var pose: Transform3D = player.hand_held(float(i) * 0.1, 0.0, 0.0)
+		moving = maxf(moving, absf(pose.origin.y - Tuning.num("camera/eye_height")))
+	check(moving > 0.0005 and moving < 0.02, "standing sway is present and small (%.4f m)" % moving)
+	player.free()
+
+
+func _test_office() -> void:
+	var office := (load("res://scenes/office/office.tscn") as PackedScene).instantiate() as Office
+	(office.get_node("Player") as Player).controllable = false
+	add_child(office)
+	for i: int in 30:
+		await get_tree().physics_frame
+	var player := office.get_node("Player") as Player
+	check(absf(player.global_position.y) < 0.03, "player stands on the floor (y = %.3f)" % player.global_position.y)
+	check(absf(player.camera.global_position.y - 1.64) < 0.05, "eyes are 1.64 m above the floor")
+	var empty: int = 0
+	for node: Node in office.find_children("*", "", true, false):
+		var pick := node as ModelPick
+		if pick != null and pick.pieces.is_empty():
+			empty += 1
+			printerr("  nothing kept in ", office.get_path_to(pick))
+	check(empty == 0, "every library model shows something")
+	var room := AABB(Vector3(-2.1, 0, -3.0), Vector3(4.2, 2.6, 5.6)).grow(0.03)
+	for path: String in ["Interior/OnCounter", "Interior/DeskSide", "Interior/Lobby"]:
+		for node: Node in office.get_node(path).find_children("*", "MeshInstance3D", true, false):
+			var mesh := node as MeshInstance3D
+			var box: AABB = mesh.global_transform * mesh.get_aabb()
+			check(room.encloses(box), "%s is inside the room (%s)" % [office.get_path_to(mesh), box])
+	office.queue_free()

@@ -1,0 +1,99 @@
+shader_type spatial;
+render_mode cull_disabled, depth_draw_never, specular_schlick_ggx, shadows_disabled, ambient_light_disabled;
+// Street window at night: rain outside, fingerprints inside, and a true
+// reflection of the room, rendered by a mirrored camera (window_mirror.gd).
+
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
+uniform sampler2D mirror_tex : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D droplet_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D smear_tex : filter_linear_mipmap_anisotropic, repeat_enable, hint_default_black;
+uniform sampler2D macro_tex : filter_linear_mipmap, repeat_enable, hint_default_black;
+uniform vec2 pane_size = vec2(1.0);
+uniform vec2 offset_metres = vec2(0.0);
+uniform float mirror_gain = 8.0;
+uniform float reflectance = 0.085;
+uniform float rain = 0.65;
+uniform float refraction = 0.050;
+uniform float fog_amount = 0.35;
+uniform float dirt = 0.5;
+uniform float fixed_time = -1.0;
+
+float hash1(float n) {
+	return fract(sin(n * 91.345) * 47453.5453);
+}
+
+// Water running down in crooked tracks. Returns slope xy, coverage z.
+vec3 runners(vec2 p, float t) {
+	vec3 sum = vec3(0.0);
+	for (int layer = 0; layer < 2; layer++) {
+		float width = layer == 0 ? 0.105 : 0.062;
+		float lane = floor(p.x / width) + float(layer) * 57.0;
+		float h = hash1(lane);
+		if (h > rain * 0.75) {
+			continue;
+		}
+		float speed = mix(0.05, 0.16, hash1(lane + 3.0));
+		float cycle = 2.4;
+		float run = t * speed + h * 19.0;
+		float epoch = floor(run / cycle);
+		// stop and go, the way drops really fall
+		float go = fract(run / cycle);
+		go = go + sin(go * 37.0 + h * 9.0) * 0.012 + sin(go * 13.0) * 0.02;
+		float head = 0.35 - go * cycle;
+		float wander = sin(p.y * 9.0 + h * 40.0 + epoch) * 0.10 + sin(p.y * 23.0 + h * 17.0) * 0.05;
+		float centre = 0.5 + (hash1(lane + epoch * 7.0) - 0.5) * 0.45 + wander;
+		float dx = (fract(p.x / width) - centre) * width;
+		float dy = p.y + head;
+		float size = mix(0.0026, 0.0048, hash1(lane + 5.0));
+		vec2 q = vec2(dx, (p.y - (-head)) * 0.72) / size;
+		float body = 1.0 - smoothstep(0.75, 1.0, length(q));
+		sum += vec3(q * body, body);
+		// broken trail above the drop
+		float above = p.y - (-head);
+		float beads = smoothstep(0.35, 0.75, hash1(floor(p.y * 210.0) + lane * 3.0));
+		float trail = step(0.0, above) * exp(-above * 2.6) * (1.0 - smoothstep(0.35, 1.0, abs(dx) / (size * 0.52)));
+		sum += vec3(dx / size * trail, 0.0, trail * mix(0.35, 1.0, beads));
+	}
+	return vec3(sum.xy, clamp(sum.z, 0.0, 1.0));
+}
+
+void fragment() {
+	vec2 p = vec2(UV.x * pane_size.x, (1.0 - UV.y) * pane_size.y) + offset_metres;
+	float t = fixed_time >= 0.0 ? fixed_time : TIME;
+	vec4 d1 = texture(droplet_tex, vec2(p.x, -p.y) / 0.42);
+	vec4 d2 = texture(droplet_tex, vec2(p.x, -p.y).yx / 0.27 + 0.31);
+	float keep = smoothstep(0.30, 0.62, texture(macro_tex, p / 1.3).g + rain * 0.25);
+	vec3 run = runners(vec2(p.x, p.y - pane_size.y - offset_metres.y), t);
+	float c1 = d1.b * keep * (1.0 - run.z);
+	float c2 = d2.b * 0.8 * (1.0 - run.z) * (1.0 - c1);
+	vec2 slope = (d1.rg * 2.0 - 1.0) * c1 + (d2.rg * 2.0 - 1.0) * c2 * 0.7 + run.xy * 0.9;
+	float cover = clamp(c1 + c2 + run.z, 0.0, 1.0);
+
+	// condensation where the cold glass meets the frame
+	vec2 edge = min(UV, 1.0 - UV) * pane_size;
+	float mist = exp(-edge.y / 0.16) * step(0.5, UV.y) + exp(-min(edge.x, edge.y) / 0.045) * 0.6;
+	mist = clamp(mist * fog_amount * (0.5 + texture(macro_tex, p / 0.7).r), 0.0, 1.0) * (1.0 - cover * 0.9);
+
+	vec3 smear = texture(smear_tex, p / vec2(1.1)).rgb;
+	float grease = clamp(smear.r * 0.5 + smear.g * 0.16 + smear.b * 0.22, 0.0, 1.0) * dirt;
+
+	vec2 bend = vec2(slope.x, -slope.y) * refraction;
+	bend.x *= VIEWPORT_SIZE.y / VIEWPORT_SIZE.x;
+	float lod = mist * 5.0 + grease * 1.6;
+	vec3 through = textureLod(screen_tex, clamp(SCREEN_UV + bend, 0.001, 0.999), lod).rgb;
+	through *= mix(vec3(1.0), vec3(0.90, 0.95, 0.93), 0.8);
+	// drops are thicker water: slightly darker rim
+	through *= 1.0 - cover * 0.18;
+
+	float facing = clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0);
+	float fresnel = reflectance + (1.0 - reflectance) * pow(1.0 - facing, 5.0);
+	vec2 muv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y);
+	vec3 mirror = texture(mirror_tex, muv).rgb * mirror_gain * fresnel;
+
+	// dirt and mist scatter whatever light falls on the inside of the glass
+	ALBEDO = vec3(0.75, 0.78, 0.78) * clamp(grease * 0.055 + mist * 0.16, 0.0, 1.0);
+	EMISSION = through * (1.0 - fresnel) * (1.0 - mist * 0.18) + mirror;
+	ROUGHNESS = 0.6;
+	SPECULAR = 0.0;
+	ALPHA = 1.0;
+}
