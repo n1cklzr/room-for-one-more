@@ -53,7 +53,9 @@ void fragment() {
 	ALBEDO = colour;
 	ROUGHNESS = clamp(rough, 0.04, 1.0);
 	SPECULAR = mix(0.5, 0.40, mask.g) * lid;
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 	SSS_STRENGTH = scattering * mask.g * (1.0 - leather);
+#endif
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_depth;
 }

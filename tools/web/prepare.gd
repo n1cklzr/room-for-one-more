@@ -64,7 +64,7 @@ func _office() -> int:
 			for y: float in [0.3, 1.8]:
 				_probe(office, Vector3(x, y, z))
 	for lamp: Vector3 in [Vector3(-0.15, 2.45, -1.5), Vector3(0.25, 1.95, 0.55)]:
-		_people_lamp(office, lamp, 1.1 if lamp.z < 0.0 else 0.35)
+		_people_lamp(office, lamp, 0.42 if lamp.z < 0.0 else 0.12)
 	return _save(office, "office_web")
 
 
@@ -78,8 +78,8 @@ func _hall() -> int:
 		hall.rooms[number].visible = true
 	await get_tree().process_frame
 	for part: String in ["Shell", "Closet", "Utilities", "Details", "Lights"]:
-		_make_plain(hall.get_node(part), 1.5)
-	_make_plain(hall.get_node("Rooms"), 2.0)
+		_make_plain(hall.get_node(part), 1.8)
+	_make_plain(hall.get_node("Rooms"), 2.6)
 	# All rooms are built the same, so only the first one is painted with light.
 	# The baker plugin gives the others a share in it.
 	for number: int in hall.rooms:
@@ -90,6 +90,11 @@ func _hall() -> int:
 		# the exit sign has a battery, and the strips below the doors change
 		if lamp is OmniLight3D:
 			lamp.light_bake_mode = Light3D.BAKE_DISABLED
+			if lamp.name == "ExitLight":
+				# all there is during the power cut: no bounce light helps it here
+				lamp.light_energy = 0.9
+				(lamp as OmniLight3D).omni_range = 13.0
+				(lamp as OmniLight3D).omni_attenuation = 1.0
 		else:
 			lamp.light_energy *= ROOM_GAIN
 	_keep(hall)
@@ -118,7 +123,7 @@ func _hall() -> int:
 			_probe(hall, Vector3(3.4, y, z))
 	# somebody may stand behind each door
 	for number: int in hall.rooms:
-		var lamp: OmniLight3D = _people_lamp(hall, hall.rooms[number].global_transform * Vector3(1.0, 2.25, 0.75), 0.9)
+		var lamp: OmniLight3D = _people_lamp(hall, hall.rooms[number].global_transform * Vector3(1.0, 2.25, 0.75), 0.4)
 		hall.people_lamps.append(lamp)
 	var bake: LightmapGI = _save_light(hall, "hall_web")
 	hall.baked = bake
@@ -183,7 +188,7 @@ func _people_lamp(root: Node, at: Vector3, energy: float) -> OmniLight3D:
 	lamp.name = "PeopleLamp"
 	lamp.light_color = Color(0.93, 1.0, 0.88)
 	lamp.light_energy = energy
-	lamp.omni_range = 4.5
+	lamp.omni_range = 3.0  # must not reach through the wall into the rain
 	lamp.light_cull_mask = Person.LAYER
 	lamp.light_bake_mode = Light3D.BAKE_DISABLED
 	root.add_child(lamp, true)

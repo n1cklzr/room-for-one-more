@@ -18,6 +18,7 @@ var rooms: Dictionary[int, Node3D] = {}
 var closet: SwingDoor
 var _lamps: Array[TunedLight] = []
 var _baked_light: LightmapGIData
+var _reflecting: Dictionary[ReflectionProbe, float] = {}
 
 
 func _ready() -> void:
@@ -69,6 +70,12 @@ func set_power(on: bool) -> void:
 		baked.light_data = _baked_light if on else null
 	for lamp: Light3D in people_lamps:
 		lamp.visible = on
+	# reflections were photographed with the lights on
+	for node: Node in find_children("Probe*", "ReflectionProbe", false, false):
+		var probe := node as ReflectionProbe
+		if not _reflecting.has(probe):
+			_reflecting[probe] = probe.intensity
+		probe.intensity = _reflecting[probe] * (1.0 if on else 0.04)
 	for lamp: TunedLight in _lamps:
 		lamp.set_level(1.0 if on else 0.0)
 

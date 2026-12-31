@@ -28,7 +28,7 @@ func _ready() -> void:
 		elif arg.begins_with("--size="):
 			size = Vector2i(int(value.get_slice("x", 0)), int(value.get_slice("x", 1)))
 	get_window().size = Vector2i(320, 180)
-	office = (load("res://scenes/office/office.tscn") as PackedScene).instantiate() as Office
+	office = (load(Game.OFFICE) as PackedScene).instantiate() as Office
 	player = office.get_node("Player") as Player
 	player.controllable = false
 	add_child(office)
@@ -117,6 +117,7 @@ func _errands() -> void:
 		await _until(func() -> bool: return errands._helper != null and hall_door(2) > 0.41)
 		await _wait(6)
 		await _shoot("towels")
+		await _until(func() -> bool: return hall_door(2) == 0.0)
 	if wanted.has("dark"):
 		shift.hall.set_power(false)
 		player.global_position = Vector3(4.6, 0.0, 4.66)

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the browser version into docs/play.
 #   tools/web/build.sh [stage|scene|bake|export] [--draft]   one step, or everything (all)
-# The light bake takes about 40 minutes without a graphics card, or 2 with --draft.
+# The light bake takes about 20 minutes without a graphics card, or 2 with --draft.
 # Needs Godot 4.8 with its web export templates, and a display (or xvfb).
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd)
@@ -25,7 +25,8 @@ if [[ $step == all || $step == stage || $step == scene ]]; then
 	godot --headless --path "$work" res://tools/web/prepare.tscn -- $draft 2>&1 | grep -v '^Godot'
 fi
 if [[ $step == all || $step == bake ]]; then
-	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep --line-buffered -aE 'ERROR|baking|^save|Done'
+	display godot --editor --path "$work" --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 2>&1 | grep --line-buffered -aE 'ERROR|baking|^save|Done|share the light'
+	godot --headless --path "$work" -s tools/web/round_light.gd -- "$work"/scenes/web/*.exr 2>&1 | grep -v '^Godot'
 	# phones can't read compressed high dynamic range pictures
 	sed -i 's|^compress/mode=.*|compress/mode=3|' "$work"/scenes/web/*.exr.import
 	godot --headless --import --path "$work" 2>&1 | errors

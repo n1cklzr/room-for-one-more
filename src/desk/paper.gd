@@ -55,7 +55,8 @@ func _draw_page() -> void:
 	view.size = PIXELS[kind]
 	view.disable_3d = true
 	view.render_target_update_mode = SubViewport.UPDATE_ONCE
-	view.msaa_2d = Viewport.MSAA_4X
+	if not Quality.in_browser():
+		view.msaa_2d = Viewport.MSAA_4X
 	var page := Page.new()
 	page.paper = self
 	view.add_child(page)

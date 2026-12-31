@@ -51,7 +51,7 @@ passing = models["motel"] - models["office"]
 
 # Room surfaces and things on the counter keep the most detail.
 LARGE = ("beige_wall_001", "old_linoleum_flooring_01", "wood_table_worn", "metal_office_desk", "walnut_veneer_02",
-    "dirty_carpet", "asphalt_02", "painted_concrete", "decrepit_wallpaper")
+    "dirty_carpet", "decrepit_wallpaper", "oak_veneer_05")
 PAPER = ("calendar", "day_note", "fire_plan", "framed_print", "guest_page", "licence", "registration_card",
     "rent_envelope", "sign_bell", "sign_heater", "sign_rates", "key_tags", "water_stain", "drip_streaks", "hall_floor_map", "exit_sign", "ice_sign", "desk_floor_map", "lobby_floor_map")
 for file in (copy / "assets").rglob("*.import"):
@@ -88,6 +88,11 @@ for name, energy in {"neon_red": 6, "neon_white": 2}.items():
     file = copy / "materials" / (name + ".tres")
     file.write_text(re.sub(r"^shader_parameter/energy = .*$", f"shader_parameter/energy = {energy}", file.read_text(), flags=re.M))
 
+# bare steel only mirrors, and this version has too little to mirror
+file = copy / "materials/tray_steel.tres"
+assert "metallic_scale" not in file.read_text()
+file.write_text(file.read_text().rstrip() + "\nshader_parameter/metallic_scale = 0.3\n")
+
 project = copy / "project.godot"
 text = project.read_text()
 text = text.replace("textures/lossless_compression/force_png=true\n", "")
@@ -108,7 +113,7 @@ extra = [*(copy / "data").rglob("*.tres"), *(copy / "assets/generated/sound").gl
     *(copy / "assets/rocketbox/motion").glob("*.gltf"), copy / "scenes/web/hall_web.scn", copy / "scenes/web/office_web.scn"]
 for who in people:
     extra += [copy / f"assets/rocketbox/{who}/{who}.gltf", *(copy / f"assets/rocketbox/{who}").glob("*.jpg"), *(copy / f"assets/rocketbox/{who}").glob("*.png")]
-extra += [*(copy / "src").rglob("*.gd"), *(copy / "shaders").glob("*.gdshaderinc"), *(copy / "assets/fonts").glob("*.ttf")]
+extra += [*(copy / "src").rglob("*.gd"), *(copy / "shaders").glob("*.gdshader*"), *(copy / "assets/fonts").glob("*.ttf")]
 wanted = ", ".join(f'"res://{path.relative_to(copy).as_posix()}"' for path in extra)
 (copy / "export_presets.cfg").write_text('''[preset.0]
 
